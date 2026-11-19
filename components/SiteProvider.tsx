@@ -14,6 +14,8 @@ import { HomeAnnouncementModal } from './HomeAnnouncementModal';
 import { TravelPackage } from './PackagesSection';
 import { scrollToSection } from '../lib/lenis';
 import { PLAN_PATH, useRoute } from '../lib/router';
+import { Footer2 } from './Footer2';
+import { Navbar2 } from './Navbar2';
 
 interface SiteContextValue {
   /** Primary CTA: scroll to the enquiry form on the plan page, or navigate there. */
