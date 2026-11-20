@@ -29,7 +29,7 @@ export const ExpertPicksSection2: React.FC<ExpertPicksSectionProps> = ({
   return (
     <section
       id="picks"
-      className="py-24 sm:py-28 lg:py-32 bg-[#FAF8F5] relative overflow-hidden border-t border-stone-200/60"
+      className="py-24 sm:py-28 lg:py-32 bg-[#f0f0f0] relative overflow-hidden border-t border-stone-200/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header matching PackagesSection header */}

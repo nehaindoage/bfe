@@ -92,7 +92,7 @@ export const HeroSection2: React.FC<HeroSectionProps> = ({
               </span>
             </div>
 
-            <h1 className="mt-6 font-serif text-[2.2rem] font-normal leading-[1.3] tracking-[-0.035em] text-[#081726] sm:text-6xl lg:text-7xl xl:text-[3.2rem]">
+            <h1 className="mt-6 font-serif text-[2.2rem] font-normal leading-[1] tracking-[-0.035em] text-[#081726] sm:text-6xl lg:text-7xl xl:text-[4rem]">
               <span className="block text-balance">Bespoke Journeys.</span>
               <span className="mt-1 block text-balance italic font-light text-[#fba500]">
                 Beyond Expectations.

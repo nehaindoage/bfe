@@ -306,7 +306,7 @@ export const Navbar2: React.FC = () => {
                 aria-label="Beyond Forever Earth Home"
               >
                 <img
-                  src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794914356/beyond_logo_1_v7634f.png"
+                  src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1795173543/beyond_logo_1_1_yjlxq8.png"
                   alt="Beyond Forever Earth"
                   className={`w-auto object-contain transition-all duration-300 ${
                     solidHeader ? 'h-7 sm:h-10' : 'h-9 sm:h-14'

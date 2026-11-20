@@ -63,7 +63,7 @@ export const FaqSection2: React.FC = () => {
   }, [activeTab]);
 
   return (
-    <section className="py-24 sm:py-32 lg:py-36 bg-[#FAF8F5] border-t border-stone-200/80 relative overflow-hidden">
+    <section className="py-24 sm:py-32 lg:py-36 bg-[#f0f0f0] border-t border-stone-200/80 relative overflow-hidden">
       {/* Delicate ambient gold & warm glows */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#c59b67]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 left-0 w-[450px] h-[450px] bg-stone-300/15 rounded-full blur-3xl pointer-events-none" />
@@ -131,7 +131,7 @@ export const FaqSection2: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className={`bg-white/90 border  transition-all duration-300 overflow-hidden ${
+                className={`bg-[#f3f3f3] border  transition-all duration-300 overflow-hidden ${
                   isOpen
                     ? 'border-[#c59b67]/60 shadow-[0_10px_30px_rgba(197,155,103,0.12)] ring-1 ring-[#c59b67]/20'
                     : 'border-stone-200/80 hover:border-stone-300 shadow-[0_2px_12px_rgba(0,0,0,0.02)]'
@@ -208,7 +208,7 @@ export const FaqSection2: React.FC = () => {
         <div className="mt-14 sm:mt-16 flex flex-col items-center justify-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-3 px-8 sm:px-10 py-4  border border-[#8a6a35] bg-white text-[#fba500] hover:bg-[#8a6a35] hover:text-white font-sans text-xs sm:text-sm font-semibold tracking-widest uppercase transition-all duration-300 shadow-sm hover:shadow-md group"
+            className="inline-flex items-center gap-3 px-8 sm:px-10 py-4  border border-[#fba500] bg-[#fba500] text-black hover:bg-[#fba500] hover:text-white font-sans text-xs sm:text-sm font-semibold tracking-widest uppercase transition-all duration-300 shadow-sm hover:shadow-md group"
           >
             <span>Show More FAQs</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

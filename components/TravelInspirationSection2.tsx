@@ -36,7 +36,7 @@ export const TravelInspirationSection2: React.FC<TravelInspirationSectionProps> 
   return (
     <section
       id="inspiration"
-      className="py-24 sm:py-28 lg:py-32 bg-[#FAF8F5] relative overflow-hidden"
+      className="py-24 sm:py-28 lg:py-32 bg-[#f0f0f0] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header matching PackagesSection header */}

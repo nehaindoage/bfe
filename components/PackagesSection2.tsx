@@ -128,7 +128,7 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
   const [flagship, ...rest] = PACKAGES_DATA;
 
   return (
-    <section id="destinations" className="py-24 sm:py-32 lg:py-36 bg-[#FAF8F5] relative overflow-hidden border-t border-stone-200/80">
+    <section id="destinations" className="py-24 sm:py-32 lg:py-36 bg-[#f0f0f0] relative overflow-hidden border-t border-stone-200/80">
       {/* Delicate ambient gold glow */}
       <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#c59b67]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 left-0 w-[450px] h-[450px] bg-stone-300/15 rounded-full blur-3xl pointer-events-none" />
