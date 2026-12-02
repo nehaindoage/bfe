@@ -35,49 +35,49 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero Section */}
-      <HeroSection onScrollToNext={handleScrollToNext} />
+      {/* <HeroSection onScrollToNext={handleScrollToNext} /> */}
 
-      {/* <HeroSection2 onScrollToNext={handleScrollToNext} /> */}
+      <HeroSection2 onScrollToNext={handleScrollToNext} />
 
       {/* 2. More Travel Inspiration — travel experiences */}
-      <TravelInspirationSection onDiscover={goPlan} />
-      {/* <TravelInspirationSection2 onDiscover={goPlan} /> */}
+      {/* <TravelInspirationSection onDiscover={goPlan} /> */}
+      <TravelInspirationSection2 onDiscover={goPlan} />
 
       {/* 3. Continue Exploring — sample journeys */}
-      <PackagesSection onSelectPackage={openPackage} />
-      {/* <PackagesSection2 onSelectPackage={openPackage} /> */}
+      {/* <PackagesSection onSelectPackage={openPackage} /> */}
+      <PackagesSection2 onSelectPackage={openPackage} />
 
       {/* 4. Expert Picks to Inspire You — destination tiles */}
-      <ExpertPicksSection onExplore={goPlan} />
-      {/* <ExpertPicksSection2 onExplore={goPlan} /> */}
+      {/* <ExpertPicksSection onExplore={goPlan} /> */}
+      <ExpertPicksSection2 onExplore={goPlan} />
 
       {/* 5. More Travel Inspiration — editor's notebook */}
-      <DestinationStoriesSection onRead={goPlan} />
-      {/* <DestinationStoriesSection2 onRead={goPlan} /> */}
+      {/* <DestinationStoriesSection onRead={goPlan} /> */}
+      <DestinationStoriesSection2 onRead={goPlan} />
 
       {/* 6. What Our Guests Say */}
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
 
-      {/* <TestimonialsSection2 />  */}
+      <TestimonialsSection2 /> 
 
       {/* 7. Some of Our Favorites */}
-      <FavoritesSection onSelectPackage={openPackage} />
+      {/* <FavoritesSection onSelectPackage={openPackage} /> */}
 
-      {/* <FavoritesSection2 onSelectPackage={openPackage} />  */}
+      <FavoritesSection2 onSelectPackage={openPackage} /> 
 
       {/* 8. Travel Planning FAQs with category tabs */}
       <div id="faqs">
-        <FaqSection />
-        {/* <FaqSection2 /> */}
+        {/* <FaqSection /> */}
+        <FaqSection2 />
       </div>
 
       {/* 9. Your Journey Inspiration — image gallery */}
-      <JourneyInspirationSection onViewMore={goPlan} />
-      {/* <JourneyInspirationSection2 onViewMore={goPlan} /> */}
+      {/* <JourneyInspirationSection onViewMore={goPlan} /> */}
+      <JourneyInspirationSection2 onViewMore={goPlan} />
 
       {/* 10. Final Consultation CTA */}
-      <CuratedBannerSection onStartPlanning={goPlan} />
-      {/* <CuratedBannerSection2 onStartPlanning={goPlan} /> */}
+      {/* <CuratedBannerSection onStartPlanning={goPlan} /> */}
+      <CuratedBannerSection2 onStartPlanning={goPlan} />
     </>
   );
 }
