@@ -37,25 +37,25 @@ export const HomeAnnouncementModal: React.FC<HomeAnnouncementModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="Journeys - Safaris - Voyages"
-        className="relative w-full max-w-[560px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-[#faf8f5] rounded-2xl shadow-[0_40px_80px_-20px_rgba(5,16,26,0.6)] border border-[#e7e0d2] animate-in zoom-in-95 fade-in duration-300"
+        className="relative w-full max-w-[560px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto bg-[#faf8f5] rounded-none shadow-[0_40px_80px_-20px_rgba(5,16,26,0.6)] border border-[#e7e0d2] animate-in zoom-in-95 fade-in duration-300"
         onMouseDown={(e) => e.stopPropagation()}
       >
         {/* Gold hairline across the very top */}
-        <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-[#c59b67] to-transparent" />
+        <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-[#fba500] to-transparent" />
 
         {/* Close */}
         <button
           ref={closeRef}
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#e0d8c9] text-stone-500 hover:text-[#b68b55] hover:border-[#c59b67] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c59b67]"
+          className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 w-8 h-8 sm:w-9 sm:h-9 rounded-none border border-[#e0d8c9] text-stone-500 hover:text-[#e69500] hover:border-[#fba500] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#fba500]"
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="px-5 sm:px-12 pt-7 sm:pt-12 pb-5 sm:pb-10 text-center">
           {/* Masthead */}
-          <p className="text-[9px] sm:text-[11px] tracking-[0.32em] uppercase font-semibold text-[#c59b67] font-sans">
+          <p className="text-[9px] sm:text-[11px] tracking-[0.32em] uppercase font-semibold text-[#fba500] font-sans">
             Beyond Forever Earth
           </p>
           <h2 className="mt-2 sm:mt-3 font-serif italic font-light text-2xl sm:text-[34px] leading-tight tracking-tight text-[#081726]">
@@ -63,7 +63,7 @@ export const HomeAnnouncementModal: React.FC<HomeAnnouncementModalProps> = ({
           </h2>
           <div className="mt-4 sm:mt-5 flex items-center justify-center gap-3" aria-hidden="true">
             <span className="w-12 h-px bg-[#ddd5c6]" />
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#c59b67]" />
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#fba500]" />
             <span className="w-12 h-px bg-[#ddd5c6]" />
           </div>
 
@@ -77,7 +77,7 @@ export const HomeAnnouncementModal: React.FC<HomeAnnouncementModalProps> = ({
               quote. If you have any additional questions, please email us at{' '}
               <a
                 href="mailto:hi@beyondforever.earth"
-                className="text-[#081726] font-medium border-b border-[#c59b67]/50 hover:border-[#c59b67] transition-colors"
+                className="text-[#081726] font-medium border-b border-[#fba500]/60 hover:border-[#fba500] transition-colors"
               >
                 hi@beyondforever.earth
               </a>
@@ -109,7 +109,7 @@ export const HomeAnnouncementModal: React.FC<HomeAnnouncementModalProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-gradient-to-r from-[#dfb27d] via-[#c59b67] to-[#b68b55] hover:from-[#e8c697] hover:via-[#d6aa75] hover:to-[#c59b67] text-[#241a08] text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all shadow-[0_6px_16px_-6px_rgba(197,155,103,0.55)]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none bg-gradient-to-r from-[#ffd166] via-[#fba500] to-[#e69500] hover:from-[#ffd166] hover:via-[#fba500] hover:to-[#e69500] text-[#081726] text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all shadow-[0_6px_16px_-6px_rgba(251,165,0,0.55)]"
             >
               <span>Assessment</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -119,7 +119,7 @@ export const HomeAnnouncementModal: React.FC<HomeAnnouncementModalProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-[#081726] text-[#e8c697] hover:text-[#f3e2c0] text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase border border-[#081726] hover:border-[#c59b67]/40 transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-none bg-[#081726] text-[#fba500] hover:text-[#ffd166] text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase border border-[#081726] hover:border-[#fba500]/50 transition-colors"
             >
               <span>Enquiry Now</span>
               <ArrowUpRight className="w-4 h-4" />

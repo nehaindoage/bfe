@@ -104,11 +104,11 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({
       <SiteContext.Provider
         value={{ goPlan, openContact: () => setContactOpen(true), openSearch: () => setSearchOpen(true), openLogin: () => setLoginOpen(true), openPackage, openPlanner }}
       >
-        {!isAdminRoute && <Navbar />}
+        {!isAdminRoute && <Navbar2 />}
 
         <main className="flex-1">{children}</main>
 
-        {!isAdminRoute && <Footer />}
+        {!isAdminRoute && <Footer2 />}
 
         {/* Shared modals */}
         {!isAdminRoute && (

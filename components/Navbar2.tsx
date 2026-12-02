@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   Phone,
+  Plane,
   ArrowRight,
   MapPin,
   Mail,
@@ -308,9 +309,7 @@ export const Navbar2: React.FC = () => {
                 <img
                   src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1795173543/beyond_logo_1_1_yjlxq8.png"
                   alt="Beyond Forever Earth"
-                  className={`w-auto object-contain transition-all duration-300 ${
-                    solidHeader ? 'h-7 sm:h-10' : 'h-9 sm:h-14'
-                  }`}
+                  className="w-auto object-contain h-9 sm:h-14"
                 />
               </a>
             </div>
@@ -351,7 +350,7 @@ export const Navbar2: React.FC = () => {
                   {!searchQuery && (
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-xs text-white/40"
+                      className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-xs text-white/70"
                     >
                       {searchHintText}
                       <span className="ml-0.5 inline-block h-3.5 w-px bg-[#fba500] animate-pulse" />
@@ -362,7 +361,7 @@ export const Navbar2: React.FC = () => {
                   <button
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white/50 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                    className="flex h-5 w-5 shrink-0 items-center justify-center text-white/60 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -372,10 +371,11 @@ export const Navbar2: React.FC = () => {
               {/* Persistent Primary CTA */}
               <a
                 href='/create-the-bucketlist'
-                className="h-8 sm:h-9 px-3 sm:px-5  flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-[#081726] bg-[#fba500] border border-[#f3e2c0]/70 shadow-[0_0_18px_rgba(197,155,103,0.35)] hover:shadow-[0_0_28px_rgba(197,155,103,0.6)] hover:from-[#e8c697] hover:via-[#d6aa75] hover:to-[#c59b67] active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-none shrink-0"
+                aria-label="Create bucket list"
+                className="h-8 sm:h-9 px-3 sm:px-5  flex items-center justify-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase text-[#081726] bg-[#fba500] border border-[#f3e2c0]/70 shadow-[0_0_18px_rgba(197,155,103,0.35)] hover:shadow-[0_0_28px_rgba(197,155,103,0.6)] hover:from-[#e8c697] hover:via-[#d6aa75] hover:to-[#c59b67] active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-none shrink-0"
               >
-                <span className="whitespace-nowrap">create bucket list</span>
-                <ArrowRight className="w-3.5 h-3.5 hidden sm:block" />
+                <span className="whitespace-nowrap hidden sm:inline">create bucket list</span>
+                <Plane className="w-3.5 h-3.5" />
               </a>
 
               {/* Account / Sign in */}
@@ -472,13 +472,13 @@ export const Navbar2: React.FC = () => {
         {searchOpen && (
           <div
             ref={searchPanelRef}
-            className="animate-search-panel absolute left-0 right-0 top-full border-t border-white/10 bg-[#081726]/95 backdrop-blur-xl shadow-2xl"
+            className="animate-search-panel absolute left-0 right-0 top-full border-t border-white/10 bg-[#737373]/97 backdrop-blur-xl shadow-2xl"
           >
             <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
               {searchTerm ? (
                 <div
                   data-lenis-prevent
-                  className="max-h-[55vh] overflow-y-auto rounded-2xl border border-white/10 bg-white/[0.03] p-2"
+                  className="max-h-[55vh] overflow-y-auto border border-white/10 bg-[#5f5f5f]/80 p-2"
                 >
                   {searchResults.length > 0 ? (
                     searchResults.slice(0, 6).map((pkg, index) => (
@@ -486,27 +486,27 @@ export const Navbar2: React.FC = () => {
                         key={pkg.id}
                         onClick={() => selectSearchResult(pkg)}
                         style={{ animationDelay: `${index * 45}ms` }}
-                        className="animate-search-result group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-white/5 cursor-pointer"
+                        className="animate-search-result group flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-white/5 cursor-pointer"
                       >
                         <img
                           src={pkg.image}
                           alt=""
-                          className="h-12 w-14 shrink-0 rounded-lg object-cover"
+                          className="h-12 w-14 shrink-0 object-cover"
                         />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium text-white transition-colors group-hover:text-[#fba500]">
                             {pkg.title}
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-white/45">
+                          <span className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-white/70">
                             <MapPin className="h-3 w-3 shrink-0 text-[#fba500]" />
                             {pkg.locations.join(', ')}
                           </span>
                         </span>
-                        <ArrowRight className="h-4 w-4 shrink-0 text-white/30 transition-all group-hover:translate-x-0.5 group-hover:text-[#fba500]" />
+                        <ArrowRight className="h-4 w-4 shrink-0 text-white/50 transition-all group-hover:translate-x-0.5 group-hover:text-[#fba500]" />
                       </button>
                     ))
                   ) : (
-                    <div className="animate-search-result px-4 py-7 text-center text-sm text-white/45">
+                    <div className="animate-search-result px-4 py-7 text-center text-sm text-white/70">
                       No journeys found for{' '}
                       <span className="text-white/80">“{searchQuery.trim()}”</span>.
                     </div>
@@ -514,7 +514,7 @@ export const Navbar2: React.FC = () => {
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-1">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/30">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
                     Try
                   </span>
                   {SEARCH_HINTS.map((term, index) => (
@@ -522,7 +522,7 @@ export const Navbar2: React.FC = () => {
                       key={term}
                       onClick={() => setSearchQuery(term)}
                       style={{ animationDelay: `${90 + index * 70}ms` }}
-                      className="animate-search-result cursor-pointer text-[11px] font-medium uppercase tracking-wider text-white/55 transition-colors hover:text-[#fba500]"
+                      className="animate-search-result cursor-pointer text-[11px] font-medium uppercase tracking-wider text-white/75 transition-colors hover:text-[#fba500]"
                     >
                       {term}
                     </button>
@@ -540,26 +540,16 @@ export const Navbar2: React.FC = () => {
           role="dialog"
           aria-modal="true"
           data-lenis-prevent
-          className="fixed inset-0 z-[100] bg-[#05101a] text-white overflow-y-auto animate-in fade-in duration-300 flex flex-col justify-between"
+          className="fixed inset-0 z-[100] bg-[#808080] text-white overflow-y-auto animate-in fade-in duration-300 flex flex-col justify-between"
         >
-          {/* Subtle warm amber radial glow overlay in background */}
-          <div
-            className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#c59b67]/10 rounded-full blur-[140px] pointer-events-none"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute bottom-0 left-10 w-[500px] h-[500px] bg-[#0c2238]/60 rounded-full blur-[120px] pointer-events-none"
-            aria-hidden="true"
-          />
-
           {/* Full Screen Menu Top Header Bar */}
           <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between border-b border-white/10">
             {/* Left: Phone inside full screen */}
             <a
               href={`tel:${CONTACT.phoneTel}`}
-              className="inline-flex items-center gap-2 text-stone-300 hover:text-[#c59b67] transition-colors text-xs font-medium tracking-wider"
+              className="inline-flex items-center gap-2 text-stone-300 hover:text-[#fba500] transition-colors text-xs font-medium tracking-wider"
             >
-              <Phone className="w-3.5 h-3.5 text-[#c59b67]" />
+              <Phone className="w-3.5 h-3.5 text-[#fba500]" />
               <span className="hidden sm:block">{CONTACT.phoneDisplay}</span>
             </a>
 
@@ -575,11 +565,11 @@ export const Navbar2: React.FC = () => {
                     scrollTo(0);
                   }
                 }}
-                className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b67] rounded-sm"
+                className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500] rounded-sm"
                 aria-label="Beyond Forever Earth Home"
               >
                 <img
-                  src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794914356/beyond_logo_1_v7634f.png"
+                  src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1795173543/beyond_logo_1_1_yjlxq8.png"
                   alt="Beyond Forever Earth"
                   className={`w-auto object-contain transition-all duration-300 ${
                     solidHeader ? 'h-7 sm:h-10' : 'h-9 sm:h-14'
@@ -590,9 +580,9 @@ export const Navbar2: React.FC = () => {
             <button
               onClick={() => setFullScreenMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/30 hover:border-[#c59b67] hover:bg-white/10 text-white transition-all cursor-pointer group"
+              className="flex items-center gap-2 px-3.5 py-1.5 rounded-none border border-white/30 hover:border-[#fba500] hover:bg-white/10 text-white transition-all cursor-pointer group"
             >
-              <span className="hidden sm:block text-[11px] font-semibold tracking-widest uppercase text-stone-300 group-hover:text-[#c59b67]">
+              <span className="hidden sm:block text-[11px] font-semibold tracking-widest uppercase text-stone-300 group-hover:text-[#fba500]">
                 Close
               </span>
               <X className="w-4 h-4 text-white group-hover:rotate-90 transition-transform duration-200" />
@@ -605,8 +595,8 @@ export const Navbar2: React.FC = () => {
               {/* Left Column: Cascading Navigation */}
               <div className="shrink-0 space-y-4 sm:space-y-6">
                 <div className="flex items-center gap-2 mb-2 sm:mb-4">
-                  <span className="w-5 h-[1px] bg-[#c59b67]" />
-                  <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#c59b67] uppercase font-sans">
+                  <span className="w-5 h-[1px] bg-[#fba500]" />
+                  <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
                     CURATED NAVIGATION
                   </span>
                 </div>
@@ -654,13 +644,13 @@ export const Navbar2: React.FC = () => {
                           }`}
                         >
                           <span className="flex items-baseline gap-4 sm:gap-5">
-                            <span className="font-mono text-xs sm:text-sm text-[#c59b67] tracking-wider tabular-nums font-light opacity-80 group-hover:opacity-100 transition-all">
+                            <span className="font-mono text-xs sm:text-sm text-[#fba500] tracking-wider tabular-nums font-light opacity-80 group-hover:opacity-100 transition-all">
                               {String(MENU_ITEMS.indexOf(item) + 1).padStart(2, '0')}
                             </span>
                             <span
                               className={`font-serif text-2xl sm:text-3xl tracking-tight transition-all ${
                                 isActive
-                                  ? 'text-[#c59b67]'
+                                  ? 'text-[#fba500]'
                                   : 'text-stone-200 group-hover:text-white group-hover:translate-x-2'
                               }`}
                             >
@@ -671,8 +661,8 @@ export const Navbar2: React.FC = () => {
                             <ChevronRight
                               className={`w-4 h-4 shrink-0 transition-all duration-200 ${
                                 isActive
-                                  ? 'text-[#c59b67] rotate-90 opacity-100'
-                                  : 'text-stone-500 opacity-60 group-hover:text-[#c59b67]'
+                                  ? 'text-[#fba500] rotate-90 opacity-100'
+                                  : 'text-stone-500 opacity-60 group-hover:text-[#fba500]'
                               }`}
                             />
                           )}
@@ -690,7 +680,7 @@ export const Navbar2: React.FC = () => {
                                     setFullScreenMenuOpen(false);
                                     navigate(child.href);
                                   }}
-                                  className="block w-full text-left text-base sm:text-lg text-stone-300 hover:text-[#c59b67] py-1 cursor-pointer"
+                                  className="block w-full text-left text-base sm:text-lg text-stone-300 hover:text-[#fba500] py-1 cursor-pointer"
                                 >
                                   {child.label}
                                 </button>
@@ -705,23 +695,23 @@ export const Navbar2: React.FC = () => {
                                       if (goRegion(region.name)) return;
                                       setActiveRegion((prev) => (prev === region.name ? null : region.name));
                                     }}
-                                    className="w-full flex items-center justify-between text-left text-base sm:text-lg text-stone-300 hover:text-[#c59b67] py-1 cursor-pointer"
+                                    className="w-full flex items-center justify-between text-left text-base sm:text-lg text-stone-300 hover:text-[#fba500] py-1 cursor-pointer"
                                   >
                                     <span>{region.name}</span>
                                     <ChevronRight
                                       className={`w-3.5 h-3.5 transition-transform ${
-                                        activeRegion === region.name ? 'rotate-90 text-[#c59b67]' : ''
+                                        activeRegion === region.name ? 'rotate-90 text-[#fba500]' : ''
                                       }`}
                                     />
                                   </button>
 
                                   {activeRegion === region.name && (
-                                    <div className="mt-1 ml-3 pl-3 border-l border-[#c59b67]/40 space-y-0.5">
+                                    <div className="mt-1 ml-3 pl-3 border-l border-[#fba500]/40 space-y-0.5">
                                       {region.places.map((place) => (
                                         <button
                                           key={place}
                                           type="button"
-                                          className="block text-left text-sm text-stone-300 hover:text-[#c59b67] py-1 cursor-pointer"
+                                          className="block text-left text-sm text-stone-300 hover:text-[#fba500] py-1 cursor-pointer"
                                         >
                                           {place}
                                         </button>
@@ -745,7 +735,7 @@ export const Navbar2: React.FC = () => {
                     >
                       {activeMenu === 'about' && (
                         <div>
-                          <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#c59b67] font-semibold font-sans block mb-4 sm:mb-5">About Us</span>
+                          <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#fba500] font-semibold font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-4 sm:mb-5">About Us</span>
                           <ul className="flex flex-col space-y-2 sm:space-y-3">
                             {MENU_ITEMS.find((m) => m.key === 'about')?.children?.map((child) => (
                               <li key={child.href}>
@@ -757,7 +747,7 @@ export const Navbar2: React.FC = () => {
                                   }}
                                   className="group flex items-baseline text-left py-1.5 cursor-pointer"
                                 >
-                                  <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#c59b67] group-hover:translate-x-2 transition-all">{child.label}</span>
+                                  <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{child.label}</span>
                                 </button>
                               </li>
                             ))}
@@ -767,7 +757,7 @@ export const Navbar2: React.FC = () => {
 
                       {activeMenu === 'destinations' && (
                         <div>
-                          <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#c59b67] font-semibold font-sans block mb-4 sm:mb-5">Destinations</span>
+                          <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#fba500] font-semibold font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-4 sm:mb-5">Destinations</span>
                           <ul className="flex flex-col space-y-2 sm:space-y-3">
                             {MENU_ITEMS.find((m) => m.key === 'destinations')?.regions?.map((region) => {
                               const isRegionActive = activeRegion === region.name;
@@ -782,8 +772,8 @@ export const Navbar2: React.FC = () => {
                                     }}
                                     className="group w-full flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer"
                                   >
-                                    <span className={`font-serif text-2xl sm:text-3xl tracking-tight group-hover:translate-x-2 transition-all ${isRegionActive ? 'text-[#c59b67]' : 'text-stone-200 group-hover:text-[#c59b67]'}`}>{region.name}</span>
-                                    <ChevronRight className={`w-4 h-4 shrink-0 transition-all ${isRegionActive ? 'text-[#c59b67] rotate-90 opacity-100' : 'text-stone-500 opacity-60 group-hover:text-[#c59b67]'}`} />
+                                    <span className={`font-serif text-2xl sm:text-3xl tracking-tight group-hover:translate-x-2 transition-all ${isRegionActive ? 'text-[#fba500]' : 'text-stone-200 group-hover:text-[#fba500]'}`}>{region.name}</span>
+                                    <ChevronRight className={`w-4 h-4 shrink-0 transition-all ${isRegionActive ? 'text-[#fba500] rotate-90 opacity-100' : 'text-stone-500 opacity-60 group-hover:text-[#fba500]'}`} />
                                   </button>
                                 </li>
                               );
@@ -798,15 +788,15 @@ export const Navbar2: React.FC = () => {
                   {activeMenu === 'destinations' && activeRegion && (
                     <div
                       key={activeRegion}
-                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-[#c59b67]/40 pl-6 sm:pl-8 py-1.5"
+                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-[#fba500]/40 pl-6 sm:pl-8 py-1.5"
                     >
-                      <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#c59b67] font-semibold font-sans block mb-4 sm:mb-5">{activeRegion}</span>
+                      <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#fba500] font-semibold font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-4 sm:mb-5">{activeRegion}</span>
                       <ul className="flex flex-col space-y-2 sm:space-y-3">
                         {MENU_ITEMS.find((m) => m.key === 'destinations')?.regions?.find((r) => r.name === activeRegion)?.places.map((place) => (
                           <li key={place}>
                             <button type="button" className="group flex items-center gap-3 text-left py-1.5 cursor-pointer">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b67]/70 shrink-0" />
-                              <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#c59b67] group-hover:translate-x-2 transition-all">{place}</span>
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#fba500]/70 shrink-0" />
+                              <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{place}</span>
                             </button>
                           </li>
                         ))}
@@ -818,9 +808,9 @@ export const Navbar2: React.FC = () => {
 
               {/* Right Column: Concierge Desk Card & Direct Actions */}
               <div className="w-full lg:flex-1 lg:max-w-[500px] lg:min-w-[340px] flex flex-col space-y-6">
-                <div className="bg-[#081726]/80 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl space-y-6">
+                <div className="bg-[#454545]/85 backdrop-blur-md rounded-none p-6 sm:p-8 border border-white/10 shadow-2xl space-y-6">
                   <div>
-                    <span className="text-[10px] tracking-[0.25em] text-[#c59b67] uppercase font-semibold block mb-1">
+                    <span className="text-[10px] tracking-[0.25em] text-[#fba500] uppercase font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-1">
                       PRIVATE ADVISORY
                     </span>
                     <h3 className="font-serif text-xl sm:text-2xl font-normal text-white">
@@ -835,9 +825,9 @@ export const Navbar2: React.FC = () => {
                   <div className="space-y-3 text-xs text-stone-300 pt-2 border-t border-white/10">
                     <a
                       href={`tel:${CONTACT.phoneTel}`}
-                      className="flex items-center gap-3 hover:text-[#c59b67] transition-colors"
+                      className="flex items-center gap-3 hover:text-[#fba500] transition-colors"
                     >
-                      <div className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#c59b67]">
+                      <div className="w-7 h-7 rounded-none bg-white/5 border border-white/15 flex items-center justify-center text-[#fba500]">
                         <Phone className="w-3.5 h-3.5" />
                       </div>
                       <span>{CONTACT.phoneDisplay}</span>
@@ -847,9 +837,9 @@ export const Navbar2: React.FC = () => {
                       href={whatsappLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-3 hover:text-[#c59b67] transition-colors"
+                      className="flex items-center gap-3 hover:text-[#fba500] transition-colors"
                     >
-                      <div className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#c59b67]">
+                      <div className="w-7 h-7 rounded-none bg-white/5 border border-white/15 flex items-center justify-center text-[#fba500]">
                         <MessageCircle className="w-3.5 h-3.5" />
                       </div>
                       <span>WhatsApp a Travel Specialist</span>
@@ -857,16 +847,16 @@ export const Navbar2: React.FC = () => {
 
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="flex items-center gap-3 hover:text-[#c59b67] transition-colors"
+                      className="flex items-center gap-3 hover:text-[#fba500] transition-colors"
                     >
-                      <div className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#c59b67]">
+                      <div className="w-7 h-7 rounded-none bg-white/5 border border-white/15 flex items-center justify-center text-[#fba500]">
                         <Mail className="w-3.5 h-3.5" />
                       </div>
                       <span>{CONTACT.email}</span>
                     </a>
 
                     <div className="flex items-center gap-3 text-stone-400">
-                      <div className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-[#c59b67]">
+                      <div className="w-7 h-7 rounded-none bg-white/5 border border-white/15 flex items-center justify-center text-[#fba500]">
                         <MapPin className="w-3.5 h-3.5" />
                       </div>
                       <span>Worli Shivaji Nagar, Worli, Mumbai, Maharashtra 400025</span>
@@ -876,7 +866,7 @@ export const Navbar2: React.FC = () => {
                   {/* Signed-in member strip */}
                   {isAuthenticated && (
                     <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                      <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 bg-white/10 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-none overflow-hidden border border-white/20 bg-white/10 flex items-center justify-center shrink-0">
                         {session?.user?.image ? (
                           <img
                             src={session.user.image}
@@ -885,7 +875,7 @@ export const Navbar2: React.FC = () => {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <span className="text-xs font-semibold text-[#c59b67]">{accountInitial}</span>
+                          <span className="text-xs font-semibold text-[#fba500]">{accountInitial}</span>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -900,7 +890,7 @@ export const Navbar2: React.FC = () => {
                           setFullScreenMenuOpen(false);
                           navigate('/account');
                         }}
-                        className="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-[#c59b67] hover:text-[#e8c697] transition-colors cursor-pointer"
+                        className="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-[#fba500] hover:text-[#ffd166] transition-colors cursor-pointer"
                       >
                         My Bucket Lists
                       </button>
@@ -914,7 +904,7 @@ export const Navbar2: React.FC = () => {
                         setFullScreenMenuOpen(false);
                         onOpenPlanner();
                       }}
-                      className="py-3 px-4 bg-[#c59b67] hover:bg-[#b68b55] text-[#081726] text-xs font-semibold tracking-wider uppercase rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                      className="py-3 px-4 bg-[#fba500] hover:bg-[#e69500] text-[#081726] text-xs font-semibold tracking-wider uppercase rounded-none transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <span>Travel Quote</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -925,7 +915,7 @@ export const Navbar2: React.FC = () => {
                           setFullScreenMenuOpen(false);
                           signOut({ redirectTo: '/' });
                         }}
-                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-none transition-all cursor-pointer flex items-center justify-center gap-2"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                         Sign Out
@@ -936,7 +926,7 @@ export const Navbar2: React.FC = () => {
                           setFullScreenMenuOpen(false);
                           onOpenLogin();
                         }}
-                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-xl transition-all cursor-pointer"
+                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-none transition-all cursor-pointer"
                       >
                         Create Account
                       </button>
@@ -955,7 +945,7 @@ export const Navbar2: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Beyond Forever Earth on Instagram"
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#c59b67] hover:bg-white/5 transition-colors"
+                      className="w-8 h-8 rounded-none border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#fba500] hover:bg-white/5 transition-colors"
                     >
                       <Instagram className="w-3.5 h-3.5" />
                     </a>
@@ -964,7 +954,7 @@ export const Navbar2: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Beyond Forever Earth on Facebook"
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#c59b67] hover:bg-white/5 transition-colors"
+                      className="w-8 h-8 rounded-none border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#fba500] hover:bg-white/5 transition-colors"
                     >
                       <Facebook className="w-3.5 h-3.5" />
                     </a>
@@ -973,7 +963,7 @@ export const Navbar2: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Beyond Forever Earth on YouTube"
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#c59b67] hover:bg-white/5 transition-colors"
+                      className="w-8 h-8 rounded-none border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#fba500] hover:bg-white/5 transition-colors"
                     >
                       <Youtube className="w-3.5 h-3.5" />
                     </a>
@@ -982,7 +972,7 @@ export const Navbar2: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Beyond Forever Earth on LinkedIn"
-                      className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#c59b67] hover:bg-white/5 transition-colors"
+                      className="w-8 h-8 rounded-none border border-white/20 flex items-center justify-center text-stone-300 hover:text-white hover:border-[#fba500] hover:bg-white/5 transition-colors"
                     >
                       <Linkedin className="w-3.5 h-3.5" />
                     </a>
@@ -1003,7 +993,7 @@ export const Navbar2: React.FC = () => {
                   setFullScreenMenuOpen(false);
                   onOpenPlanner();
                 }}
-                className="text-[#c59b67] hover:underline"
+                className="text-[#fba500] hover:underline"
               >
                 Start Your Itinerary
               </button>
