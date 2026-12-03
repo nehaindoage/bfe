@@ -53,7 +53,7 @@ export default async function LuxuryTravelPage({
   if (!itinerary) notFound();
 
   return (
-    <article className="bg-[#FAF8F5]">
+    <article className="bg-[#ededed]">
       <TravelHero itinerary={itinerary} />
       <TravelSectionNav />
       <TravelOverview itinerary={itinerary} />

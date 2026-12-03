@@ -130,7 +130,7 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
   return (
     <section id="destinations" className="py-24 sm:py-32 lg:py-36 bg-[#f0f0f0] relative overflow-hidden border-t border-stone-200/80">
       {/* Delicate ambient gold glow */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#c59b67]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#fba500]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/3 left-0 w-[450px] h-[450px] bg-stone-300/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
@@ -162,7 +162,7 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
           {flagship && (
             <div
               onClick={() => onSelectPackage(flagship)}
-              className="group cursor-pointer relative h-[480px] sm:h-[600px] lg:h-[680px] w-full  overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_60px_rgba(197,155,103,0.18)] transition-all duration-700 bg-stone-900"
+              className="group cursor-pointer relative h-[480px] sm:h-[600px] lg:h-[680px] w-full  overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_60px_rgba(251,165,0,0.18)] transition-all duration-700 bg-stone-900"
             >
               <img
                 src={flagship.image}
@@ -181,13 +181,13 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
                 </span>
               </div>
 
-              <div className="absolute top-6 right-6 sm:top-8 sm:right-8 w-10 h-10  bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 group-hover:bg-[#c59b67] group-hover:text-white transition-all duration-500">
+              <div className="absolute top-6 right-6 sm:top-8 sm:right-8 w-10 h-10  bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 group-hover:bg-[#fba500] group-hover:text-[#081726] transition-all duration-500">
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
 
               {/* Bottom minimal content: Title + Short 1-line description */}
               <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 max-w-2xl">
-                <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal group-hover:text-[#f3e7d3] transition-colors duration-300 leading-tight mb-2.5">
+                <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal group-hover:text-[#ffd166] transition-colors duration-300 leading-tight mb-2.5">
                   {flagship.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-200/90 font-light font-sans leading-relaxed line-clamp-2 sm:line-clamp-none">
@@ -203,7 +203,7 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
               <div
                 key={pkg.id}
                 onClick={() => onSelectPackage(pkg)}
-                className="group cursor-pointer relative h-[440px] sm:h-[520px] lg:h-[580px] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_60px_rgba(197,155,103,0.18)] transition-all duration-700 bg-stone-900"
+                className="group cursor-pointer relative h-[440px] sm:h-[520px] lg:h-[580px] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_24px_60px_rgba(251,165,0,0.18)] transition-all duration-700 bg-stone-900"
               >
                 <img
                   src={pkg.image}
@@ -220,12 +220,12 @@ export const PackagesSection2: React.FC<PackagesSectionProps> = ({
                   </span>
                 </div>
 
-                <div className="absolute top-6 right-6 sm:top-7 sm:right-7 w-9 h-9  bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 group-hover:bg-[#c59b67] group-hover:text-white transition-all duration-500">
+                <div className="absolute top-6 right-6 sm:top-7 sm:right-7 w-9 h-9  bg-white/10 backdrop-blur-md flex items-center justify-center text-white/80 group-hover:bg-[#fba500] group-hover:text-[#081726] transition-all duration-500">
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
 
                 <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8 sm:right-8">
-                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-normal group-hover:text-[#f3e7d3] transition-colors duration-300 leading-tight mb-2">
+                  <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-normal group-hover:text-[#ffd166] transition-colors duration-300 leading-tight mb-2">
                     {pkg.title}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-stone-200/90 font-light font-sans leading-relaxed">

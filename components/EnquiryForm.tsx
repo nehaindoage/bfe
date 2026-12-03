@@ -101,12 +101,12 @@ const STEP_META: { id: Step; title: string; copy: string; icon: typeof User }[] 
 ];
 
 const field =
-  'w-full bg-transparent border border-stone-300 rounded-md px-4 sm:px-5 py-4 sm:py-[18px] text-base sm:text-[17px] text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#081726] transition-colors';
+  'w-full bg-transparent border border-stone-300 rounded-none px-4 sm:px-5 py-4 sm:py-[18px] text-base sm:text-[17px] text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#fba500] transition-colors';
 const labelClass =
   'block text-[10px] tracking-[0.18em] uppercase text-stone-500 font-semibold mb-2 font-sans';
 const errorClass = 'mt-1.5 text-xs text-red-600';
 const chip =
-  'flex items-center gap-2.5 px-4 py-3 border border-stone-200 rounded-md text-sm text-stone-700 hover:border-[#c59b67] has-checked:border-[#c59b67] has-checked:bg-[#c59b67]/5 cursor-pointer transition-colors select-none';
+  'flex items-center gap-2.5 px-4 py-3 border border-stone-200 rounded-none text-sm text-stone-700 hover:border-[#fba500] has-checked:border-[#fba500] has-checked:bg-[#fba500]/5 cursor-pointer transition-colors select-none';
 const withCurrentValue = (options: string[], value: string) =>
   value && !options.includes(value) ? [value, ...options] : options;
 
@@ -116,7 +116,7 @@ const StepProgressLine: React.FC<{ progress: number }> = ({ progress }) => (
     aria-hidden="true"
   >
     <div
-      className="h-full bg-gradient-to-r from-[#dfb27d] via-[#c59b67] to-[#b68b55] transition-[width] duration-500 ease-out"
+      className="h-full bg-gradient-to-r from-[#ffd166] via-[#fba500] to-[#e69500] transition-[width] duration-500 ease-out"
       style={{ width: `${progress}%` }}
     />
   </div>
@@ -267,9 +267,9 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
     return (
       <div className="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24">
         <StepProgressLine progress={100} />
-        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-stone-200 shadow-sm px-6 sm:px-12 py-14 sm:py-20 text-center">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-[#c59b67] flex items-center justify-center mx-auto mb-7 sm:mb-8">
-            <Check className="w-6 h-6 sm:w-7 sm:h-7 text-[#b68b55] stroke-[2.25]" />
+        <div className="max-w-2xl mx-auto bg-white rounded-none border border-stone-200 shadow-sm px-6 sm:px-12 py-14 sm:py-20 text-center">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-none border border-[#fba500] flex items-center justify-center mx-auto mb-7 sm:mb-8">
+            <Check className="w-6 h-6 sm:w-7 sm:h-7 text-[#e69500] stroke-[2.25]" />
           </div>
           <h2 className="font-serif italic text-3xl sm:text-4xl text-[#081726] tracking-tight font-normal">
             We have your brief.
@@ -280,7 +280,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
           </p>
           <button
             onClick={handleDone}
-            className="mt-10 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#081726] hover:text-[#b68b55] transition-colors cursor-pointer"
+            className="mt-10 inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-[#081726] hover:text-[#e69500] transition-colors cursor-pointer"
           >
             <span>Return</span>
             <ArrowRight className="w-4 h-4" />
@@ -298,13 +298,13 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
     <form
       onSubmit={handleSubmit}
       id="enquiry-form"
-      className="w-full bg-[#FBFAF7] overflow-x-clip"
+      className="w-full bg-[#f0f0f0] overflow-x-clip"
     >
       {step > 1 && <StepProgressLine progress={completedProgress} />}
 
       <div className="grid lg:grid-cols-[minmax(0,44%)_1fr]">
         {/* Left panel — the step brief */}
-        <aside className="relative bg-[#FBFAF7] px-7 sm:px-10 lg:px-12 xl:px-14 pt-9 sm:pt-12 lg:pt-28 xl:pt-40 pb-6 lg:pb-16 xl:pb-40 flex flex-col border-b lg:border-b-0 lg:border-r border-stone-200/80 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto">
+        <aside className="relative bg-[#f0f0f0] px-7 sm:px-10 lg:px-12 xl:px-14 pt-9 sm:pt-12 lg:pt-28 xl:pt-40 pb-6 lg:pb-16 xl:pb-40 flex flex-col border-b lg:border-b-0 lg:border-r border-stone-200/80 lg:sticky lg:top-0 lg:h-screen lg:self-start lg:overflow-y-auto">
           <span className="text-[10px] tracking-[0.32em] uppercase text-stone-400 font-sans font-semibold">
             Travel Qoute
           </span>
@@ -322,12 +322,12 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
             <span className="text-[10px] tracking-[0.32em] uppercase text-stone-400 font-sans">
               Beyond Forever Earth
             </span>
-            <span className="w-6 h-px bg-[#c59b67]" aria-hidden="true" />
+            <span className="w-6 h-px bg-[#fba500]" aria-hidden="true" />
           </div>
         </aside>
 
         {/* Right panel — the fields */}
-        <div className="relative bg-[#FBFAF7] px-6 sm:px-10 lg:px-12 xl:px-16 py-9 sm:py-12 lg:py-24 xl:py-40 flex flex-col">
+        <div className="relative bg-[#f0f0f0] px-6 sm:px-10 lg:px-12 xl:px-16 py-9 sm:py-12 lg:py-24 xl:py-40 flex flex-col">
           <div key={step} className="animate-in fade-in slide-in-from-right-2 duration-300 flex-1">
             {step === 1 && (
               <div className="space-y-5 sm:space-y-6">
@@ -615,7 +615,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                           type="checkbox"
                           checked={experiences.includes(option)}
                           onChange={() => setExperiences((prev) => toggleInArray(prev, option))}
-                          className="w-4 h-4 rounded accent-[#c59b67] cursor-pointer"
+                          className="w-4 h-4 rounded accent-[#fba500] cursor-pointer"
                         />
                         <span>{option}</span>
                       </label>
@@ -632,7 +632,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                           type="checkbox"
                           checked={otherServices.includes(option)}
                           onChange={() => setOtherServices((prev) => toggleInArray(prev, option))}
-                          className="w-4 h-4 rounded accent-[#c59b67] cursor-pointer"
+                          className="w-4 h-4 rounded accent-[#fba500] cursor-pointer"
                         />
                         <span>{option}</span>
                       </label>
@@ -650,7 +650,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                           name="travel-insurance"
                           checked={travelInsurance === option}
                           onChange={() => setTravelInsurance(option)}
-                          className="w-4 h-4 accent-[#c59b67] cursor-pointer"
+                          className="w-4 h-4 accent-[#fba500] cursor-pointer"
                         />
                         <span>{option}</span>
                       </label>
@@ -663,7 +663,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                     type="checkbox"
                     checked={saveDetails}
                     onChange={(e) => setSaveDetails(e.target.checked)}
-                    className="w-4 h-4 rounded accent-[#c59b67] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#fba500] cursor-pointer"
                   />
                   <span>Save my email address &amp; name for future contact.</span>
                 </label>
@@ -696,7 +696,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                 <button
                   type="button"
                   onClick={goNext}
-                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#081726] hover:text-[#b68b55] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#081726] hover:text-[#e69500] transition-colors cursor-pointer"
                 >
                   <span>Proceed</span>
                   <ArrowRight className="w-4 h-4" />
@@ -705,7 +705,7 @@ export const JourneyEnquiryForm: React.FC<JourneyEnquiryFormProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#081726] hover:text-[#b68b55] disabled:opacity-50 disabled:cursor-wait transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-[#081726] hover:text-[#e69500] disabled:opacity-50 disabled:cursor-wait transition-colors cursor-pointer"
                 >
                   <span>{saving ? 'Submitting' : 'Submit'}</span>
                   <ArrowRight className="w-4 h-4" />

@@ -30,30 +30,30 @@ export default async function AccountPage() {
   const firstName = session.user.name?.trim().split(/\s+/)[0] ?? '';
 
   return (
-    <div className="bg-[#FBFAF7]"> 
-      <section className="relative overflow-hidden bg-[#081726] pt-32 pb-14 sm:pt-40 sm:pb-16">
+    <div className="bg-[#f0f0f0] pt-[60px] sm:pt-[84px]"> 
+      <section className="relative overflow-hidden bg-[#3f3f3f] pt-20 pb-14 sm:pt-24 sm:pb-16">
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <img
             src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794056940/Untitled-1.jpg_dmaxg6.jpg"
             alt="A private island seen from above, surrounded by turquoise water"
             className="w-full h-full object-cover opacity-55"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04101b]/95 via-[#04101b]/70 to-[#04101b]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05131f] via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2f2f2f]/95 via-[#2f2f2f]/70 to-[#2f2f2f]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3a3a3a] via-transparent to-black/30" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-                <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#c59b67] uppercase font-sans">
+                <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+                <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans">
                   My Account
                 </span>
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08]">
                 {firstName ? `${firstName}’s ` : 'Your '}
-                <span className="italic text-[#e8c697]">Bucket Lists</span>
+                <span className="italic text-[#ffd166]">Bucket Lists</span>
               </h1>
               <p className="mt-4 max-w-xl text-sm sm:text-base text-stone-300 font-light leading-relaxed">
                 Every journey you have saved, waiting for the right moment. Open one to revisit the
@@ -78,9 +78,9 @@ export default async function AccountPage() {
           </div>
 
           {bucketLists.length === 0 ? (
-            <div className="rounded-2xl border border-stone-200/80 bg-white px-6 sm:px-10 py-14 sm:py-20 text-center shadow-[0_24px_60px_-48px_rgba(8,23,38,0.4)]">
-              <div className="w-12 h-12 rounded-full border border-[#c59b67]/40 bg-[#c59b67]/10 flex items-center justify-center mx-auto">
-                <Compass className="w-5 h-5 text-[#b68b55]" strokeWidth={1.75} />
+            <div className="rounded-none border border-stone-200/80 bg-white px-6 sm:px-10 py-14 sm:py-20 text-center shadow-[0_24px_60px_-48px_rgba(63,63,63,0.4)]">
+              <div className="w-12 h-12 rounded-none border border-[#fba500]/40 bg-[#fba500]/10 flex items-center justify-center mx-auto">
+                <Compass className="w-5 h-5 text-[#e69500]" strokeWidth={1.75} />
               </div>
               <h2 className="mt-5 font-serif text-2xl sm:text-3xl text-[#081726] tracking-tight">
                 No bucket lists yet
@@ -90,7 +90,7 @@ export default async function AccountPage() {
               </p>
               <Link
                 href="/create-the-bucketlist"
-                className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#dfb27d] via-[#c59b67] to-[#b68b55] text-[#241a08] text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all shadow-[0_6px_16px_-6px_rgba(197,155,103,0.55)]"
+                className="mt-7 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-none bg-gradient-to-r from-[#ffd166] via-[#fba500] to-[#e69500] text-[#081726] text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all shadow-[0_6px_16px_-6px_rgba(251,165,0,0.55)]"
               >
                 <span>Start Your Bucket List</span>
                 <ArrowRight className="w-4 h-4" />
@@ -102,13 +102,13 @@ export default async function AccountPage() {
                 <Link
                   key={item.id}
                   href={`/account/bucket-lists/${item.id}`}
-                  className="group flex flex-col rounded-2xl border border-stone-200/80 bg-white p-5 sm:p-6 shadow-[0_18px_40px_-36px_rgba(8,23,38,0.35)] hover:border-[#c59b67]/60 hover:shadow-[0_24px_50px_-32px_rgba(8,23,38,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b67] transition-all"
+                  className="group flex flex-col rounded-none border border-stone-200/80 bg-white p-5 sm:p-6 shadow-[0_18px_40px_-36px_rgba(63,63,63,0.35)] hover:border-[#fba500]/60 hover:shadow-[0_24px_50px_-32px_rgba(63,63,63,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500] transition-all"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase font-semibold text-[#b68b55] leading-snug">
+                    <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase font-semibold text-[#e69500] leading-snug">
                       {item.category}
                     </span>
-                    <span className="shrink-0 rounded-full border border-[#c59b67]/30 bg-[#c59b67]/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[#8a6a35]">
+                    <span className="shrink-0 rounded-none border border-[#fba500]/30 bg-[#fba500]/10 px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-[#e69500]">
                       {formatBucketStatus(item.status)}
                     </span>
                   </div>
@@ -117,27 +117,27 @@ export default async function AccountPage() {
                     {item.destination}
                   </h2>
                   <p className="mt-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-stone-400">
-                    <MapPin className="w-3 h-3 shrink-0 text-[#c59b67]" />
+                    <MapPin className="w-3 h-3 shrink-0 text-[#fba500]" />
                     {item.location}
                   </p>
 
                   <dl className="mt-5 space-y-2.5 text-[13px] text-stone-600">
                     <div className="flex items-center gap-2">
-                      <CalendarDays className="w-3.5 h-3.5 shrink-0 text-[#c59b67]" />
+                      <CalendarDays className="w-3.5 h-3.5 shrink-0 text-[#fba500]" />
                       <dt className="sr-only">Dates</dt>
                       <dd>
                         {formatBucketDate(item.startDate)} – {formatBucketDate(item.endDate)}
                       </dd>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 shrink-0 text-[#c59b67]" />
+                      <Clock className="w-3.5 h-3.5 shrink-0 text-[#fba500]" />
                       <dt className="sr-only">Duration</dt>
                       <dd>
                         {item.days} days · {item.days - 1} nights
                       </dd>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Wallet className="w-3.5 h-3.5 shrink-0 text-[#c59b67]" />
+                      <Wallet className="w-3.5 h-3.5 shrink-0 text-[#fba500]" />
                       <dt className="sr-only">Indicative price</dt>
                       <dd>From {formatBucketPrice(item.price)}</dd>
                     </div>
@@ -147,7 +147,7 @@ export default async function AccountPage() {
                     <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#081726]">
                       View details
                     </span>
-                    <ArrowRight className="w-4 h-4 text-[#c59b67] transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 text-[#fba500] transition-transform group-hover:translate-x-1" />
                   </div>
                 </Link>
               ))}

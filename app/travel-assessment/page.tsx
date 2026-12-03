@@ -33,29 +33,29 @@ export default async function TravelAssessmentPage() {
   const wizardSteps = steps.length > 0 ? steps : [[]];
 
   return (
-    <div className="bg-[#faf8f5]">
+    <div className="bg-[#f0f0f0] pt-[60px] sm:pt-[84px]">
       {/* Page hero */}
-      <section className="relative overflow-hidden bg-[#05131f] pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <section className="relative overflow-hidden bg-[#3a3a3a] pt-20 pb-16 sm:pt-24 sm:pb-20">
         <div className="absolute inset-0 z-0">
           <img
             src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794056940/Untitled-1.jpg_dmaxg6.jpg"
             alt="A sweeping view over a coastline at golden hour"
             className="w-full h-full object-cover opacity-60"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04101b]/95 via-[#04101b]/75 to-[#04101b]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05131f] via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2f2f2f]/95 via-[#2f2f2f]/75 to-[#2f2f2f]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3a3a3a] via-transparent to-black/30" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[1px] bg-[#c59b67]" />
-            <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#c59b67] uppercase font-sans">
+            <span className="w-8 h-[1px] bg-[#fba500]" />
+            <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans">
               Bespoke Journey Design
             </span>
           </div>
 
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08] max-w-3xl">
-            Travel <span className="italic text-[#e8c697]">Assessment</span>
+            Travel <span className="italic text-[#ffd166]">Assessment</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-sm sm:text-base font-sans text-stone-200 font-light leading-relaxed">
@@ -71,11 +71,11 @@ export default async function TravelAssessmentPage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="p-0">
             {/* <div className="text-center mb-8 sm:mb-10">
-              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] text-[#c59b67] uppercase font-semibold block mb-3 font-sans">
+              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] text-[#fba500] uppercase font-semibold block mb-3 font-sans">
                 Private Travel Assessment
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-[#081726] font-normal tracking-tight leading-[1.12] mb-3">
-                Help Us <span className="italic text-[#c59b67]">Understand You</span>
+                Help Us <span className="italic text-[#fba500]">Understand You</span>
               </h2>
               <p className="text-sm sm:text-base text-stone-500 font-light leading-relaxed max-w-2xl mx-auto">
                 Each step shows nine curated questions. The last few minutes are just about

@@ -42,7 +42,7 @@ export const TravelMap: React.FC<{ stops: TravelRouteStop[] }> = ({ stops }) => 
       const points = stops.map((stop) => L.latLng(stop.coords[0], stop.coords[1]));
 
       L.polyline(points, {
-        color: '#b68b55',
+        color: '#e69500',
         weight: 2,
         opacity: 0.95,
         lineJoin: 'round',

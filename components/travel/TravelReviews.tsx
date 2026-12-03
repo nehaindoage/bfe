@@ -27,28 +27,28 @@ export const TravelReviews: React.FC = () => {
   if (!active) return null;
 
   return (
-    <section id="reviews" className="scroll-mt-[132px] relative overflow-hidden bg-[#081726] py-20 sm:py-24 lg:py-28">
+    <section id="reviews" className="scroll-mt-[132px] relative overflow-hidden bg-[#3f3f3f] py-20 sm:py-24 lg:py-28">
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[320px] bg-[#c59b67]/10 rounded-full blur-[130px] pointer-events-none"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[320px] bg-[#fba500]/10 rounded-full blur-[130px] pointer-events-none"
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <div className="flex items-center justify-center gap-3 mb-5">
-          <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-          <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+          <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+          <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
             Guest Reviews
           </span>
-          <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
+          <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
         </div>
 
         <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-[1.12]">
-          What Our <span className="italic text-[#e8c697]">Guests Say</span>
+          What Our <span className="italic text-[#ffd166]">Guests Say</span>
         </h2>
 
         <div key={active.id} className="mt-10">
           <span
             aria-hidden="true"
-            className="block font-serif text-5xl leading-none text-[#c59b67]/60 select-none"
+            className="block font-serif text-5xl leading-none text-[#fba500]/60 select-none"
           >
             &ldquo;
           </span>
@@ -58,7 +58,7 @@ export const TravelReviews: React.FC = () => {
           </blockquote>
 
           <div className="mt-8">
-            <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#e8c697]">
+            <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#ffd166]">
               {active.name}
             </p>
             <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] text-stone-400">
@@ -72,7 +72,7 @@ export const TravelReviews: React.FC = () => {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous review"
-            className="w-10 h-10 rounded-full border border-white/25 text-stone-300 flex items-center justify-center transition-colors hover:border-[#c59b67] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c59b67]"
+            className="w-10 h-10 rounded-full border border-white/25 text-stone-300 flex items-center justify-center transition-colors hover:border-[#fba500] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#fba500]"
           >
             <ChevronLeft className="w-4 h-4" />
           </button> */}
@@ -85,7 +85,7 @@ export const TravelReviews: React.FC = () => {
                 onClick={() => setIndex(reviewIndex)}
                 aria-label={`View review by ${review.name}`}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  reviewIndex === index ? 'w-6 bg-[#c59b67]' : 'w-1.5 bg-white/25 hover:bg-white/50'
+                  reviewIndex === index ? 'w-6 bg-[#fba500]' : 'w-1.5 bg-white/25 hover:bg-white/50'
                 }`}
               />
             ))}
@@ -95,7 +95,7 @@ export const TravelReviews: React.FC = () => {
             type="button"
             onClick={() => go(1)}
             aria-label="Next review"
-            className="w-10 h-10 rounded-full border border-white/25 text-stone-300 flex items-center justify-center transition-colors hover:border-[#c59b67] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#c59b67]"
+            className="w-10 h-10 rounded-full border border-white/25 text-stone-300 flex items-center justify-center transition-colors hover:border-[#fba500] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#fba500]"
           >
             <ChevronRight className="w-4 h-4" />
           </button> */}

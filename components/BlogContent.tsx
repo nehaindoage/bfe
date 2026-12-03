@@ -19,7 +19,7 @@ const Inline: React.FC<{ text: string }> = ({ text }) => {
         }
         if (segment.type === 'code') {
           return (
-            <code key={index} className="px-1.5 py-0.5 rounded bg-stone-100 text-[0.9em] text-[#8a6a35]">
+            <code key={index} className="px-1.5 py-0.5 rounded-none bg-stone-100 text-[0.9em] text-[#e69500]">
               {segment.text}
             </code>
           );
@@ -32,7 +32,7 @@ const Inline: React.FC<{ text: string }> = ({ text }) => {
               href={segment.href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
-              className="text-[#8a6a35] underline decoration-[#c59b67]/50 underline-offset-4 hover:decoration-[#c59b67] transition-colors"
+              className="text-[#e69500] underline decoration-[#fba500]/50 underline-offset-4 hover:decoration-[#fba500] transition-colors"
             >
               {segment.text}
             </a>
@@ -66,7 +66,7 @@ const Block: React.FC<{ block: BlogBlock }> = ({ block }) => {
           ))}
         </ol>
       ) : (
-        <ul className="list-disc pl-5 sm:pl-6 space-y-2.5 my-6 text-stone-700 marker:text-[#c59b67]">
+        <ul className="list-disc pl-5 sm:pl-6 space-y-2.5 my-6 text-stone-700 marker:text-[#fba500]">
           {block.items.map((item, index) => (
             <li key={index} className="pl-1 leading-relaxed">
               <Inline text={item} />
@@ -76,7 +76,7 @@ const Block: React.FC<{ block: BlogBlock }> = ({ block }) => {
       );
     case 'quote':
       return (
-        <blockquote className="my-10 border-l-2 border-[#c59b67] pl-6 sm:pl-8">
+        <blockquote className="my-10 border-l-2 border-[#fba500] pl-6 sm:pl-8">
           <p className="font-serif text-2xl sm:text-[28px] italic text-[#081726] leading-snug">
             <Inline text={block.text} />
           </p>

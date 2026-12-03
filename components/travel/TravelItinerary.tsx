@@ -64,18 +64,18 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
   if (!chapter) return null;
 
   return (
-    <section id="itinerary" className="scroll-mt-[132px] bg-[#FAF8F5] py-16 sm:py-20 lg:py-24 border-t border-stone-200/70">
+    <section id="itinerary" className="scroll-mt-[132px] bg-[#ededed] py-16 sm:py-20 lg:py-24 border-t border-stone-200/70">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+            <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
               Sample Itinerary
             </span>
           </div>
 
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] tracking-tight text-[#081726] leading-[1.08]">
-            Twenty-two days, <span className="italic text-[#c59b67]">one route</span>
+            Twenty-two days, <span className="italic text-[#fba500]">one route</span>
           </h2>
 
           {/* <p className="mt-5 text-sm sm:text-[15px] text-stone-500 leading-[1.9] font-light">
@@ -85,11 +85,11 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
         </div>
 
         {/* At a glance */}
-        {/* <div className="mt-10 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-[0_18px_40px_-36px_rgba(8,23,38,0.35)]">
+        {/* <div className="mt-10 overflow-hidden rounded-none border border-stone-200/80 bg-white shadow-[0_18px_40px_-36px_rgba(63,63,63,0.35)]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-stone-200 bg-[#FAF8F5]">
+                <tr className="border-b border-stone-200 bg-[#ededed]">
                   <th scope="col" className="px-5 py-3.5 text-[10px] tracking-[0.2em] uppercase text-stone-500 font-semibold">
                     Days
                   </th>
@@ -105,7 +105,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                 {itinerary.summary.map((row) => (
                   <tr key={row.country} className="border-b border-stone-100 align-top last:border-0">
                     <td className="px-5 py-5 whitespace-nowrap">
-                      <span className="font-serif italic text-lg text-[#c59b67]">{row.days}</span>
+                      <span className="font-serif italic text-lg text-[#fba500]">{row.days}</span>
                     </td>
                     <td className="px-5 py-5">
                       <p className="font-serif text-[17px] text-[#081726] leading-snug">{row.country}</p>
@@ -120,7 +120,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
         </div> */}
 
         {/* Unified country card + days accordion */}
-        <div className="mt-12 overflow-hidden rounded-3xl border border-stone-200/80 bg-white shadow-[0_24px_60px_-48px_rgba(8,23,38,0.5)]">
+        <div className="mt-12 overflow-hidden rounded-none border border-stone-200/80 bg-white shadow-[0_24px_60px_-48px_rgba(63,63,63,0.5)]">
           {/* Header Image */}
           <div className="relative h-56 sm:h-64 lg:h-72 bg-stone-900">
             <img
@@ -130,10 +130,10 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
               loading="lazy"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#081726]/90 via-[#081726]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#3f3f3f]/90 via-[#3f3f3f]/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-8">
               <div>
-                <span className="text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-[#e8c697] font-semibold font-sans">
+                <span className="text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-[#ffd166] font-semibold font-sans">
                   Part {String(active + 1).padStart(2, '0')} · Central Asia
                 </span>
                 <h3 className="mt-1 font-serif text-3xl sm:text-4xl text-white tracking-tight">
@@ -147,12 +147,12 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
           </div>
 
           {/* Continuous Timeline Strip */}
-          <div className="relative flex items-center border-t border-b border-stone-200/80 bg-[#FCFBF9] px-2 sm:px-4 py-3">
+          <div className="relative flex items-center border-t border-b border-stone-200/80 bg-[#f7f7f7] px-2 sm:px-4 py-3">
             <button
               type="button"
               onClick={() => selectChapter(active - 1)}
               aria-label="Previous country"
-              className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#c59b67] hover:text-[#8a6a35] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b67]"
+              className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#fba500] hover:text-[#e69500] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -190,13 +190,13 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                             : index === total - 1
                             ? 'left-0 right-1/2'
                             : 'left-0 right-0'
-                        } ${isPassed || isActive ? 'bg-[#c59b67]' : 'bg-stone-300'}`}
+                        } ${isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'}`}
                       />
 
                       {index > 0 && (
                         <span
                           className={`absolute left-0 right-1/2 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
-                            isPassed || isActive ? 'bg-[#c59b67]' : 'bg-stone-300'
+                            isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'
                           }`}
                         />
                       )}
@@ -204,7 +204,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                       {index < total - 1 && (
                         <span
                           className={`absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
-                            isPassed ? 'bg-[#c59b67]' : 'bg-stone-300'
+                            isPassed ? 'bg-[#fba500]' : 'bg-stone-300'
                           }`}
                         />
                       )}
@@ -212,12 +212,12 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                       <span
                         className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 ${
                           isActive
-                            ? 'h-6 w-6 bg-white ring-4 ring-[#c59b67]/20 border-2 border-[#c59b67]'
-                            : 'h-3.5 w-3.5 bg-[#c59b67]'
+                            ? 'h-6 w-6 bg-white ring-4 ring-[#fba500]/20 border-2 border-[#fba500]'
+                            : 'h-3.5 w-3.5 bg-[#fba500]'
                         }`}
                       >
                         {isActive && (
-                          <span className="h-2 w-2 rounded-full bg-[#8a6a35]" />
+                          <span className="h-2 w-2 rounded-full bg-[#e69500]" />
                         )}
                       </span>
                     </div>
@@ -235,7 +235,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                     <span
                       className={`mt-1.5 text-[9px] sm:text-[10px] tracking-[0.18em] uppercase transition-colors ${
                         isActive
-                          ? 'font-bold text-[#8a6a35]'
+                          ? 'font-bold text-[#e69500]'
                           : 'font-semibold text-stone-400 group-hover:text-stone-600'
                       }`}
                     >
@@ -250,7 +250,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
               type="button"
               onClick={() => selectChapter(active + 1)}
               aria-label="Next country"
-              className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#c59b67] hover:text-[#8a6a35] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b67]"
+              className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#fba500] hover:text-[#e69500] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -274,14 +274,14 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                     aria-expanded={isOpen}
                     className="group flex w-full items-center gap-4 py-4 text-left cursor-pointer focus-visible:outline-none sm:gap-6"
                   >
-                    <span className="w-14 shrink-0 font-serif italic text-base text-[#c59b67] sm:w-16 sm:text-lg">
+                    <span className="w-14 shrink-0 font-serif italic text-base text-[#fba500] sm:w-16 sm:text-lg">
                       Day {day.day}
                     </span>
-                    <span className="flex-1 font-serif text-lg tracking-tight text-[#081726] transition-colors group-hover:text-[#b68b55] sm:text-[20px]">
+                    <span className="flex-1 font-serif text-lg tracking-tight text-[#081726] transition-colors group-hover:text-[#e69500] sm:text-[20px]">
                       {day.title}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#c59b67] transition-transform duration-300 ${
+                      className={`w-4 h-4 shrink-0 text-[#fba500] transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -292,11 +292,11 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                     <div className="pb-8 sm:pl-[88px]">
                       {/* 1. ABOVE PARAGRAPH: Info Highlights (Meals, Travel, Overnight Stay) */}
                    {/* 1. ABOVE PARAGRAPH: Info Highlights (Stacked Vertically) */}
-<dl className="mb-6 flex flex-col divide-y divide-stone-200/80 rounded-2xl border border-stone-200/80 bg-[#FAF8F5]">
+<dl className="mb-6 flex flex-col divide-y divide-stone-200/80 rounded-none border border-stone-200/80 bg-[#ededed]">
   {/* Meals */}
   <div className="flex items-center gap-3.5 p-3.5 sm:px-5 sm:py-4">
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 shadow-xs">
-      <UtensilsCrossed className="w-4 h-4 text-[#c59b67]" aria-hidden="true" />
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-white border border-stone-200 shadow-xs">
+      <UtensilsCrossed className="w-4 h-4 text-[#fba500]" aria-hidden="true" />
     </div>
     <div className="flex flex-1 flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
       <dt className="text-[10px] uppercase tracking-[0.16em] font-bold text-stone-400">
@@ -310,8 +310,8 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
 
   {/* Travel */}
   <div className="flex items-center gap-3.5 p-3.5 sm:px-5 sm:py-4">
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 shadow-xs">
-      <Route className="w-4 h-4 text-[#c59b67]" aria-hidden="true" />
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-white border border-stone-200 shadow-xs">
+      <Route className="w-4 h-4 text-[#fba500]" aria-hidden="true" />
     </div>
     <div className="flex flex-1 flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
       <dt className="text-[10px] uppercase tracking-[0.16em] font-bold text-stone-400">
@@ -325,8 +325,8 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
 
   {/* Overnight */}
   <div className="flex items-center gap-3.5 p-3.5 sm:px-5 sm:py-4">
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white border border-stone-200 shadow-xs">
-      <BedDouble className="w-4 h-4 text-[#c59b67]" aria-hidden="true" />
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-none bg-white border border-stone-200 shadow-xs">
+      <BedDouble className="w-4 h-4 text-[#fba500]" aria-hidden="true" />
     </div>
     <div className="flex flex-1 flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
       <dt className="text-[10px] uppercase tracking-[0.16em] font-bold text-stone-400">
@@ -355,7 +355,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                       <div className="mt-8 pt-6 border-t border-stone-200/70">
                         <div className="flex items-center justify-between mb-4">
                           <div>
-                            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#c59b67]">
+                            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#fba500]">
                               Where You Stay
                             </span>
                             <h4 className="font-serif text-lg sm:text-xl text-[#081726] tracking-tight">
@@ -371,7 +371,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                           {DUMMY_HOTELS.map((hotel, idx) => (
                             <div
                               key={idx}
-                              className="group flex flex-col overflow-hidden rounded-xl border border-stone-200/80 bg-white transition duration-200 hover:border-stone-300 hover:shadow-md"
+                              className="group flex flex-col overflow-hidden rounded-none border border-stone-200/80 bg-white transition duration-200 hover:border-stone-300 hover:shadow-md"
                             >
                               <div className="relative h-40 w-full overflow-hidden bg-stone-100">
                                 <img
@@ -381,17 +381,17 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
                                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                                 <div className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-stone-800 backdrop-blur-xs">
-                                  <Star className="h-3 w-3 fill-[#c59b67] text-[#c59b67]" />
+                                  <Star className="h-3 w-3 fill-[#fba500] text-[#fba500]" />
                                   <span>{hotel.rating}-Star</span>
                                 </div>
-                                <span className="absolute bottom-2.5 left-2.5 rounded-md bg-[#081726]/80 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-xs">
+                                <span className="absolute bottom-2.5 left-2.5 rounded-none bg-[#3f3f3f]/80 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-xs">
                                   {hotel.type}
                                 </span>
                               </div>
 
                               <div className="flex flex-1 flex-col p-4">
                                 <div className="flex items-center gap-1 text-[11px] text-stone-400">
-                                  <MapPin className="h-3 w-3 text-[#c59b67]" />
+                                  <MapPin className="h-3 w-3 text-[#fba500]" />
                                   <span>{hotel.location}</span>
                                 </div>
                                 <h5 className="mt-1 font-serif text-[16px] font-medium leading-snug text-[#081726]">

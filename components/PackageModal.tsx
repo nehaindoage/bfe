@@ -19,7 +19,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col font-sans"
+        className="relative w-full max-w-3xl bg-white rounded-none shadow-2xl border border-stone-200 overflow-hidden max-h-[92vh] flex flex-col font-sans"
         role="dialog"
         aria-modal="true"
       >
@@ -36,7 +36,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-9 h-9 rounded-none bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -44,7 +44,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
 
           {/* Banner bottom info */}
           <div className="absolute bottom-5 left-6 right-6 text-white">
-            <span className="text-[10px] tracking-[0.25em] text-[#c59b67] uppercase font-semibold block mb-1">
+            <span className="text-[10px] tracking-[0.25em] text-[#fba500] uppercase font-semibold block mb-1">
               CURATED ITINERARY
             </span>
             <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white">
@@ -52,12 +52,12 @@ export const PackageModal: React.FC<PackageModalProps> = ({
             </h3>
             <div className="flex items-center gap-4 text-xs text-stone-200 mt-2 font-light">
               <span className="flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-[#c59b67]" />
+                <Calendar className="w-3.5 h-3.5 text-[#fba500]" />
                 {pkg.duration}
               </span>
               <span>·</span>
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#c59b67]" />
+                <MapPin className="w-3.5 h-3.5 text-[#fba500]" />
                 {pkg.locations.join(' · ')}
               </span>
             </div>
@@ -77,15 +77,15 @@ export const PackageModal: React.FC<PackageModalProps> = ({
           </div>
 
           {/* Handcrafted Highlights */}
-          <div className="bg-[#faf8f5] rounded-xl p-5 border border-stone-200/70">
+          <div className="bg-[#f3f3f3] rounded-none p-5 border border-stone-200/70">
             <h4 className="text-xs font-semibold text-stone-900 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#c59b67]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#fba500]" />
               <span>Bespoke Inclusions & Highlights</span>
             </h4>
             <ul className="space-y-2.5">
               {pkg.highlights.map((highlight, index) => (
                 <li key={index} className="flex items-start gap-2.5 text-xs text-stone-700 leading-normal">
-                  <Check className="w-3.5 h-3.5 text-[#c59b67] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#fba500] shrink-0 mt-0.5" />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -97,12 +97,12 @@ export const PackageModal: React.FC<PackageModalProps> = ({
             <Link
               href={`/luxury-travel/${pkg.itinerarySlug}`}
               onClick={onClose}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-[#c59b67]/40 bg-[#c59b67]/5 px-4 py-3.5 transition-colors hover:border-[#c59b67] hover:bg-[#c59b67]/10"
+              className="group flex items-center justify-between gap-3 rounded-none border border-[#fba500]/40 bg-[#fba500]/5 px-4 py-3.5 transition-colors hover:border-[#fba500] hover:bg-[#fba500]/10"
             >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a6a35]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e69500]">
                 View the full day-by-day itinerary
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0 text-[#c59b67] transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="w-4 h-4 shrink-0 text-[#fba500] transition-transform group-hover:translate-x-1" />
             </Link>
           )}
 
@@ -125,7 +125,7 @@ export const PackageModal: React.FC<PackageModalProps> = ({
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <a
                 href={'/enquiry'}
-                className="w-full sm:w-auto px-6 py-3 bg-[#c59b67] hover:bg-[#b68b55] active:scale-[0.98] text-[#081726] text-xs font-semibold tracking-wider uppercase rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 bg-[#fba500] hover:bg-[#e69500] active:scale-[0.98] text-[#081726] text-xs font-semibold tracking-wider uppercase rounded-none transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Customize This Journey</span>
                 <ArrowRight className="w-3.5 h-3.5" />

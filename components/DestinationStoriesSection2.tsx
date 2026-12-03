@@ -107,7 +107,7 @@ export const DestinationStoriesSection2: React.FC<DestinationStoriesSectionProps
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-3xl text-[#081726] tracking-tight leading-snug mb-3 group-hover:text-[#b68b55] transition-colors max-w-2xl">
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#081726] tracking-tight leading-snug mb-3 group-hover:text-[#e69500] transition-colors max-w-2xl">
                   {story.title}
                 </h3>
 

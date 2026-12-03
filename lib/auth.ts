@@ -4,6 +4,7 @@ import NextAuth from 'next-auth';
 import Google from 'next-auth/providers/google';
 import Credentials from 'next-auth/providers/credentials';
 import { prisma } from './prisma';
+import { verifyPassword } from './password';
 
 const safeEqual = (a: string, b: string) => {
   const aBuf = Buffer.from(a);
@@ -23,18 +24,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        const adminEmail = process.env.ADMIN_EMAIL;
-        const adminPassword = process.env.ADMIN_PASSWORD;
-        if (!adminEmail || !adminPassword) return null;
-
         const email = String(credentials?.email ?? '').trim().toLowerCase();
         const password = String(credentials?.password ?? '');
         if (!email || !password) return null;
 
-        if (safeEqual(email, adminEmail.toLowerCase()) && safeEqual(password, adminPassword)) {
+        const adminEmail = process.env.ADMIN_EMAIL;
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (
+          adminEmail &&
+          adminPassword &&
+          safeEqual(email, adminEmail.toLowerCase()) &&
+          safeEqual(password, adminPassword)
+        ) {
           return { id: 'admin', name: 'Administrator', email: adminEmail };
         }
-        return null;
+
+        const user = await prisma.user.findUnique({ where: { email } });
+        if (!user?.passwordHash) return null;
+        if (!verifyPassword(password, user.passwordHash)) return null;
+
+        return { id: user.id, name: user.name, email: user.email, image: user.image };
       },
     }),
   ],

@@ -20,7 +20,7 @@ export const PlanPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-[#FBFAF7]">
+    <div className="bg-[#f0f0f0]">
       {/* Enquiry form */}
       <section id="enquiry" className="pt-28 sm:pt-32 lg:pt-10 ">
         <div className="max-w-7xl mx-auto ">

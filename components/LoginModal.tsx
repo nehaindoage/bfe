@@ -2,11 +2,13 @@
 
 import React, { useState } from 'react';
 import { signIn } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 
 interface LoginModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onSwitchToSignup: () => void;
 }
 
 const GoogleIcon: React.FC = () => (
@@ -30,39 +32,83 @@ const GoogleIcon: React.FC = () => (
   </svg>
 );
 
-export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
+const inputClass =
+  'w-full rounded-none border border-stone-300 bg-[#f7f7f7] px-3.5 py-3 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#fba500] focus:outline-none transition-colors';
+
+export const LoginModal: React.FC<LoginModalProps> = ({
+  isOpen,
+  onClose,
+  onSwitchToSignup,
+}) => {
+  const router = useRouter();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleGoogleLogin = async () => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError('');
+
+    if (!email.trim() || !password) {
+      setError('Please enter your email and password.');
+      return;
+    }
+
     setLoading(true);
+    try {
+      const res = await signIn('credentials', {
+        email: email.trim(),
+        password,
+        redirect: false,
+      });
+
+      if (res?.error) {
+        setError('Invalid email or password.');
+        setLoading(false);
+        return;
+      }
+
+      setLoading(false);
+      onClose();
+      router.refresh();
+    } catch {
+      setError('Something went wrong. Please try again.');
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    setGoogleLoading(true);
     try {
       await signIn('google', { redirectTo: window.location.href });
     } catch {
-      setLoading(false);
+      setGoogleLoading(false);
     }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden font-sans"
+        className="relative w-full max-w-md bg-white rounded-none shadow-2xl border border-stone-200 overflow-hidden font-sans"
         role="dialog"
         aria-modal="true"
+        aria-label="Sign in to your account"
       >
-        <div className="px-6 py-5 bg-[#081726] text-white flex items-center justify-between border-b border-white/10">
+        <div className="px-6 py-5 bg-[#3f3f3f] text-white flex items-center justify-between border-b border-white/10">
           <div>
-            <span className="text-[10px] tracking-[0.25em] text-[#c59b67] uppercase font-semibold block mb-0.5">
+            <span className="text-[10px] tracking-[0.25em] text-[#fba500] uppercase font-semibold block mb-0.5">
               MEMBERS
             </span>
-            <h3 className="font-serif text-xl font-normal text-white">
-              Create Your Account
-            </h3>
+            <h3 className="font-serif text-xl font-normal text-white">Sign In</h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-none bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -71,20 +117,92 @@ export const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
         <div className="p-6 sm:p-8">
           <p className="text-xs text-stone-600 leading-relaxed mb-6">
-            Save your itineraries, track enquiry status, and unlock member-only
-            journeys. Sign in with your Google account to get started in seconds.
+            Welcome back. Sign in to save itineraries, track enquiry status and access
+            member-only journeys.
           </p>
+
+          {error && (
+            <p
+              role="alert"
+              className="mb-4 rounded-none border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-600"
+            >
+              {error}
+            </p>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label
+                htmlFor="login-email"
+                className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500"
+              >
+                Email
+              </label>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@example.com"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password"
+                className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-500"
+              >
+                Password
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Your password"
+                className={inputClass}
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading || googleLoading}
+              className="w-full rounded-none bg-[#fba500] px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#081726] transition-colors hover:bg-[#e69500] cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            >
+              {loading ? 'Signing In...' : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="my-5 flex items-center gap-3" aria-hidden="true">
+            <span className="h-px flex-1 bg-stone-200" />
+            <span className="text-[10px] uppercase tracking-[0.2em] text-stone-400">or</span>
+            <span className="h-px flex-1 bg-stone-200" />
+          </div>
 
           <button
             onClick={handleGoogleLogin}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-stone-300 hover:border-[#c59b67] hover:bg-stone-50 text-stone-900 text-xs font-semibold tracking-wider uppercase rounded-xl transition-all shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            disabled={loading || googleLoading}
+            className="w-full flex items-center justify-center gap-3 rounded-none border border-stone-300 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-stone-900 transition-all shadow-sm hover:border-[#fba500] hover:bg-stone-50 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
             <GoogleIcon />
-            <span>{loading ? 'Redirecting…' : 'Login with Google'}</span>
+            <span>{googleLoading ? 'Redirecting...' : 'Login with Google'}</span>
           </button>
 
-          <p className="mt-5 text-[10px] text-stone-400 text-center leading-relaxed">
+          <p className="mt-6 text-center text-xs text-stone-500">
+            New here?{' '}
+            <button
+              type="button"
+              onClick={onSwitchToSignup}
+              className="font-semibold text-[#e69500] underline-offset-4 transition-colors hover:text-[#081726] hover:underline cursor-pointer"
+            >
+              Create an account
+            </button>
+          </p>
+
+          <p className="mt-4 text-[10px] text-stone-400 text-center leading-relaxed">
             By continuing you agree to our privacy policy and terms.
           </p>
         </div>

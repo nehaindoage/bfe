@@ -41,7 +41,7 @@ export const FavoritesSection2: React.FC<FavoritesSectionProps> = ({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header matching PackagesSection header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20 sm:mb-24">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-24">
           <div>
             <div className="flex items-center gap-3 mb-3.5">
               <span className="w-8 h-[1px] bg-[#fba500]" />
@@ -80,7 +80,7 @@ export const FavoritesSection2: React.FC<FavoritesSectionProps> = ({
                   {fav.num}
                 </span> */}
 
-                <div className="relative h-[320px] sm:h-[400px] lg:h-[480px]  overflow-hidden bg-stone-900 shadow-xl shadow-stone-900/10">
+                <div className="relative h-[280px] sm:h-[400px] lg:h-[480px]  overflow-hidden bg-stone-900 shadow-xl shadow-stone-900/10">
                   <img
                     src={fav.image}
                     alt={fav.alt}
@@ -94,7 +94,7 @@ export const FavoritesSection2: React.FC<FavoritesSectionProps> = ({
 
             const textCard = (
               <div
-                className={`relative z-20 bg-[#fba500] border border-[#081726]/10 shadow-2xl shadow-stone-900/10 p-7 sm:p-9 -mt-12 mx-4 sm:mx-6 md:mt-0 md:mx-0 md:w-[45%] ${
+                className={`relative z-20 bg-[#fba500] border border-[#081726]/10 shadow-2xl shadow-stone-900/10 p-6 sm:p-9 -mt-10 sm:-mt-12 md:mt-0 md:mx-0 md:w-[45%] ${
                   imageFirst ? 'md:-ml-24 lg:-ml-32' : 'md:-mr-24 lg:-mr-32 md:order-1'
                 }`}
               >
@@ -126,7 +126,7 @@ export const FavoritesSection2: React.FC<FavoritesSectionProps> = ({
                 className="group block w-full text-left cursor-pointer focus-visible:outline-none"
                 aria-label={`Find out more about ${fav.title}`}
               >
-                <div className="relative md:flex md:items-center">
+                <div className="relative px-4 sm:px-6 md:px-0 md:flex md:items-center">
                   {imageFirst ? (
                     <>
                       {imageBlock}

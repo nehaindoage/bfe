@@ -10,12 +10,12 @@ interface AssessmentWizardProps {
 }
 
 const inputClass =
-  'w-full bg-transparent border-0 border-b border-stone-300 rounded-none px-0 py-3 text-base sm:text-lg text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#c59b67] transition-colors';
+  'w-full bg-transparent border-0 border-b border-stone-300 rounded-none px-0 py-3 text-base sm:text-lg text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-[#fba500] transition-colors';
 const labelClass = 'block text-sm sm:text-base font-semibold text-stone-900 mb-1.5';
 const errorClass = 'mt-1.5 text-xs sm:text-sm text-red-600';
 
 const optionRowClass =
-  'flex items-center gap-4 px-2 sm:px-3 py-4 last:border-0 hover:bg-[#c59b67]/5 has-checked:bg-[#c59b67]/5 has-checked:text-stone-900 cursor-pointer transition-colors text-stone-600';
+  'flex items-center gap-4 px-2 sm:px-3 py-4 last:border-0 hover:bg-[#fba500]/5 has-checked:bg-[#fba500]/5 has-checked:text-stone-900 cursor-pointer transition-colors text-stone-600';
 
 export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => {
   const [step, setStep] = useState(0);
@@ -118,7 +118,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
   if (submitted) {
     return (
       <div className="text-center py-10 space-y-5">
-        <div className="w-16 h-16 rounded-full bg-[#c59b67]/15 text-[#c59b67] flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-none bg-[#fba500]/15 text-[#fba500] flex items-center justify-center mx-auto">
           <Check className="w-8 h-8 stroke-[2.5]" />
         </div>
         <h2 className="font-serif text-2xl sm:text-3xl text-stone-900 font-normal">
@@ -131,7 +131,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
         </p>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-7 py-3 bg-[#c59b67] hover:bg-[#b68b55] text-[#081726] text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-lg transition-all"
+          className="inline-flex items-center gap-2 px-7 py-3 bg-[#fba500] hover:bg-[#e69500] text-[#081726] text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-none transition-all"
         >
           <span>Back to Home</span>
           <ArrowRight className="w-4 h-4" />
@@ -151,7 +151,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
       <div className="pt-2">
         <div className="flex items-center justify-between gap-4 mb-2.5">
           <p className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-stone-500 font-semibold">
-            Step <span className="text-[#b68b55]">{step + 1}</span> / {totalSteps}
+            Step <span className="text-[#e69500]">{step + 1}</span> / {totalSteps}
           </p>
           <p className="text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-stone-400">
             {Math.round(progress)}% Complete
@@ -159,7 +159,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
         </div>
         <div className="h-px bg-stone-300">
           <div
-            className="h-[3px] -mt-[1px] bg-gradient-to-r from-[#dfb27d] via-[#c59b67] to-[#b68b55] transition-all duration-500"
+            className="h-[3px] -mt-[1px] bg-gradient-to-r from-[#ffd166] via-[#fba500] to-[#e69500] transition-all duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -175,12 +175,12 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
             className="py-7 flex flex-col gap-4"
           >
             <label htmlFor={`question-${q.id}`} className="flex items-start gap-5 sm:gap-7">
-              <span className="font-serif italic text-2xl sm:text-3xl text-[#c59b67]/90 font-light leading-none w-10 sm:w-12 shrink-0 select-none">
+              <span className="font-serif italic text-2xl sm:text-3xl text-[#fba500]/90 font-light leading-none w-10 sm:w-12 shrink-0 select-none">
                 {String(offset + index + 1).padStart(2, '0')}
               </span>
               <span className="font-serif text-xl sm:text-2xl text-stone-900 tracking-tight leading-snug">
                 {q.title}
-                {q.required && <span className="text-[#b68b55]"> *</span>}
+                {q.required && <span className="text-[#e69500]"> *</span>}
               </span>
             </label>
 
@@ -205,7 +205,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
                         name={q.id}
                         checked={answers[q.id] === option}
                         onChange={() => setAnswer(q.id, option)}
-                        className="w-4 h-4 shrink-0 accent-[#c59b67] cursor-pointer"
+                        className="w-4 h-4 shrink-0 accent-[#fba500] cursor-pointer"
                       />
                       <span className="text-sm sm:text-base leading-snug">{option}</span>
                     </label>
@@ -224,7 +224,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
                           (answers[q.id] as string[]).includes(option)
                         }
                         onChange={() => toggleCheckbox(q.id, option)}
-                        className="w-4 h-4 shrink-0 rounded accent-[#c59b67] cursor-pointer"
+                        className="w-4 h-4 shrink-0 rounded accent-[#fba500] cursor-pointer"
                       />
                       <span className="text-sm sm:text-base leading-snug">{option}</span>
                     </label>
@@ -239,7 +239,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
 
         {isFinal && (
           <div className=" pt-6 mt-2">
-            <p className="text-[11px] tracking-[0.22em] text-[#c59b67] uppercase font-semibold mb-4 font-sans">
+            <p className="text-[11px] tracking-[0.22em] text-[#fba500] uppercase font-semibold mb-4 font-sans">
               Almost Done — Your Details
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -332,7 +332,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
           <button
             type="button"
             onClick={goNext}
-            className="inline-flex items-center gap-1.5 px-7 py-3 bg-[#081726] hover:bg-[#0c2238] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-lg transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-7 py-3 bg-[#3f3f3f] hover:bg-[#2f2f2f] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-none transition-all cursor-pointer"
           >
             <span>Next Step</span>
             <ArrowRight className="w-4 h-4" />
@@ -341,7 +341,7 @@ export const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ steps }) => 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-1.5 px-7 py-3 bg-[#c59b67] hover:bg-[#b68b55] disabled:opacity-60 disabled:cursor-wait text-[#081726] text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-lg transition-all shadow-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-7 py-3 bg-[#fba500] hover:bg-[#e69500] disabled:opacity-60 disabled:cursor-wait text-[#081726] text-xs sm:text-sm font-semibold tracking-wider uppercase rounded-none transition-all shadow-md cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             <span>{saving ? 'Submitting…' : 'Submit Assessment'}</span>

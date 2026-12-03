@@ -38,7 +38,7 @@ const STEPS = [
     title: 'Dreamstorm Without Limits',
     copy:
       'Plan fearlessly. Spend fifteen minutes writing down every destination, feeling or experience that excites you — no budgets, no logistics, just the wow.',
-    tone: 'bg-[#f1f3e6] border-[#dde3c8]',
+    tone: 'bg-[#f3f3f3] border-[#e0e0e0]',
   },
   {
     number: '02',
@@ -46,7 +46,7 @@ const STEPS = [
     title: 'Categorize Your Ideas',
     copy:
       'Shape the list into themes: adventure, culture, nature, food. Tag each idea with the best time to visit so the dream begins to take form.',
-    tone: 'bg-[#f7efe9] border-[#ead9cd]',
+    tone: 'bg-[#f3f3f3] border-[#e0e0e0]',
   },
   {
     number: '03',
@@ -54,7 +54,7 @@ const STEPS = [
     title: 'Prioritize by Excitement & Ease',
     copy:
       'Rank each item by the joy it brings and how easily it can happen. Some become quick wins; others are worth years of anticipation.',
-    tone: 'bg-[#efeff7] border-[#dcdce9]',
+    tone: 'bg-[#f3f3f3] border-[#e0e0e0]',
   },
   {
     number: '04',
@@ -62,7 +62,7 @@ const STEPS = [
     title: 'Set a Timeline & Budget',
     copy:
       'Choose one major journey every year or two, then slot smaller weekends in between. A dedicated travel fund turns intentions into departures.',
-    tone: 'bg-[#eaf2ec] border-[#d3e3d7]',
+    tone: 'bg-[#f3f3f3] border-[#e0e0e0]',
   },
 ];
 
@@ -118,29 +118,29 @@ export const BucketListPage: React.FC = () => {
   const firstName = session?.user?.name?.trim().split(/\s+/)[0] ?? '';
 
   return (
-    <div className="bg-[#FBFAF7]">
-      <section className="relative overflow-hidden bg-[#05131f] pt-32 pb-16 sm:pt-40 sm:pb-20">
+    <div className="bg-[#f0f0f0] pt-[60px] sm:pt-[84px]">
+      <section className="relative overflow-hidden bg-[#3a3a3a] pt-20 pb-16 sm:pt-24 sm:pb-20">
         <div className="absolute inset-0" aria-hidden="true">
           <img
             src="https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794056940/Untitled-1.jpg_dmaxg6.jpg"
             alt=""
             className="w-full h-full object-cover opacity-60"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04101b]/95 via-[#04101b]/75 to-[#04101b]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05131f] via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2f2f2f]/95 via-[#2f2f2f]/75 to-[#2f2f2f]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3a3a3a] via-transparent to-black/30" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#c59b67] uppercase font-sans">
+              <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+              <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans">
                 The Art of Dreaming
               </span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08] max-w-3xl">
-              Create <span className="italic text-[#e8c697]">Bucket List</span>
+              Create <span className="italic text-[#ffd166]">Bucket List</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-sm sm:text-base font-sans text-stone-200 font-light leading-relaxed">
@@ -152,9 +152,9 @@ export const BucketListPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#FBFAF7] py-20 sm:py-24 lg:py-28">
+      <section className="relative overflow-hidden bg-[#f0f0f0] py-20 sm:py-24 lg:py-28">
         <div
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c59b67]/30 to-transparent"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#fba500]/30 to-transparent"
           aria-hidden="true"
         />
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
@@ -163,7 +163,7 @@ export const BucketListPage: React.FC = () => {
               {ARCH_IMAGES.map((image, index) => (
                 <div
                   key={image.src}
-                  className={`relative overflow-hidden rounded-t-full bg-stone-200 shadow-[0_20px_50px_-24px_rgba(8,23,38,0.35)] ${
+                  className={`relative overflow-hidden rounded-t-full bg-stone-200 shadow-[0_20px_50px_-24px_rgba(63,63,63,0.35)] ${
                     index === 0
                       ? 'w-1/2 h-[260px] sm:h-[360px] lg:h-[420px]'
                       : 'w-1/2 h-[220px] sm:h-[310px] lg:h-[360px] mb-6 sm:mb-10'
@@ -175,21 +175,21 @@ export const BucketListPage: React.FC = () => {
                     loading="lazy"
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#081726]/25 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#3f3f3f]/25 via-transparent to-transparent" />
                 </div>
               ))}
             </div>
 
             <div className="max-w-xl">
               <div className="flex items-center gap-3 mb-5">
-                <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-                <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+                <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+                <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
                   A Life Well Lived
                 </span>
               </div>
 
               <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-[#081726] leading-[1.08]">
-                What are you <span className="italic text-[#c59b67]">waiting for?</span>
+                What are you <span className="italic text-[#fba500]">waiting for?</span>
               </h2>
 
               <p className="mt-6 text-sm sm:text-[15px] text-stone-600 leading-[1.9] font-light">
@@ -205,7 +205,7 @@ export const BucketListPage: React.FC = () => {
                   'A bucket list brings joy and satisfaction because it gives plan, purpose and clarity to life.',
                 ].map((item) => (
                   <li key={item} className="flex gap-4">
-                    <span className="mt-1.5 w-2 h-2 shrink-0 rotate-45 bg-[#c59b67]" />
+                    <span className="mt-1.5 w-2 h-2 shrink-0 rotate-45 bg-[#fba500]" />
                     <span className="text-sm sm:text-[15px] text-stone-600 leading-relaxed font-light">
                       {item}
                     </span>
@@ -217,18 +217,18 @@ export const BucketListPage: React.FC = () => {
         </div>
       </section>
 
-      <section id="how-it-works" className="py-20 sm:py-24 lg:py-28 bg-[#f7f1e7] ">
+      <section id="how-it-works" className="py-20 sm:py-24 lg:py-28 bg-[#f3f3f3] ">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mx-auto text-center">
             <div className="flex items-center justify-center gap-3 mb-5">
-              <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-              <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+              <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+              <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
                 A Simple Practice
               </span>
-              <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
+              <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-[#081726] leading-[1.08]">
-              Here&rsquo;s how to <span className="italic text-[#c59b67]">create your list</span>
+              Here&rsquo;s how to <span className="italic text-[#fba500]">create your list</span>
             </h2>
             <p className="mt-5 text-sm sm:text-[15px] text-stone-500 leading-relaxed font-light">
               Use this gentle framework to turn a vague longing into a list you can actually
@@ -242,10 +242,10 @@ export const BucketListPage: React.FC = () => {
               return (
                 <article
                   key={step.number}
-                  className={`group relative rounded-2xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(8,23,38,0.35)] ${step.tone}`}
+                  className={`group relative rounded-none border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(63,63,63,0.35)] ${step.tone}`}
                 >
                   <div className="flex items-start justify-between gap-4">
-                    <span className="w-10 h-10 rounded-full border border-[#081726]/10 bg-white/60 flex items-center justify-center text-[#081726]">
+                    <span className="w-10 h-10 rounded-full border border-[#3f3f3f]/10 bg-white/60 flex items-center justify-center text-[#081726]">
                       <Icon className="w-4.5 h-4.5" strokeWidth={1.5} />
                     </span>
                     <span className="font-serif italic text-2xl text-[#081726]/25">
@@ -263,7 +263,7 @@ export const BucketListPage: React.FC = () => {
             })}
           </div>
 
-          <div className="mt-6 sm:mt-8 rounded-2xl border border-stone-200/80 bg-white/70 p-6 sm:p-8 lg:p-10">
+          <div className="mt-6 sm:mt-8 rounded-none border border-stone-200/80 bg-white/70 p-6 sm:p-8 lg:p-10">
             <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-8 lg:gap-14">
               <div>
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#081726] tracking-tight leading-snug">
@@ -279,13 +279,13 @@ export const BucketListPage: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#c59b67] uppercase font-sans">
+                <p className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans">
                   Inspiring Ideas to Get Started
                 </p>
                 <ul className="mt-5 space-y-4">
                   {INSPIRING_IDEAS.map((idea) => (
                     <li key={idea.title} className="flex gap-3">
-                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#c59b67]" />
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#fba500]" />
                       <p className="text-sm text-stone-600 leading-relaxed font-light">
                         <span className="font-medium text-[#081726]">{idea.title}.</span>{' '}
                         {idea.copy}
@@ -304,14 +304,14 @@ export const BucketListPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24 lg:py-28 bg-[#FBFAF7]">
+      <section className="py-20 sm:py-24 lg:py-28 bg-[#f0f0f0]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl mx-auto text-center">
-            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
               Travel Wishlist
             </span>
             <h2 className="mt-4 font-serif text-4xl sm:text-5xl tracking-tight text-[#081726] leading-[1.08]">
-              Create Your <span className="italic text-[#c59b67]">Bucket List</span>
+              Create Your <span className="italic text-[#fba500]">Bucket List</span>
             </h2>
             <p className="mt-4 text-sm sm:text-[15px] text-stone-500 leading-relaxed font-light">
               Plan your dream journey and save it for later.
@@ -326,7 +326,7 @@ export const BucketListPage: React.FC = () => {
                   Already saved a journey?{' '}
                   <Link
                     href="/account"
-                    className="text-[#b68b55] hover:text-[#081726] underline-offset-4 hover:underline transition-colors"
+                    className="text-[#e69500] hover:text-[#081726] underline-offset-4 hover:underline transition-colors"
                   >
                     View your bucket lists
                   </Link>
@@ -334,9 +334,9 @@ export const BucketListPage: React.FC = () => {
               </div>
             ) : (
               <div className="max-w-7xl mx-auto">
-                <div className="rounded-2xl border border-stone-200/80 bg-white/80 shadow-[0_24px_60px_-40px_rgba(8,23,38,0.4)] px-6 sm:px-10 py-10 sm:py-12 text-center">
-                  <div className="w-12 h-12 rounded-full border border-stone-300 bg-[#FAF8F5] flex items-center justify-center mx-auto">
-                    <Lock className="w-5 h-5 text-[#c59b67]" strokeWidth={1.75} />
+                <div className="rounded-none border border-stone-200/80 bg-white/80 shadow-[0_24px_60px_-40px_rgba(63,63,63,0.4)] px-6 sm:px-10 py-10 sm:py-12 text-center">
+                  <div className="w-12 h-12 rounded-full border border-stone-300 bg-[#ededed] flex items-center justify-center mx-auto">
+                    <Lock className="w-5 h-5 text-[#fba500]" strokeWidth={1.75} />
                   </div>
                   <h3 className="mt-5 font-serif text-2xl sm:text-3xl text-[#081726] tracking-tight">
                     Login Required
@@ -348,7 +348,7 @@ export const BucketListPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={openLogin}
-                    className="mt-7 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-[#081726] text-[#e8c697] hover:text-[#f3e2c0] border border-[#081726] hover:border-[#c59b67]/50 text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-colors cursor-pointer"
+                    className="mt-7 inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-none bg-[#3f3f3f] text-[#ffd166] hover:text-[#f3e2c0] border border-[#3f3f3f] hover:border-[#fba500]/50 text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-colors cursor-pointer"
                   >
                     <span>Log In</span>
                     <ArrowRight className="w-4 h-4" />

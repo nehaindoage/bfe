@@ -16,7 +16,7 @@ export const Faq: React.FC<{ items: { question: string; answer: string }[] }> = 
         <button
           type="button"
           onClick={() => setOpen(allOpen ? [] : items.map((_, i) => i))}
-          className="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-stone-500 transition-colors hover:text-[#8a6a35] cursor-pointer"
+          className="font-sans text-[10px] uppercase tracking-[0.18em] font-semibold text-stone-500 transition-colors hover:text-[#e69500] cursor-pointer"
         >
           {allOpen ? 'Collapse all' : 'Expand all'}
         </button>
@@ -28,8 +28,8 @@ export const Faq: React.FC<{ items: { question: string; answer: string }[] }> = 
           return (
             <div
               key={item.question}
-              className={`overflow-hidden rounded-2xl border bg-white/90 transition-colors ${
-                isOpen ? 'border-[#c59b67]/50' : 'border-stone-200/90'
+              className={`overflow-hidden rounded-none border bg-white/90 transition-colors ${
+                isOpen ? 'border-[#fba500]/50' : 'border-stone-200/90'
               }`}
             >
               <button
@@ -39,14 +39,14 @@ export const Faq: React.FC<{ items: { question: string; answer: string }[] }> = 
                 className="flex w-full items-start justify-between gap-6 px-5 py-5 text-left cursor-pointer focus-visible:outline-none sm:px-7 sm:py-6"
               >
                 <span className="flex items-baseline gap-4">
-                  <span className="font-serif text-[11px] italic text-[#b68b55]/80">
+                  <span className="font-serif text-[11px] italic text-[#e69500]/80">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="font-serif text-lg leading-snug tracking-tight text-[#081726] sm:text-xl">
                     {item.question}
                   </span>
                 </span>
-                <span className="mt-1 shrink-0 text-[#b68b55]">
+                <span className="mt-1 shrink-0 text-[#e69500]">
                   {isOpen ? (
                     <Minus className="h-4 w-4" aria-hidden="true" />
                   ) : (

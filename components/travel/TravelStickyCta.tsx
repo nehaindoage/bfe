@@ -50,9 +50,9 @@ export const TravelStickyCta: React.FC = () => {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/80 bg-[#FAF8F5]/95 backdrop-blur-md transition-all duration-500 motion-reduce:transition-none ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#3f3f3f]/95 backdrop-blur-md transition-all duration-500 motion-reduce:transition-none ${
         visible
-          ? 'visible translate-y-0 opacity-100 shadow-[0_-16px_40px_-34px_rgba(8,23,38,0.6)]'
+          ? 'visible translate-y-0 opacity-100 shadow-[0_-16px_40px_-34px_rgba(63,63,63,0.6)]'
           : 'invisible translate-y-full opacity-0'
       }`}
     >
@@ -60,14 +60,14 @@ export const TravelStickyCta: React.FC = () => {
         <Link
           href="/create-the-bucketlist"
           aria-label="Create your bucket list"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white text-[#b68b55] transition-colors hover:border-[#c59b67] hover:text-[#8a6a35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c59b67]"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-[#fba500] transition-colors hover:border-[#fba500] hover:text-[#ffd166] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500]"
         >
           <Star className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
         </Link>
 
         <Link
           href="/enquiry"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#dfb27d] via-[#c59b67] to-[#b68b55] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#241a08] shadow-[0_6px_16px_-8px_rgba(197,155,103,0.6)] transition-all hover:from-[#e8c697] hover:via-[#d6aa75] hover:to-[#c59b67] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081726]/30 sm:px-8 sm:py-3.5 sm:text-xs"
+          className="inline-flex shrink-0 items-center justify-center rounded-none bg-gradient-to-r from-[#ffd166] via-[#fba500] to-[#e69500] px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#081726] shadow-[0_6px_16px_-8px_rgba(251,165,0,0.6)] transition-all hover:from-[#ffd166] hover:via-[#e69500] hover:to-[#fba500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081726]/30 sm:px-8 sm:py-3.5 sm:text-xs"
         >
           Start Planning
         </Link>
@@ -75,7 +75,7 @@ export const TravelStickyCta: React.FC = () => {
         <a
           href={`tel:${CONTACT.phoneTel}`}
           aria-label={`Call ${CONTACT.phoneDisplay}`}
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-lg bg-[#8a6a35] px-3.5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#f6efe4] transition-colors hover:bg-[#7a5c2c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081726]/30 sm:px-6 sm:py-3.5 sm:text-xs"
+          className="inline-flex shrink-0 items-center gap-2.5 rounded-none bg-[#e69500] px-3.5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#081726] transition-colors hover:bg-[#ffd166] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#081726]/30 sm:px-6 sm:py-3.5 sm:text-xs"
         >
           <span className="hidden sm:inline">{CONTACT.phoneDisplay}</span>
           <Phone className="h-3.5 w-3.5" aria-hidden="true" />

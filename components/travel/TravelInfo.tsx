@@ -26,18 +26,18 @@ export const TravelInfo: React.FC<{ itinerary: TravelItinerary }> = ({ itinerary
   );
 
   return (
-    <section id="information" className="scroll-mt-[132px] bg-[#FAF8F5] py-16 sm:py-20 lg:py-24 border-t border-stone-200/70">
+    <section id="information" className="scroll-mt-[132px] bg-[#ededed] py-16 sm:py-20 lg:py-24 border-t border-stone-200/70">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-[1px] bg-[#c59b67]" aria-hidden="true" />
-            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#c59b67] uppercase font-sans">
+            <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
+            <span className="text-[10px] sm:text-[11px] tracking-[0.32em] font-semibold text-[#fba500] uppercase font-sans">
               Essential Travel Information
             </span>
           </div>
 
           <h2 className="font-serif text-4xl sm:text-5xl tracking-tight text-[#081726] leading-[1.08]">
-            Know before <span className="italic text-[#c59b67]">you go</span>
+            Know before <span className="italic text-[#fba500]">you go</span>
           </h2>
 
           {/* <p className="mt-4 text-sm sm:text-[15px] text-stone-500 leading-[1.9] font-light">
@@ -52,19 +52,19 @@ export const TravelInfo: React.FC<{ itinerary: TravelItinerary }> = ({ itinerary
             return (
               <div
                 key={country.country}
-                className="overflow-hidden rounded-2xl border border-stone-200/80 bg-white"
+                className="overflow-hidden rounded-none border border-stone-200/80 bg-white"
               >
                 <button
                   type="button"
                   onClick={() => setOpenCountry(isOpen ? null : country.country)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left cursor-pointer transition-colors hover:bg-[#FAF8F5]/60 sm:px-7"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left cursor-pointer transition-colors hover:bg-[#ededed]/60 sm:px-7"
                 >
                   <span className="font-serif text-xl sm:text-2xl tracking-tight text-[#081726]">
                     {country.country}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-[#c59b67] transition-transform duration-300 ${
+                    className={`w-4 h-4 shrink-0 text-[#fba500] transition-transform duration-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -78,7 +78,7 @@ export const TravelInfo: React.FC<{ itinerary: TravelItinerary }> = ({ itinerary
                         const Icon = INFO_ICONS[block.icon];
                         return (
                           <div key={block.title}>
-                            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#b68b55]">
+                            <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#e69500]">
                               <Icon className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                               {block.title}
                             </p>

@@ -77,10 +77,10 @@ export const ExpertPicksSection2: React.FC<ExpertPicksSectionProps> = ({
 
               {/* Name only */}
               <div className="flex items-center justify-center gap-2.5 mt-5">
-                <h3 className="font-serif text-2xl sm:text-[28px] text-[#081726] tracking-tight group-hover:text-[#b68b55] transition-colors">
+                <h3 className="font-serif text-2xl sm:text-[28px] text-[#081726] tracking-tight group-hover:text-[#e69500] transition-colors">
                   {pick.name}
                 </h3>
-                <ArrowRight className="w-4 h-4 text-[#c59b67] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                <ArrowRight className="w-4 h-4 text-[#fba500] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
               </div>
             </button>
           ))}

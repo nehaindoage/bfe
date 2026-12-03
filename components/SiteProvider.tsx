@@ -10,6 +10,7 @@ import { PackageModal } from './PackageModal';
 import { ContactModal } from './ContactModal';
 import { SearchModal } from './SearchModal';
 import { LoginModal } from './LoginModal';
+import { SignupModal } from './SignupModal';
 import { HomeAnnouncementModal } from './HomeAnnouncementModal';
 import { TravelPackage } from './PackagesSection';
 import { scrollToSection } from '../lib/lenis';
@@ -23,6 +24,7 @@ interface SiteContextValue {
   openContact: () => void;
   openSearch: () => void;
   openLogin: () => void;
+  openSignup: () => void;
   openPackage: (pkg: TravelPackage) => void;
   openPlanner: (destination?: string, travelType?: string) => void;
 }
@@ -45,6 +47,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({
   const [contactOpen, setContactOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [signupOpen, setSignupOpen] = useState(false);
   const [homePopupOpen, setHomePopupOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<TravelPackage | null>(null);
   const [prefilledDestination, setPrefilledDestination] = useState('');
@@ -65,6 +68,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({
     contactOpen ||
     searchOpen ||
     loginOpen ||
+    signupOpen ||
     homePopupOpen ||
     selectedPackage !== null;
 
@@ -102,7 +106,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({
   return (
     <SessionProvider>
       <SiteContext.Provider
-        value={{ goPlan, openContact: () => setContactOpen(true), openSearch: () => setSearchOpen(true), openLogin: () => setLoginOpen(true), openPackage, openPlanner }}
+        value={{ goPlan, openContact: () => setContactOpen(true), openSearch: () => setSearchOpen(true), openLogin: () => setLoginOpen(true), openSignup: () => setSignupOpen(true), openPackage, openPlanner }}
       >
         {!isAdminRoute && <Navbar2 />}
 
@@ -137,7 +141,23 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({
               onSelectPackage={openPackage}
             />
 
-            <LoginModal isOpen={loginOpen} onClose={() => setLoginOpen(false)} />
+            <LoginModal
+              isOpen={loginOpen}
+              onClose={() => setLoginOpen(false)}
+              onSwitchToSignup={() => {
+                setLoginOpen(false);
+                setSignupOpen(true);
+              }}
+            />
+
+            <SignupModal
+              isOpen={signupOpen}
+              onClose={() => setSignupOpen(false)}
+              onSwitchToSignin={() => {
+                setSignupOpen(false);
+                setLoginOpen(true);
+              }}
+            />
 
             <HomeAnnouncementModal isOpen={homePopupOpen} onClose={() => setHomePopupOpen(false)} />
           </>

@@ -30,7 +30,7 @@ import {
 const SEARCH_HINTS = ['Maldives', 'Central Asia', 'Edinburgh', 'Dublin'];
 
 export const Navbar2: React.FC = () => {
-  const { goPlan: onOpenPlanner, openContact: onOpenContact, openPackage, openLogin: onOpenLogin } = useSite();
+  const { goPlan: onOpenPlanner, openContact: onOpenContact, openPackage, openLogin: onOpenLogin, openSignup: onOpenSignup } = useSite();
   const { data: session, status } = useSession();
   const navigate = useNavigate();
   const route = useRoute();
@@ -247,7 +247,18 @@ export const Navbar2: React.FC = () => {
     { label: 'FAQs', href: '/faq' },
   ];
 
-  const solidHeader = isScrolled || route === '/enquiry' || route.startsWith('/account/bucket-lists');
+  const solidHeader =
+    isScrolled ||
+    route === '/enquiry' ||
+    route === '/about' ||
+    route === '/create-the-bucketlist' ||
+    route === '/e-shop' ||
+    route === '/faq' ||
+    route === '/terms-and-conditions' ||
+    route === '/privacy-policy' ||
+    route === '/travel-assessment' ||
+    route.startsWith('/blogs') ||
+    route.startsWith('/account');
 
   const closeSearch = () => {
     setSearchOpen(false);
@@ -410,7 +421,7 @@ export const Navbar2: React.FC = () => {
                 )}
 
                 {isAuthenticated && accountMenuOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-60  bg-[#081726] border border-white/15 shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-200">
+                  <div className="absolute right-0 top-full mt-2 w-60 rounded-none bg-[#3f3f3f] border border-white/20 shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-200">
                     <div className="px-4 py-3 border-b border-white/10">
                       <p className="text-sm text-white font-medium truncate">{accountName}</p>
                       {session?.user?.email && (
@@ -422,7 +433,7 @@ export const Navbar2: React.FC = () => {
                         setAccountMenuOpen(false);
                         navigate('/account');
                       }}
-                      className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-xs font-medium tracking-wider uppercase text-stone-300 hover:text-[#c59b67] hover:bg-white/5 transition-colors cursor-pointer border-b border-white/10"
+                      className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-xs font-medium tracking-wider uppercase text-stone-200 hover:text-[#fba500] hover:bg-white/5 transition-colors cursor-pointer border-b border-white/10"
                     >
                       <UserRound className="w-4 h-4" />
                       <span>My Bucket Lists</span>
@@ -432,7 +443,7 @@ export const Navbar2: React.FC = () => {
                         setAccountMenuOpen(false);
                         signOut({ redirectTo: '/' });
                       }}
-                      className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-xs font-medium tracking-wider uppercase text-stone-300 hover:text-[#c59b67] hover:bg-white/5 transition-colors cursor-pointer"
+                      className="w-full flex items-center gap-2.5 px-4 py-3 text-left text-xs font-medium tracking-wider uppercase text-stone-200 hover:text-[#fba500] hover:bg-white/5 transition-colors cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>Sign Out</span>
@@ -881,7 +892,7 @@ export const Navbar2: React.FC = () => {
                       <div className="min-w-0 flex-1">
                         <p className="text-sm text-white truncate">{accountName}</p>
                         {session?.user?.email && (
-                          <p className="text-[11px] text-stone-400 truncate">{session.user.email}</p>
+<p className="text-[11px] text-stone-300 truncate">{session.user.email}</p>
                         )}
                       </div>
                       <button
@@ -924,7 +935,7 @@ export const Navbar2: React.FC = () => {
                       <button
                         onClick={() => {
                           setFullScreenMenuOpen(false);
-                          onOpenLogin();
+                          onOpenSignup();
                         }}
                         className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-none transition-all cursor-pointer"
                       >

@@ -104,26 +104,26 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
     setOpenIds((previous) => ({ ...previous, [id]: !previous[id] }));
 
   return (
-    <div className="bg-[#FAF8F5]">
+    <div className="bg-[#ededed] pt-[60px] sm:pt-[84px]">
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[#05131f] pt-36 pb-24 sm:pt-44 sm:pb-32">
+      <section className="relative overflow-hidden bg-[#3a3a3a] pt-20 pb-24 sm:pt-24 sm:pb-32">
         <div className="absolute inset-0" aria-hidden="true">
           <img src={`https://res.cloudinary.com/dnm6dyuaw/image/upload/v1794056940/Untitled-1.jpg_dmaxg6.jpg`} alt="" className="h-full w-full object-cover opacity-55" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#04101b]/95 via-[#04101b]/70 to-[#04101b]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05131f] via-transparent to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2f2f2f]/95 via-[#2f2f2f]/70 to-[#2f2f2f]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#3a3a3a] via-transparent to-black/25" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-[#c59b67]" aria-hidden="true" />
-              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.32em] text-[#c59b67] sm:text-[11px]">
+              <span className="h-[1px] w-8 bg-[#fba500]" aria-hidden="true" />
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.32em] text-[#fba500] sm:text-[11px]">
                 Ask &amp; Question
               </span>
             </div>
 
             <h1 className="mt-6 font-serif text-5xl leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Questions, <span className="italic text-[#e8c697]">answered.</span>
+              Questions, <span className="italic text-[#ffd166]">answered.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-sm font-light leading-[1.9] text-stone-200 sm:text-base">
@@ -138,7 +138,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
       {/* ── FAQs ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden py-20 sm:py-24 lg:py-28">
         <div
-          className="pointer-events-none absolute right-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#c59b67]/5 blur-3xl"
+          className="pointer-events-none absolute right-0 top-1/4 h-[500px] w-[500px] rounded-full bg-[#fba500]/5 blur-3xl"
           aria-hidden="true"
         />
 
@@ -146,15 +146,15 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
           {/* <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <div className="mb-3.5 flex items-center gap-3">
-                <span className="h-[1px] w-8 bg-[#c59b67]" aria-hidden="true" />
-                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#c59b67] sm:text-[11px]">
+                <span className="h-[1px] w-8 bg-[#fba500]" aria-hidden="true" />
+                <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#fba500] sm:text-[11px]">
                   Frequently Asked Questions
                 </span>
               </div>
 
               <h2 className="font-serif text-4xl leading-[1.08] tracking-tight text-[#081726] sm:text-5xl lg:text-6xl">
                 Planning Your{' '}
-                <span className="italic font-normal text-[#c59b67]">Luxury Journey</span>
+                <span className="italic font-normal text-[#fba500]">Luxury Journey</span>
               </h2>
             </div>
 
@@ -173,7 +173,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                   type="button"
                   onClick={() => scrollCategories(-1)}
                   aria-label="Scroll categories left"
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 transition-colors hover:border-[#c59b67] hover:text-[#c59b67]"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-none border border-stone-200 bg-white text-stone-500 transition-colors hover:border-[#fba500] hover:text-[#fba500]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -186,16 +186,16 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                     type="button"
                     onClick={() => selectCategory('all')}
                     aria-pressed={activeCategory === 'all'}
-                    className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-widest transition-all sm:text-xs ${
+                    className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-none border px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-widest transition-all sm:text-xs ${
                       activeCategory === 'all'
-                        ? 'border-[#c59b67] bg-[#c59b67] text-white shadow-md'
-                        : 'border-stone-200 bg-white/60 text-stone-500 hover:border-[#c59b67]/60 hover:text-[#c59b67]'
+                        ? 'border-[#fba500] bg-[#fba500] text-[#081726] shadow-md'
+                        : 'border-stone-200 bg-white/60 text-stone-500 hover:border-[#fba500]/60 hover:text-[#fba500]'
                     }`}
                   >
                     <span>All Questions</span>
                     <span
                       className={`text-[9px] ${
-                        activeCategory === 'all' ? 'text-white/80' : 'text-stone-400'
+                        activeCategory === 'all' ? 'text-[#081726]/70' : 'text-stone-400'
                       }`}
                     >
                       {items.length}
@@ -210,16 +210,16 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                         type="button"
                         onClick={() => selectCategory(category.id)}
                         aria-pressed={isActive}
-                        className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-widest transition-all sm:text-xs ${
+                        className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-none border px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-widest transition-all sm:text-xs ${
                           isActive
-                            ? 'border-[#c59b67] bg-[#c59b67] text-white shadow-md'
-                            : 'border-stone-200 bg-white/60 text-stone-500 hover:border-[#c59b67]/60 hover:text-[#c59b67]'
+                            ? 'border-[#fba500] bg-[#fba500] text-[#081726] shadow-md'
+                            : 'border-stone-200 bg-white/60 text-stone-500 hover:border-[#fba500]/60 hover:text-[#fba500]'
                         }`}
                       >
                         <span>{category.label}</span>
                         <span
                           className={`text-[9px] ${
-                            isActive ? 'text-white/80' : 'text-stone-400'
+                            isActive ? 'text-[#081726]/70' : 'text-stone-400'
                           }`}
                         >
                           {category.count}
@@ -233,7 +233,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                   type="button"
                   onClick={() => scrollCategories(1)}
                   aria-label="Scroll categories right"
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 transition-colors hover:border-[#c59b67] hover:text-[#c59b67]"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-none border border-stone-200 bg-white text-stone-500 transition-colors hover:border-[#fba500] hover:text-[#fba500]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -250,7 +250,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search the questions…"
                   aria-label="Search frequently asked questions"
-                  className="w-full rounded-full border border-stone-200 bg-white py-3 pl-11 pr-4 font-sans text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#c59b67] focus:outline-none"
+                  className="w-full rounded-none border border-stone-200 bg-white py-3 pl-11 pr-4 font-sans text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#fba500] focus:outline-none"
                 />
               </div>
             </div>
@@ -258,7 +258,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
 
           <div className="mt-10 max-w-7xl">
               {visible.length === 0 ? (
-                <div className="rounded-2xl border border-stone-200 bg-white px-6 py-14 text-center">
+                <div className="rounded-none border border-stone-200 bg-white px-6 py-14 text-center">
                   <p className="font-serif text-2xl tracking-tight text-[#081726]">
                     No questions match that search.
                   </p>
@@ -267,7 +267,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                   </p>
                   <Link
                     href="/enquiry"
-                    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#c59b67] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#241a08] transition-colors hover:bg-[#d6aa75]"
+                    className="mt-6 inline-flex items-center gap-2 rounded-none bg-[#fba500] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#081726] transition-colors hover:bg-[#e69500]"
                   >
                     <span>Ask a Specialist</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -283,9 +283,9 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                     return (
                       <div
                         key={item.id}
-                        className={`overflow-hidden rounded-2xl border bg-white/90 transition-all duration-300 ${
+                        className={`overflow-hidden rounded-none border bg-white/90 transition-all duration-300 ${
                           isOpen
-                            ? 'border-[#c59b67]/60 shadow-[0_10px_30px_rgba(197,155,103,0.12)] ring-1 ring-[#c59b67]/20'
+                            ? 'border-[#fba500]/60 shadow-[0_10px_30px_rgba(251,165,0,0.12)] ring-1 ring-[#fba500]/20'
                             : 'border-stone-200/80 shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:border-stone-300'
                         }`}
                       >
@@ -297,19 +297,19 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                           className="group flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-8 sm:py-6"
                         >
                           <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
-                            <span className="shrink-0 select-none font-serif text-xs font-medium tracking-wider text-[#c59b67] sm:text-sm">
+                            <span className="shrink-0 select-none font-serif text-xs font-medium tracking-wider text-[#fba500] sm:text-sm">
                               {itemNumber}
                             </span>
-                            <span className="font-serif text-lg leading-snug tracking-tight text-[#081726] transition-colors group-hover:text-[#c59b67] sm:text-xl lg:text-2xl">
+                            <span className="font-serif text-lg leading-snug tracking-tight text-[#081726] transition-colors group-hover:text-[#fba500] sm:text-xl lg:text-2xl">
                               {item.question}
                             </span>
                           </div>
 
                           <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 sm:h-10 sm:w-10 ${
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-none border bg-transparent transition-all duration-300 hover:bg-transparent sm:h-10 sm:w-10 ${
                               isOpen
-                                ? 'border-[#c59b67] bg-[#c59b67] text-white'
-                                : 'border-stone-200 bg-[#FAF8F5] text-stone-400 group-hover:border-[#c59b67] group-hover:text-[#c59b67]'
+                                ? 'border-[#fba500] text-[#fba500]'
+                                : 'border-stone-200 text-stone-400 group-hover:border-[#fba500] group-hover:text-[#fba500]'
                             }`}
                           >
                             {isOpen ? (
@@ -326,7 +326,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                             className="border-t border-stone-100/80 px-6 pb-6 pt-1 sm:px-8 sm:pb-8 sm:pt-2"
                           >
                             <div className="space-y-4 sm:pl-10 lg:pl-12">
-                              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#b68b55]">
+                              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e69500]">
                                 {item.categoryLabel}
                               </p>
 
@@ -346,7 +346,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ items }) => {
                                         className="flex gap-3 font-sans text-sm font-light leading-relaxed text-stone-600 sm:text-[15px]"
                                       >
                                         <span
-                                          className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#c59b67]"
+                                          className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#fba500]"
                                           aria-hidden="true"
                                         />
                                         <span>
