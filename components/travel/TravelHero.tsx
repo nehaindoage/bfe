@@ -41,7 +41,9 @@ export const TravelHero: React.FC<{ itinerary: TravelItinerary }> = ({ itinerary
           <Dot />
           <span>{itinerary.nights} Nights</span>
           <Dot />
-          <span>{itinerary.countries} Countries</span>
+          <span>
+            {itinerary.countries} {itinerary.countries === 1 ? 'Country' : 'Countries'}
+          </span>
         </div>
 
         <p className="mt-6 text-sm sm:text-[15px] text-stone-300 font-light">

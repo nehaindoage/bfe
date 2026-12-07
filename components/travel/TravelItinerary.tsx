@@ -37,6 +37,9 @@ const DUMMY_HOTELS = [
 
 export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary }) => {
   const [active, setActive] = useState(0);
+  const [activeDay, setActiveDay] = useState<number | null>(
+    itinerary.chapters[0]?.days[0]?.day ?? null
+  );
   const [openDays, setOpenDays] = useState<Record<number, boolean>>({});
   const scrollerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -54,14 +57,55 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
     scroller.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
   }, [active]);
 
+  // In day-progress mode, keep the active day visible as it changes.
+  useEffect(() => {
+    if (itinerary.chapters.length !== 1 || activeDay === null) return;
+
+    const tab = document.getElementById(`day-tab-${activeDay}`);
+    const scroller = scrollerRef.current;
+    if (!tab || !scroller) return;
+
+    const target = tab.offsetLeft - scroller.clientWidth / 2 + tab.clientWidth / 2;
+    scroller.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }, [activeDay, itinerary.chapters.length]);
+
   const selectChapter = (index: number) => {
     setActive((index + total) % total);
   };
 
-  const toggleDay = (day: number) =>
+  const toggleDay = (day: number) => {
+    setActiveDay(day);
     setOpenDays((prev) => ({ ...prev, [day]: !prev[day] }));
+  };
+
+  const selectDayFromTimeline = (day: number) => {
+    setActiveDay(day);
+    setOpenDays((prev) => ({ ...prev, [day]: true }));
+    requestAnimationFrame(() => {
+      document
+        .getElementById(`itinerary-day-${day}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const scrollStrip = (direction: -1 | 1) => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    scroller.scrollBy({ left: direction * scroller.clientWidth, behavior: 'smooth' });
+  };
 
   if (!chapter) return null;
+
+  const isSingleChapter = total === 1;
+  const activeDayIndex = chapter.days.findIndex((day) => day.day === activeDay);
+  const activeDayData = chapter.days.find((day) => day.day === activeDay);
+  const headerImage = isSingleChapter
+    ? activeDayData?.image || chapter.image
+    : chapter.image;
+  const headerAlt =
+    isSingleChapter && activeDayData
+      ? `${chapter.country}: ${activeDayData.title}`
+      : chapter.imageAlt;
 
   return (
     <section id="itinerary" className="scroll-mt-[132px] bg-[#ededed] py-16 sm:py-20 lg:py-24 border-t border-stone-200/70">
@@ -75,7 +119,7 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
           </div>
 
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-[56px] tracking-tight text-[#081726] leading-[1.08]">
-            Twenty-two days, <span className="italic text-[#fba500]">one route</span>
+            {itinerary.durationDays} days, <span className="italic text-[#fba500]">one route</span>
           </h2>
 
           {/* <p className="mt-5 text-sm sm:text-[15px] text-stone-500 leading-[1.9] font-light">
@@ -124,9 +168,9 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
           {/* Header Image */}
           <div className="relative h-56 sm:h-64 lg:h-72 bg-stone-900">
             <img
-              key={chapter.image}
-              src={chapter.image}
-              alt={chapter.imageAlt}
+              key={headerImage}
+              src={headerImage}
+              alt={headerAlt}
               loading="lazy"
               className="w-full h-full object-cover"
             />
@@ -134,7 +178,8 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
             <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-6 sm:p-8">
               <div>
                 <span className="text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-[#ffd166] font-semibold font-sans">
-                  Part {String(active + 1).padStart(2, '0')} · Central Asia
+                  Part {String(active + 1).padStart(2, '0')} ·{' '}
+                  {itinerary.eyebrow.split('·')[0].trim()}
                 </span>
                 <h3 className="mt-1 font-serif text-3xl sm:text-4xl text-white tracking-tight">
                   {chapter.country}
@@ -150,8 +195,8 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
           <div className="relative flex items-center border-t border-b border-stone-200/80 bg-[#f7f7f7] px-2 sm:px-4 py-3">
             <button
               type="button"
-              onClick={() => selectChapter(active - 1)}
-              aria-label="Previous country"
+              onClick={() => (isSingleChapter ? scrollStrip(-1) : selectChapter(active - 1))}
+              aria-label={isSingleChapter ? 'Scroll days back' : 'Previous country'}
               className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#fba500] hover:text-[#e69500] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500]"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -159,97 +204,169 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
 
             <div
               ref={scrollerRef}
-              role="tablist"
-              aria-label="Country chapters"
-              className="relative flex flex-1 items-center overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              role={isSingleChapter ? undefined : 'tablist'}
+              aria-label={isSingleChapter ? 'Itinerary days' : 'Country chapters'}
+              className="relative flex flex-1 snap-x snap-mandatory items-center overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {itinerary.chapters.map((item, index) => {
-                const isActive = index === active;
-                const isPassed = index < active;
+              {isSingleChapter
+                ? chapter.days.map((day, index) => {
+                    const isActive = day.day === activeDay;
+                    const isReached = activeDayIndex >= 0 && index <= activeDayIndex;
+                    const isLast = index === chapter.days.length - 1;
 
-                return (
-                  <button
-                    key={item.id}
-                    ref={(node) => {
-                      tabRefs.current[index] = node;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`chapter-tab-${item.id}`}
-                    aria-selected={isActive}
-                    aria-controls="chapter-panel"
-                    onClick={() => setActive(index)}
-                    className="group relative flex min-w-[140px] flex-1 flex-col items-center py-2 text-center cursor-pointer focus-visible:outline-none"
-                  >
-                    {/* Continuous Connecting Line Segment */}
-                    <div className="relative flex w-full items-center justify-center my-3">
-                      <span
-                        className={`absolute top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
-                          index === 0
-                            ? 'left-1/2 right-0'
-                            : index === total - 1
-                            ? 'left-0 right-1/2'
-                            : 'left-0 right-0'
-                        } ${isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'}`}
-                      />
-
-                      {index > 0 && (
-                        <span
-                          className={`absolute left-0 right-1/2 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
-                            isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'
-                          }`}
-                        />
-                      )}
-
-                      {index < total - 1 && (
-                        <span
-                          className={`absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
-                            isPassed ? 'bg-[#fba500]' : 'bg-stone-300'
-                          }`}
-                        />
-                      )}
-
-                      <span
-                        className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 ${
-                          isActive
-                            ? 'h-6 w-6 bg-white ring-4 ring-[#fba500]/20 border-2 border-[#fba500]'
-                            : 'h-3.5 w-3.5 bg-[#fba500]'
-                        }`}
+                    return (
+                      <button
+                        key={day.day}
+                        id={`day-tab-${day.day}`}
+                        type="button"
+                        aria-pressed={isActive}
+                        aria-label={`Day ${day.day}: ${day.title}`}
+                        onClick={() => selectDayFromTimeline(day.day)}
+                        className="group relative flex w-1/5 shrink-0 snap-start flex-col items-center py-2 text-center cursor-pointer focus-visible:outline-none"
                       >
-                        {isActive && (
-                          <span className="h-2 w-2 rounded-full bg-[#e69500]" />
-                        )}
-                      </span>
-                    </div>
+                        <div className="relative flex w-full items-center justify-center my-3">
+                          {index > 0 && (
+                            <span
+                              className={`absolute left-0 right-1/2 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
+                                isReached ? 'bg-[#fba500]' : 'bg-stone-300'
+                              }`}
+                            />
+                          )}
 
-                    <span
-                      className={`font-serif text-sm sm:text-[15px] transition-colors leading-tight ${
-                        isActive
-                          ? 'font-bold text-[#081726]'
-                          : 'font-normal text-stone-600 group-hover:text-stone-900'
-                      }`}
-                    >
-                      Days {item.dayRange.replace(/^Days\s*/i, '')}
-                    </span>
+                          {!isLast && (
+                            <span
+                              className={`absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
+                                isReached && index < activeDayIndex ? 'bg-[#fba500]' : 'bg-stone-300'
+                              }`}
+                            />
+                          )}
 
-                    <span
-                      className={`mt-1.5 text-[9px] sm:text-[10px] tracking-[0.18em] uppercase transition-colors ${
-                        isActive
-                          ? 'font-bold text-[#e69500]'
-                          : 'font-semibold text-stone-400 group-hover:text-stone-600'
-                      }`}
-                    >
-                      {item.country}
-                    </span>
-                  </button>
-                );
-              })}
+                          <span
+                            className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 ${
+                              isActive
+                                ? 'h-6 w-6 bg-white ring-4 ring-[#fba500]/20 border-2 border-[#fba500]'
+                                : isReached
+                                ? 'h-3.5 w-3.5 bg-[#fba500]'
+                                : 'h-3.5 w-3.5 bg-stone-300 group-hover:bg-[#fba500]/60'
+                            }`}
+                          >
+                            {isActive && (
+                              <span className="h-2 w-2 rounded-full bg-[#e69500]" />
+                            )}
+                          </span>
+                        </div>
+
+                        <span
+                          className={`font-serif text-xs sm:text-sm transition-colors leading-tight ${
+                            isActive
+                              ? 'font-bold text-[#081726]'
+                              : isReached
+                              ? 'font-medium text-stone-700'
+                              : 'font-normal text-stone-400 group-hover:text-stone-600'
+                          }`}
+                        >
+                          Day {day.day}
+                        </span>
+
+                        <span
+                          className={`mt-1.5 block w-full max-w-[120px] truncate text-[9px] uppercase tracking-[0.14em] transition-colors ${
+                            isActive
+                              ? 'font-bold text-[#e69500]'
+                              : 'invisible'
+                          }`}
+                        >
+                          {day.title}
+                        </span>
+                      </button>
+                    );
+                  })
+                : itinerary.chapters.map((item, index) => {
+                    const isActive = index === active;
+                    const isPassed = index < active;
+
+                    return (
+                      <button
+                        key={item.id}
+                        ref={(node) => {
+                          tabRefs.current[index] = node;
+                        }}
+                        type="button"
+                        role="tab"
+                        id={`chapter-tab-${item.id}`}
+                        aria-selected={isActive}
+                        aria-controls="chapter-panel"
+                        onClick={() => setActive(index)}
+                        className="group relative flex min-w-[140px] flex-1 flex-col items-center py-2 text-center cursor-pointer focus-visible:outline-none"
+                      >
+                        {/* Continuous Connecting Line Segment */}
+                        <div className="relative flex w-full items-center justify-center my-3">
+                          <span
+                            className={`absolute top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
+                              index === 0
+                                ? 'left-1/2 right-0'
+                                : index === total - 1
+                                ? 'left-0 right-1/2'
+                                : 'left-0 right-0'
+                            } ${isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'}`}
+                          />
+
+                          {index > 0 && (
+                            <span
+                              className={`absolute left-0 right-1/2 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
+                                isPassed || isActive ? 'bg-[#fba500]' : 'bg-stone-300'
+                              }`}
+                            />
+                          )}
+
+                          {index < total - 1 && (
+                            <span
+                              className={`absolute left-1/2 right-0 top-1/2 h-[2px] -translate-y-1/2 transition-colors duration-300 ${
+                                isPassed ? 'bg-[#fba500]' : 'bg-stone-300'
+                              }`}
+                            />
+                          )}
+
+                          <span
+                            className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-300 ${
+                              isActive
+                                ? 'h-6 w-6 bg-white ring-4 ring-[#fba500]/20 border-2 border-[#fba500]'
+                                : 'h-3.5 w-3.5 bg-[#fba500]'
+                            }`}
+                          >
+                            {isActive && (
+                              <span className="h-2 w-2 rounded-full bg-[#e69500]" />
+                            )}
+                          </span>
+                        </div>
+
+                        <span
+                          className={`font-serif text-sm sm:text-[15px] transition-colors leading-tight ${
+                            isActive
+                              ? 'font-bold text-[#081726]'
+                              : 'font-normal text-stone-600 group-hover:text-stone-900'
+                          }`}
+                        >
+                          Days {item.dayRange.replace(/^Days\s*/i, '')}
+                        </span>
+
+                        <span
+                          className={`mt-1.5 text-[9px] sm:text-[10px] tracking-[0.18em] uppercase transition-colors ${
+                            isActive
+                              ? 'font-bold text-[#e69500]'
+                              : 'font-semibold text-stone-400 group-hover:text-stone-600'
+                          }`}
+                        >
+                          {item.country}
+                        </span>
+                      </button>
+                    );
+                  })}
             </div>
 
             <button
               type="button"
-              onClick={() => selectChapter(active + 1)}
-              aria-label="Next country"
+              onClick={() => (isSingleChapter ? scrollStrip(1) : selectChapter(active + 1))}
+              aria-label={isSingleChapter ? 'Scroll days forward' : 'Next country'}
               className="z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200/90 bg-white text-stone-600 shadow-sm transition hover:border-[#fba500] hover:text-[#e69500] hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fba500]"
             >
               <ChevronRight className="w-4 h-4" />
@@ -260,14 +377,19 @@ export const TravelItinerary: React.FC<{ itinerary: Itinerary }> = ({ itinerary 
           <div
             id="chapter-panel"
             role="tabpanel"
-            aria-labelledby={`chapter-tab-${chapter.id}`}
+            aria-labelledby={isSingleChapter ? undefined : `chapter-tab-${chapter.id}`}
+            aria-label={isSingleChapter ? 'Itinerary days' : undefined}
             key={chapter.id}
             className="px-5 sm:px-8 py-2 divide-y divide-stone-200/60"
           >
             {chapter.days.map((day) => {
               const isOpen = Boolean(openDays[day.day]);
               return (
-                <div key={day.day} className="py-2 first:pt-0 last:pb-3">
+                <div
+                  key={day.day}
+                  id={`itinerary-day-${day.day}`}
+                  className="scroll-mt-[140px] py-2 first:pt-0 last:pb-3"
+                >
                   <button
                     type="button"
                     onClick={() => toggleDay(day.day)}

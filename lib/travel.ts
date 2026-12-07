@@ -19,6 +19,7 @@ export interface TravelHighlight {
 export interface TravelDay {
   day: number;
   title: string;
+  image?:string;
   paragraphs: string[];
   accommodation: string;
   meals: string;
@@ -758,6 +759,304 @@ export const TRAVEL_ITINERARIES: TravelItinerary[] = [
       'The route includes an Almaty–Dushanbe flight, a Tashkent–Samarkand train journey and three land-border crossings at Kegen, Oybek and Shavat. Map data © OpenStreetMap contributors.',
     relatedPackageIds: ['five-stans', 'ultimate-five-stans', 'silk-road-adventure'],
   },
+ {
+  slug: 'classic-japan-tokyo-to-hiroshima',
+  title: 'Classic Japan: Tokyo to Hiroshima',
+  titleAccent: 'Tokyo to Hiroshima',
+  headingBefore: 'Tokyo to',
+  headingAccent: 'Hiroshima',
+  eyebrow: 'East Asia · Culture & Heritage',
+  durationDays: 9,
+  nights: 8,
+  countries: 1,
+  // Provisional: market comparable for 9-night Japan group tours from India (₹1.2–2.5 lakh band, MakeMyTrip). Confirm with operator before publish.
+  price: 215000,
+  priceNote: 'Pricing is per person and varies by season, room category and availability at the time of booking.',
+  bestTime: 'Mar–Apr · Oct–Nov',
+  heroImage: 'https://images.pexels.com/photos/32398720/pexels-photo-32398720.jpeg',
+  heroAlt: 'Five-storied pagoda and cherry blossoms at Arakurayama Sengen Park with Mount Fuji rising behind',
+  overview: [
+    'This nine-day journey crosses Japan from Tokyo in the east to Hiroshima in the west, travelling between the cities by high-speed bullet train and ending at Hiroshima-Nishi Airport.',
+    'It opens with three nights in Tokyo: a full-day excursion around Mount Fuji through Kawaguchiko, Oishi Park, Arakurayama Sengen Park, Oshino Hakkai and the Mount Fuji Fifth Station, and a day inside Tokyo Disneyland.',
+    'From the capital the route moves to Kyoto for the Golden Pavilion, Kiyomizu-Dera and the thousands of red torii gates of Fushimi Inari, pauses in Osaka, and continues to Hiroshima for the Peace Memorial Park, the castle and the floating torii of Miyajima Island.',
+    'Tokyo, the Fuji lakeside, Kyoto, Osaka and Hiroshima are joined in a single seamless line through central Japan, with every overnight stay, transfer and train leg in one programme.',
+  ],
+  highlights: [
+    {
+      icon: 'days',
+      value: '9 Days',
+      label: 'Well-paced journey',
+      note: 'One continuous route by rail, with no internal flights',
+    },
+    {
+      icon: 'countries',
+      value: '1 Country',
+      label: 'Single-country journey',
+      note: 'Every overnight stay in Japan',
+    },
+    {
+      icon: 'cities',
+      value: '4 Cities',
+      label: 'City destinations',
+      note: 'Tokyo · Kyoto · Osaka · Hiroshima',
+    },
+    {
+      icon: 'mountain',
+      value: 'Mount Fuji Excursion',
+      label: 'Iconic landscapes',
+      note: 'Kawaguchiko · Arakurayama Sengen Park · Oshino Hakkai · Mount Fuji Fifth Station',
+    },
+    {
+      icon: 'heritage',
+      value: 'Temples and Shrines',
+      label: 'Historic heritage',
+      note: 'Kinkaku-ji · Kiyomizu-Dera · Fushimi Inari Taisha · Itsukushima Shrine',
+    },
+    {
+      icon: 'yurt',
+      value: 'Traditional Experiences',
+      label: 'Culture up close',
+      note: 'Kimono rental · tea ceremony · kaiseki dining',
+    },
+  ],
+  summary: [
+    {
+      days: '1 – 3',
+      country: 'Japan',
+      places: 'Tokyo · Mount Fuji · Tokyo Disneyland',
+      stay: 'Shinagawa Prince Hotel 4* or similar, Tokyo',
+    },
+    {
+      days: '4 – 5',
+      country: 'Japan',
+      places: 'Kyoto · Kinkaku-ji · Kiyomizu-Dera · Fushimi Inari Taisha',
+      stay: 'Hotel Vischio Kyoto by Granvia 4* or similar, Kyoto',
+    },
+    {
+      days: '6',
+      country: 'Japan',
+      places: 'Osaka',
+      stay: 'Hotel Granvia Osaka 4* or similar, Osaka',
+    },
+    {
+      days: '7 – 9',
+      country: 'Japan',
+      places: 'Hiroshima · Miyajima Island',
+      stay: 'Hotel Granvia Hiroshima 4* or similar, Hiroshima',
+    },
+  ],
+  // Coordinates: public geodata (the PDF provides none); verify before publish.
+  routeStops: [
+    { label: 'Tokyo', country: 'Japan', dayRange: 'Day 1 – 3', coords: [35.6762, 139.6503] },
+    { label: 'Mount Fuji', country: 'Japan', dayRange: 'Day 2', coords: [35.3606, 138.7274] },
+    { label: 'Kyoto', country: 'Japan', dayRange: 'Day 4 – 5', coords: [35.0116, 135.7681] },
+    { label: 'Osaka', country: 'Japan', dayRange: 'Day 6', coords: [34.6937, 135.5023] },
+    { label: 'Hiroshima', country: 'Japan', dayRange: 'Day 7 – 9', coords: [34.3853, 132.4553] },
+    { label: 'Miyajima Island', country: 'Japan', dayRange: 'Day 8', coords: [34.2956, 132.3196] },
+  ],
+  routeTitle: 'Tokyo to Hiroshima by Bullet Train',
+  routeDescription:
+    'From the neon crossings of Tokyo and the lakes beneath Mount Fuji to the temple lanes of Kyoto and the peace memorials of Hiroshima, the route links Japan’s classic destinations by high-speed rail.',
+  routeNote:
+    'All inter-city legs by bullet train: Tokyo – Kyoto (approximately 2 hours), Kyoto – Osaka (approximately 30 minutes) and Osaka – Hiroshima (approximately 1.5 hours), plus the approximately 30-minute ferry crossing to Miyajima Island; no border crossings on this route. Map data © OpenStreetMap contributors.',
+  chapters: [
+    {
+      id: 'japan',
+      country: 'Japan',
+      dayRange: 'Days 1 – 9',
+      image: '/travel/japan.jpg',
+      imageAlt: 'Vermilion torii gates and cherry blossoms along the walkway of Fushimi Inari Taisha in Kyoto',
+      intro: 'Golden pavilions, bullet trains and the floating torii of Miyajima — the journey opens in Tokyo.',
+      days: [
+        {
+          day: 1,
+          title: 'Arrival in Tokyo',
+          image:'https://images.pexels.com/photos/39978661/pexels-photo-39978661.jpeg',
+          paragraphs: [
+            'Arrive at the Tokyo Airport, also known as Haneda Airport, and complete the immigration process on arrival.',
+            'Board your transfer to the hotel and complete the check-in formalities.',
+            'The rest of the day is free to rest and recover after the long flight journey.',
+            'The evening is at leisure at the hotel, ahead of the first full day of sightseeing tomorrow.',
+          ],
+          accommodation: 'Shinagawa Prince Hotel 4* or similar, Tokyo',
+          meals: 'No meals — arrival day',
+          travel: 'Haneda Airport – hotel (transfer)',
+        },
+        {
+          day: 2,
+          title: 'Full-Day Mount Fuji Sightseeing',
+          image:'https://images.pexels.com/photos/33341980/pexels-photo-33341980.jpeg',
+          paragraphs: [
+            'After breakfast, board your transfers for the full-day excursion to the area around Mount Fuji, a UNESCO World Heritage Site.',
+            'Enjoy the approximately two-hour journey through scenic landscapes to Kawaguchiko, where the first photo stop is Kawaguchiko Oishi Park, set on the shores of Kawaguchiko Lake with Mount Fuji in the backdrop.',
+            'Continue to Arakurayama Sengen Park, reached by a 15–20 minute hike halfway up Mount Arakura; from the observation deck, take in the five-storied pagoda, the cherry blossoms in season, Fujiyoshida City and Mount Fuji.',
+            'Next, walk through Oshino Hakkai, a small village famous for its eight ponds fed by snow melt from the slopes of Mount Fuji, tasting the spring water and browsing the restaurants, food vendors and souvenir shops.',
+            'The day ends at the Mount Fuji Fifth Station, at an elevation of 2,300 metres, for a close view of the mountain, before boarding the transfers back to Tokyo.',
+          ],
+          accommodation: 'Shinagawa Prince Hotel 4* or similar, Tokyo',
+          meals: 'Breakfast',
+          travel: 'Tokyo – Kawaguchiko – Arakurayama Sengen Park – Oshino Hakkai – Mount Fuji Fifth Station – Tokyo (full-day road sightseeing, approximately 2 hours each way)',
+        },
+        {
+          day: 3,
+          title: 'Tokyo Disneyland',
+          image:'https://images.pexels.com/photos/4140995/pexels-photo-4140995.jpeg',
+          paragraphs: [
+            'After breakfast, board your transfers to Tokyo Disneyland, which is arranged into seven themed areas based on Disney films.',
+            'Spend the day on the park’s adventurous rides, from roller coasters to haunted house tours.',
+            'Catch the interactive shows and theatre acts through the day, and meet favourite Disney characters for photographs.',
+            'Shop for official merchandise at the in-house stores before boarding the return transfers to the hotel.',
+          ],
+          accommodation: 'Shinagawa Prince Hotel 4* or similar, Tokyo',
+          meals: 'Breakfast',
+          travel: 'Tokyo – Tokyo Disneyland – Tokyo (return road transfers)',
+        },
+        {
+          day: 4,
+          title: 'Bullet Train to Kyoto',
+          image:'https://images.pexels.com/photos/38088242/pexels-photo-38088242.jpeg',
+          paragraphs: [
+            'After breakfast, board your transfer to the Tokyo train station for the high-speed rail journey.',
+            'Enjoy the approximately two-hour bullet train ride from Tokyo to Kyoto.',
+            'On arrival in Kyoto, board your transfers to the hotel and complete the check-in formalities.',
+            'The rest of the day is at leisure, with a first look at the city ahead of tomorrow’s sightseeing.',
+          ],
+          accommodation: 'Hotel Vischio Kyoto by Granvia 4* or similar, Kyoto',
+          meals: 'Breakfast',
+          travel: 'Tokyo – Kyoto (bullet train, approximately 2 hours)',
+        },
+        {
+          day: 5,
+          title: 'Kyoto Temples and Shrines',
+          image:'https://images.pexels.com/photos/569893/pexels-photo-569893.jpeg',
+          paragraphs: [
+            'After breakfast, set out to explore the popular landmarks of Kyoto, starting with Kinkaku-ji, the Golden Pavilion, a Zen temple whose top two floors are covered entirely in gold leaf.',
+            'Stroll through the temple gardens and along the large pond before continuing to Kiyomizu-Dera, one of the most celebrated temples in Japan and a UNESCO Heritage Site.',
+            'Explore the wider complex of Jishu Shrine, Otowa Waterfall, Okunoin Hall and Koyasu Pagoda, with panoramic views over cherry and maple trees backed by the city of Kyoto.',
+            'Spend time on the charming Ninenzaka and Sannenzaka streets, where you can rent a kimono, try local delicacies or shop for souvenirs.',
+            'The day concludes at Fushimi Inari Shrine in southern Kyoto, famous for its thousands of red torii gates, before returning to the hotel.',
+          ],
+          accommodation: 'Hotel Vischio Kyoto by Granvia 4* or similar, Kyoto',
+          meals: 'Breakfast',
+          travel: 'Kyoto sightseeing',
+        },
+        {
+          day: 6,
+          title: 'Bullet Train to Osaka',
+          image:'https://images.pexels.com/photos/36820227/pexels-photo-36820227.jpeg',
+          paragraphs: [
+            'After breakfast, board your transfer to the Kyoto train station for the next high-speed ride.',
+            'The bullet train covers the journey from Kyoto to Osaka in approximately 30 minutes.',
+            'On arrival in Osaka, board your transfers to the hotel and complete the check-in formalities.',
+            'The rest of the day is at leisure; the neon-lit lanes of Dotonbori and the shopping streets of Shinsaibashi are well placed for an evening out.',
+          ],
+          accommodation: 'Hotel Granvia Osaka 4* or similar, Osaka',
+          meals: 'Breakfast',
+          travel: 'Kyoto – Osaka (bullet train, approximately 30 minutes)',
+        },
+        {
+          day: 7,
+          title: 'Bullet Train to Hiroshima',
+          image:'https://images.pexels.com/photos/29241269/pexels-photo-29241269.jpeg',
+          paragraphs: [
+            'After breakfast, board your transfer to the Osaka train station.',
+            'Ride the bullet train for approximately 1.5 hours from Osaka to Hiroshima.',
+            'On arrival in Hiroshima, board your transfers to the hotel and complete the check-in formalities.',
+            'The rest of the day is at leisure, ahead of tomorrow’s guided tour of Hiroshima and Miyajima Island.',
+          ],
+          accommodation: 'Hotel Granvia Hiroshima 4* or similar, Hiroshima',
+          meals: 'Breakfast',
+          travel: 'Osaka – Hiroshima (bullet train, approximately 1.5 hours)',
+        },
+        {
+          day: 8,
+          title: 'Hiroshima and Miyajima Island',
+          image:'https://images.pexels.com/photos/4862619/pexels-photo-4862619.jpeg',
+          paragraphs: [
+            'After breakfast, head out on the guided tour of Hiroshima and Miyajima Island, beginning at the Hiroshima Peace Memorial Park.',
+            'The park holds the Atomic Bomb Dome, the Peace Memorial Museum and the Children’s Peace Monument, a moving tribute to the city’s past and a beacon of hope for the future.',
+            'Continue to Hiroshima Castle, one of the most beautiful monuments in the city’s skyline, for an insight into the region’s samurai history, and then stroll through the traditional landscapes of Shukkeien Garden.',
+            'From the jetty, take the approximately 30-minute ferry to Miyajima Island to visit Itsukushima Shrine, famous for its torii gate, which appears to float during high tide.',
+            'Visit the Daishoin Temple with its stone sculptures and scenic grounds, and, if time permits, hike or ride the ropeway up Mount Misen for views over the Seto Inland Sea, before returning to the hotel.',
+          ],
+          accommodation: 'Hotel Granvia Hiroshima 4* or similar, Hiroshima',
+          meals: 'Breakfast',
+          travel: 'Hiroshima sightseeing; Hiroshima – Miyajima Island (ferry, approximately 30 minutes each way)',
+        },
+        {
+          day: 9,
+          title: 'Departure from Hiroshima',
+          image:'https://images.pexels.com/photos/31417062/pexels-photo-31417062.jpeg',
+          paragraphs: [
+            'After breakfast, check out of the hotel and get ready for the onward transfer.',
+            'Board your transfer to Hiroshima-Nishi Airport, arriving in good time for your onward flight.',
+            'The journey through Japan concludes once you are dropped off at the airport for your onward journey.',
+            'Depart with the cultural experiences, historical encounters, bullet train journeys and scenic landscapes of the past nine days, and happy memories to match.',
+          ],
+          accommodation: 'No overnight stay — departure day',
+          meals: 'Breakfast',
+          travel: 'Hotel – Hiroshima-Nishi Airport (transfer)',
+        },
+      ],
+    },
+  ],
+  included: [
+    'Accommodation for 8 nights as per the itinerary, with breakfast on all mornings from Day 2 onwards.',
+    'Airport, hotel and station transfers mentioned in the day-by-day itinerary.',
+    'Services of an English-speaking guide for sightseeing as per the itinerary.',
+    'Bullet train journeys from Tokyo to Kyoto, Kyoto to Osaka and Osaka to Hiroshima.',
+    'Full-day Mount Fuji sightseeing trip with stops at Kawaguchiko Oishi Park, Arakurayama Sengen Park, Oshino Hakkai and the Mount Fuji Fifth Station.',
+    'Kyoto sightseeing day covering Kinkaku-ji, Kiyomizu-Dera, Ninenzaka and Sannenzaka, and Fushimi Inari Shrine.',
+    'Entrance ticket to Tokyo Disneyland as per the itinerary.',
+    'Guided tour of Hiroshima and Miyajima Island, including the ferry crossing.',
+  ],
+  includedNote:
+    'Inclusions are drawn from the day-by-day programme and standard tour practice; the entrance ticket, guiding and rail class are provisional and should be confirmed against the operator’s booking terms.',
+  excluded: [
+    'Meals not mentioned in the itinerary.',
+    'Travel insurance.',
+    'Porterage at airports, hotels and stations.',
+    'Tips for guides and drivers.',
+    'Japan visa fees.',
+    'Personal expenses such as shopping, souvenirs, optional activities and anything not specifically mentioned as included.',
+  ],
+  travelInfo: [
+    {
+      country: 'Japan',
+      blocks: [
+        {
+          icon: 'wallet',
+          title: 'Money & Costs',
+          body: 'Japan is a partly cash-based society, though credit cards and IC cards such as Suica are accepted in most cities and convenience-store ATMs handle overseas cards. A consumption tax applies to most purchases, and tipping is not customary. A mid-range discretionary budget of approximately ¥8,000–15,000 per person per day (about ₹4,600–8,700) covers lunches, dinners, local transport and entry fees, since accommodation and breakfast are included in the tour.',
+        },
+        {
+          icon: 'shield',
+          title: 'Safety',
+          body: 'Japan is widely regarded as one of the safest countries for travellers, with low levels of street crime and orderly public spaces. Normal precautions apply in busy districts and around nightlife, and belongings can generally be left securely at the hotel. Emergency services can be reached on 110 for police and 119 for ambulance and fire.',
+        },
+        {
+          icon: 'stamp',
+          title: 'Entry & Exit',
+          body: 'Indian passport holders require a visa arranged before travel, applied through VFS Global or the JAPAN eVISA system (available in India since April 2024). The visa fee for Indian nationals is ₹500 for single or multiple entry, plus the VFS service charge, and applications are accepted from three months before travel. Keep your passport valid for the full trip and carry hotel and itinerary confirmations for immigration.',
+        },
+        {
+          icon: 'calendar',
+          title: 'Best Time to Visit',
+          body: 'Cherry blossom season typically runs from late March into April and autumn colour peaks in October and November, matching the cherry and maple scenery featured on this route. Summers are warm and humid, while winters are cold and clear.',
+        },
+        {
+          icon: 'heart',
+          title: 'Health',
+          body: 'No specific vaccinations are required for entry to Japan and tap water is safe to drink across the country. Pharmacies are widespread and emergency medical care is reliable but expensive without cover. Comprehensive travel insurance is strongly recommended.',
+        },
+      ],
+    },
+  ],
+  travelInfoNote:
+    'The information above is provided for general guidance only and should be reconfirmed with official sources and the operator at the time of booking.',
+  // Proposed slugs: only the first is confirmed to exist in TRAVEL_ITINERARIES; verify the other two before publish.
+  relatedPackageIds: ['five-stans', 'ultimate-five-stans', 'silk-road-adventure'],
+}
 ];
 
 export const findTravelItinerary = (slug: string): TravelItinerary | null =>
