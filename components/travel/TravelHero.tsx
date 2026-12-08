@@ -30,7 +30,7 @@ export const TravelHero: React.FC<{ itinerary: TravelItinerary }> = ({ itinerary
           <span className="w-8 h-[1px] bg-[#fba500]" aria-hidden="true" />
         </div>
 
-        <h1 className="font-serif font-normal text-white tracking-tight leading-[1.05] text-[38px] sm:text-6xl lg:text-[76px] drop-shadow-lg">
+        <h1 className="font-serif font-normal text-white tracking-tight leading-[1.05] text-[38px] sm:text-6xl lg:text-[65px] drop-shadow-lg">
           {before}
           <span className="italic text-[#ffd166]">{itinerary.titleAccent}</span>
           {after}

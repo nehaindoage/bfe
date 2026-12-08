@@ -1056,6 +1056,511 @@ export const TRAVEL_ITINERARIES: TravelItinerary[] = [
     'The information above is provided for general guidance only and should be reconfirmed with official sources and the operator at the time of booking.',
   // Proposed slugs: only the first is confirmed to exist in TRAVEL_ITINERARIES; verify the other two before publish.
   relatedPackageIds: ['five-stans', 'ultimate-five-stans', 'silk-road-adventure'],
+},
+{
+  slug: 'mauritius-dream-discover-explore',
+
+  title: 'Mauritius: Dream, Discover, Explore',
+  titleAccent: 'Dream, Discover, Explore',
+
+  headingBefore: 'From Grand Baie to',
+  headingAccent: 'Flic-en-Flac',
+
+  eyebrow: 'Indian Ocean · Beaches and Islands',
+
+  durationDays: 7,
+  nights: 6,
+  countries: 1,
+
+  price: 115000, // draft market estimate from 7-day Indian-package ranges (INR 57,000 to 1,80,000 per person); confirm the final selling price with the operator
+
+  priceNote: 'A booking amount of 85% of the tour cost is due at reservation, with the remaining 15% payable 30 days before departure; cancellations made 30 to 16 days before departure carry a 75% penalty and those within 15 days a 100% penalty.',
+
+  bestTime: 'May–Dec',
+
+  heroImage: 'https://images.pexels.com/photos/36731927/pexels-photo-36731927.jpeg',
+  heroAlt: 'Aerial view of Mauritius with Le Morne Brabant rising from a turquoise lagoon fringed by white-sand beaches',
+
+  overview: [
+    'Experience the captivating charm of Mauritius on this six-night journey, from a warm welcome and private transfer on arrival on 27 June 2025 to the private drop-off for the flight home on 3 July. The first three nights are spent at Ocean V Hotel in Grand Baie and the last three at Anelia Resort & Spa in Flic-en-Flac, both in standard rooms.',
+    'From the turquoise waters of Ile aux Cerfs to the bustling streets of Port Louis, every day presents a new adventure: the Champ de Mars Racecourse and the Caudan Waterfront on the North Island tour, then a full-day speed boat cruise from Blue Bay that snorkels the marine park, threads the islets of the south-east and lands on Ile aux Cerfs for a BBQ lunch.',
+    'The west and south bring the safari at Casela World of Adventures between Tamarin and the Trois Mamelles, the thrill of swimming with dolphins in Riviere Noire, and a south island day linking the model ship factory at Curepipe, the Trou aux Cerfs crater, the Shiva temple at Grand Bassin and the 23-coloured earth of La Vallée des Couleurs.',
+    'With airfare, accommodation, tours and transfers included, this package promises a seamless and remarkable journey to Mauritius, leaving you with cherished moments to treasure.',
+  ],
+
+  highlights: [
+    { icon: 'days', value: '7 Days', label: 'Island journey', note: 'Six nights split between Grand Baie and Flic-en-Flac' },
+    { icon: 'countries', value: '1 Country', label: 'Indian Ocean', note: 'Lagoons, coral reefs and pristine beaches on one island' },
+    { icon: 'cities', value: 'Ile aux Cerfs', label: 'Island excursion', note: 'Full-day cruise from Blue Bay with snorkelling and islet stops' },
+    { icon: 'mountain', value: 'Volcanic Craters', label: 'Trou aux Cerfs · Bassin Blanc', note: 'Lookouts into an extinct and a dormant volcano' },
+    { icon: 'heritage', value: 'Grand Bassin', label: 'Sacred Hindu lake', note: 'Largest Hindu temple on the island, with the 108-foot statue of Lord Shiva and Lord Durga' },
+    { icon: 'yurt', value: 'Dolphin Swims', label: 'Riviere Noire', note: 'Open-sea encounter with snorkel gear provided on the west coast' },
+  ],
+
+ summary: [
+  {
+    days: '1',
+    country: 'Mauritius',
+    places: 'Airport · Grand Baie',
+    stay: 'Ocean V Hotel, Grand Baie',
+  },
+  {
+    days: '2',
+    country: 'Mauritius',
+    places: 'Grand Baie · Port Louis (Champ de Mars · Caudan Waterfront)',
+    stay: 'Ocean V Hotel, Grand Baie',
+  },
+  {
+    days: '3',
+    country: 'Mauritius',
+    places: 'Blue Bay Marine Park · Ile aux Aigrettes · Ile du Phare · Grand River South East · Ile aux Cerfs',
+    stay: 'Ocean V Hotel, Grand Baie',
+  },
+  {
+    days: '4',
+    country: 'Mauritius',
+    places: 'Casela World of Adventures · Yemen Reserve · Flic-en-Flac',
+    stay: 'Anelia Resort & Spa, Flic-en-Flac',
+  },
+  {
+    days: '5',
+    country: 'Mauritius',
+    places: 'Grande Riviere Noire · Flic-en-Flac',
+    stay: 'Anelia Resort & Spa, Flic-en-Flac',
+  },
+  {
+    days: '6',
+    country: 'Mauritius',
+    places: 'Curepipe · Trou aux Cerfs · Grand Bassin · La Vallée des Couleurs · Maconde · Le Morne Brabant',
+    stay: 'Anelia Resort & Spa, Flic-en-Flac',
+  },
+  {
+    days: '7',
+    country: 'Mauritius',
+    places: 'Flic-en-Flac · Airport',
+    stay: 'No overnight stay (Departure)',
+  },
+],
+
+  routeStops: [
+    { label: 'Grand Baie', country: 'Mauritius', dayRange: 'Day 1 – 3', coords: [-20.0131, 57.5844] },
+    { label: 'Port Louis', country: 'Mauritius', dayRange: 'Day 2', coords: [-20.1644, 57.5042] },
+    { label: 'Blue Bay', country: 'Mauritius', dayRange: 'Day 3', coords: [-20.4419, 57.7017] },
+    { label: 'Ile du Phare', country: 'Mauritius', dayRange: 'Day 3', coords: [-20.3928, 57.7711] },
+    { label: 'Grand River South East Waterfalls', country: 'Mauritius', dayRange: 'Day 3', coords: [-20.2907, 57.7852] },
+    { label: 'Ile aux Cerfs', country: 'Mauritius', dayRange: 'Day 3', coords: [-20.2722, 57.7975] },
+    { label: 'Casela World of Adventures', country: 'Mauritius', dayRange: 'Day 4', coords: [-20.2911, 57.4040] },
+    { label: 'Flic-en-Flac', country: 'Mauritius', dayRange: 'Day 4 – 6', coords: [-20.2798, 57.3665] },
+    { label: 'Grande Riviere Noire', country: 'Mauritius', dayRange: 'Day 5', coords: [-20.3603, 57.3661] },
+    { label: 'Curepipe', country: 'Mauritius', dayRange: 'Day 6', coords: [-20.3147, 57.5203] },
+    { label: 'Grand Bassin', country: 'Mauritius', dayRange: 'Day 6', coords: [-20.4175, 57.4885] },
+    { label: 'La Vallée des Couleurs', country: 'Mauritius', dayRange: 'Day 6', coords: [-20.4575, 57.4850] },
+    { label: 'Le Morne Brabant', country: 'Mauritius', dayRange: 'Day 6', coords: [-20.4519, 57.3283] },
+  ],
+
+  routeTitle: 'Mauritius: Grand Baie to Le Morne',
+
+  routeDescription: 'The route links the northern base at Grand Baie with the south-eastern cruise to Ile aux Cerfs, the safari and dolphin waters of the west, and the highland temples and coloured earth of the south.',
+
+  routeNote: 'All transfers run on a private basis, with the south-eastern cruise to Ile aux Cerfs and the dolphin trip run by speed boat; the route stays entirely within Mauritius, so no border crossings apply. Stop coordinates come from public map data, as the brochure states no distances.',
+
+  chapters: [
+    {
+      id: 'mauritius',
+      country: 'Mauritius',
+      dayRange: 'Days 1 – 7',
+      image: '/travel/mauritius.jpg',
+      imageAlt: 'Palm-fringed beach and turquoise lagoon at Ile aux Cerfs with speed boats at anchor',
+      intro: 'Turquoise lagoons, volcanic craters and sacred temples on one island — the week opens on the north coast at Grand Baie and closes on the west at Flic-en-Flac.',
+      days: [
+        {
+          day: 1,
+          title: 'Arrival in Grand Baie',
+          image:'https://images.pexels.com/photos/11043356/pexels-photo-11043356.jpeg',
+          paragraphs: [
+            'Arrive in Mauritius and complete immigration and the on-arrival visa procedure at the airport.',
+            'Meet your driver for the private transfer to Ocean V Hotel in Grand Baie, the base for the first three nights.',
+            'After lunch at a local restaurant or the hotel and some rest, the rest of the day is at leisure to settle in and take in the first views of the sea.',
+            'Dinner and overnight stay at the hotel.',
+          ],
+          accommodation: 'Ocean V Hotel 4* or similar, Grand Baie',
+          meals: 'Lunch, Dinner',
+          travel: 'Airport – Ocean V Hotel, Grand Baie (private transfer)',
+        },
+        {
+          day: 2,
+          title: 'North Island and Port Louis',
+          image:'https://images.pexels.com/photos/36731895/pexels-photo-36731895.jpeg',
+          paragraphs: [
+            'After breakfast, set out on a full-day tour of the north of the island, heading for the capital, Port Louis.',
+            'Visit Champ de Mars Racecourse in Port Louis.',
+            'Continue to the exotic Caudan Waterfront and stop and shop to your heart’s content.',
+            'Spend the rest of the day in the bustling streets of Port Louis before the drive back to Grand Baie.',
+            'Come back to the hotel for dinner and overnight stay.',
+          ],
+          accommodation: 'Ocean V Hotel 4* or similar, Grand Baie',
+          meals: 'Breakfast, Lunch, Dinner',
+          travel: 'Grand Baie – Port Louis – Grand Baie (North Island tour)',
+        },
+        {
+          day: 3,
+          title: 'Ile aux Cerfs Cruise',
+          image:'https://images.pexels.com/photos/7425280/pexels-photo-7425280.jpeg',
+          paragraphs: [
+            'After breakfast, set off for Blue Bay on the south-east coast, where the full-day speed boat cruise to Ile aux Cerfs begins with complimentary pick-up from the hotel and a certified guide.',
+            'The first stop is Blue Bay Marine Park for snorkelling over the reefs: at an average depth of 5.5 metres with crystal-clear visibility, the park holds more than 50 species of coral and fish such as damselfish, surgeonfish, butterfly fish, pipefish and trumpet fish.',
+            'The cruise passes the wreck of the Dalblair, stranded on the reef at Pointe d’Esny since 1902, and calls at Ile aux Aigrettes, where a natural swimming pool teems with starfish, before reaching Ile du Phare, the rocky lighthouse island whose 1864 tower still watches over Grand Port Bay, and Île de la Passe, whose French and British defences date back two and a half centuries.',
+            'A snorkelling stop follows at Îlot Flamants, a white-sand island in the middle of the lagoon, then the boat sails the canal of the Grand River South East Waterfalls, where land and sea merge, monkeys play in the riverside trees and fruit bats roost overhead.',
+            'The main highlight is Ile aux Cerfs itself: pure white beaches framed by vivid turquoise water, with swimming, snorkelling and water sports at additional cost. At around noon a BBQ lunch of chicken and fish with sides, salads and garlic bread is served, with complimentary drinks, an open bar, traditional sega dance and live music, and the crew’s banane flambée to finish; a vegetarian BBQ can be arranged on request.',
+            'Towards the end of the afternoon the cruise returns to Blue Bay at about 16:30 for the drive back to the hotel, in time for dinner and overnight stay.',
+          ],
+          accommodation: 'Ocean V Hotel 4* or similar, Grand Baie',
+          meals: 'Breakfast, Lunch, Dinner',
+          travel: 'Grand Baie – Blue Bay – Ile aux Cerfs – Grand Baie (speed boat cruise, two way)',
+        },
+        {
+          day: 4,
+          title: 'Casela World of Adventures',
+          image:'https://images.pexels.com/photos/18069586/pexels-photo-18069586.jpeg',
+          paragraphs: [
+            'After breakfast, check out of Ocean V Hotel and set off for the west of the island, where the day belongs to Casela World of Adventures.',
+            'The Casela Nature Park is a beautiful garden and bird sanctuary of some 25 acres in the west of the island; walk one hour through the aviary, with 1,500 species of birds to be seen.',
+            'Embark the safari vehicles for a safari in the Yemen reserve, found between the mountain of Tamarin and the Trois Mamelles, where Java deer roam the grassy savannah and wild boars, hares, monkeys, mongoose and the famous Mauritian fruit bat are also seen.',
+            'The view-safari adds zebras, ostriches, white rhinoceros, impalas, antelopes, kudus and wildebeest, along with giraffes, pygmy hippos, camels and llamas, the big cats kingdom, monkey kingdom, tortoise pen, a 4D cinema and toboggan rides.',
+            'Check in at Anelia Resort & Spa in Flic-en-Flac for dinner and overnight stay.',
+          ],
+          accommodation: 'Anelia Resort & Spa 4* or similar, Flic-en-Flac',
+          meals: 'Breakfast, Lunch, Dinner',
+          travel: 'Grand Baie – Casela World of Adventures – Flic-en-Flac (hotel change en route)',
+        },
+        {
+          day: 5,
+          title: 'Dolphins of Riviere Noire',
+          image:'https://images.pexels.com/photos/30405220/pexels-photo-30405220.jpeg',
+          paragraphs: [
+            'After breakfast, set out to explore the underwater world on the west coast of Mauritius on this boat tour in Grande Riviere Noire.',
+            'After pickup from the hotel, ride the speed boat out to open sea and swim with dolphins in their natural habitat, using the snorkel gear provided.',
+            'There is the possibility of spotting whales as well, and fresh fruit is served on board.',
+            'The tour ends with a drop-off back at your hotel; dinner and overnight stay at the hotel.',
+          ],
+          accommodation: 'Anelia Resort & Spa 4* or similar, Flic-en-Flac',
+          meals: 'Breakfast, Lunch, Dinner',
+          travel: 'Flic-en-Flac – Grande Riviere Noire – Flic-en-Flac (speed boat)',
+        },
+        {
+          day: 6,
+          title: 'South Island Tour',
+          image:'https://images.pexels.com/photos/34190261/pexels-photo-34190261.jpeg',
+          paragraphs: [
+            'After breakfast, enjoy a combo tour that strings the highland and coastal sights of the south into one hassle-free day.',
+            'In Curepipe, visit a model ship factory and a diamond factory shop, then continue to Trou aux Cerfs, the crater of an extinct volcano, pausing at Mare aux Vacoas, the largest reservoir on the island, and the viewpoint over the seven waterfalls of Tamarind Falls.',
+            'Proceed to Grand Bassin, the sacred lake of Mauritian Hindus and the largest Hindu temple on the island, where devotees offer fruits and incense and the 108-foot statue of Lord Shiva and Lord Durga stands above the water; the climb to the Hanuman statue on the hill rewards with views over the lake.',
+            'Continue past Bassin Blanc, the crater of a dormant volcano, and drive through Plaine Champagne and the Black River Gorges to La Vallée des Couleurs Nature Park, home of the world-famous 23-coloured earth and its waterfalls. Lunch is authentic Mauritian-fusion cuisine with Chef Ganessen and his team; the park’s zip lining, quad biking and karting can be booked as add-ons.',
+            'On the coast, drive the Baie du Cap road, ranked the tenth most beautiful road in the world, and climb the narrow stairs to the Maconde viewpoint before ending the day on the white-sand beach at Le Morne Brabant, the mountain whose slopes once sheltered runaway slaves.',
+            'Come back to the hotel for dinner and retire for the night.',
+          ],
+          accommodation: 'Anelia Resort & Spa 4* or similar, Flic-en-Flac',
+          meals: 'Breakfast, Lunch, Dinner',
+          travel: 'Flic-en-Flac – Curepipe – Grand Bassin – La Vallée des Couleurs – Le Morne – Flic-en-Flac (South Island tour)',
+        },
+        {
+          day: 7,
+          title: 'Departure from Mauritius',
+          image:'https://images.pexels.com/photos/281450/pexels-photo-281450.jpeg',
+          paragraphs: [
+            'After breakfast, check out of Anelia Resort & Spa, where the last three nights were spent.',
+            'A private transfer takes you to the airport, in line with the package’s private airport pick-up and drop-off.',
+            'Complete the airline check-in and departure formalities for the flight back to India.',
+            'Depart with the week’s highlights behind you: the lagoon of Ile aux Cerfs, the safari at Casela, the dolphins of Riviere Noire and the temples of Grand Bassin.',
+          ],
+          accommodation: 'No overnight stay — departure day',
+          meals: 'Breakfast',
+          travel: 'Flic-en-Flac – Airport (private transfer)',
+        },
+      ],
+    },
+  ],
+
+  included: [
+    'Accommodation for six nights in standard rooms: three nights at Ocean V Hotel, Grand Baie, and three nights at Anelia Resort & Spa, Flic-en-Flac.',
+    'Full-day North Island tour, taking in Champ de Mars Racecourse and the Caudan Waterfront.',
+    'Ile aux Cerfs island tour, two way by speed boat.',
+    'Full-day South Island tour with Curepipe, Trou aux Cerfs, Grand Bassin and the 23-coloured earth of La Vallée des Couleurs.',
+    'All lunches and all dinners.',
+    'Airport pick-up and drop-off on a private basis.',
+    'All transfers.',
+    'Return airfare between India and Mauritius.',
+  ],
+
+  includedNote: 'Lunch and dinner are served at the hotel or at a local restaurant according to the day plan. Airfare is claimed as included in the package overview but does not appear in the inclusions list, and Casela World of Adventures appears in the day plan without an admission line; confirm both with the operator.',
+
+  excluded: [
+    'Anything not mentioned under package inclusions.',
+    'All personal expenses, optional tours and extra meals not mentioned in the inclusions.',
+    'Tips, porterage, laundry and phone calls.',
+    'Travel insurance.',
+    'Visa on arrival (granted gratis).',
+    'Surcharge applicable during certain peak dates.',
+  ],
+
+  travelInfo: [
+    {
+      country: 'Mauritius',
+      blocks: [
+        {
+          icon: 'wallet',
+          title: 'Money & Costs',
+          body: 'The local currency is the Mauritian rupee (MUR). Cards are widely accepted in hotels, restaurants and shops, and ATMs are easy to find in towns such as Grand Baie, Port Louis and Flic-en-Flac; carry small notes for markets, taxis and tips. Service charges of 10 to 15 per cent are common in high-end restaurants, and tipping beyond that is discretionary.',
+        },
+        {
+          icon: 'shield',
+          title: 'Safety',
+          body: 'Mauritius is widely regarded as a safe and politically stable destination; take the usual care of belongings in markets and city streets. Swim inside the reef, follow lifeguard flags and the crew’s instructions on boat excursions, and book the dolphin and catamaran trips with licensed operators.',
+        },
+        {
+          icon: 'stamp',
+          title: 'Entry & Exit',
+          body: 'Visa is availed on arrival and is granted gratis. On arrival, complete immigration and visa formalities before meeting the private transfer to your hotel; on departure, the private transfer reaches the airport after breakfast on Day 7.',
+        },
+        {
+          icon: 'calendar',
+          title: 'Best Time to Visit',
+          body: 'Mauritius is driest and most comfortable from May to December, the island’s austral winter and spring; the tour’s late-June to early-July dates fall inside this window. November to April is hotter and more humid, with the cyclone risk highest between December and March.',
+        },
+        {
+          icon: 'heart',
+          title: 'Health',
+          body: 'No vaccinations are compulsory for most travellers; a yellow fever certificate is required only when arriving from an endemic country, and routine immunisations should be up to date. Dengue and chikungunya occur, so use mosquito repellent, particularly during the day, drink bottled or boiled water, and avoid bathing in rivers and freshwater lakes.',
+        },
+      ],
+    },
+  ],
+
+  travelInfoNote: 'Travel information is provided for general guidance only and can change without notice; confirm entry requirements and health advice with official sources before booking.',
+
+ relatedPackageIds: ['five-stans', 'ultimate-five-stans', 'silk-road-adventure'],
+},
+{
+  slug: "azerbaijan-land-of-fire",
+  title: "Azerbaijan: The Land of Fire",
+  titleAccent: "The Land of Fire",
+  headingBefore: "Baku to",
+  headingAccent: "Sheki",
+  eyebrow: "Caucasus · Culture & Heritage",
+  durationDays: 6,
+  nights: 5,
+  countries: 1,
+  price: 89900, // market-based estimate from comparable 6-day Azerbaijan departures (report §2); confirm with pricing
+  priceNote: "Optional experiences named in the day notes are charged separately in US dollars.",
+  bestTime: "Apr–Jun · Sep–Oct",
+  heroImage: "https://images.pexels.com/photos/41386838/pexels-photo-41386838.jpeg",
+  heroAlt: "The Flame Towers glowing over Baku at dusk",
+  overview: [
+    "Begin and end in Baku, the capital that gives Azerbaijan its name as the Land of Fire, on a six-day, five-night loop that also takes in Gabala and Sheki before a late-night IndiGo flight back to New Delhi.",
+    "The first three days stay in Baku, for the Zoroastrian fire temple of Ateshgah and the burning slope of Yanar Dag, and for the petroglyph fields of Gobustan and the mud volcanoes that give the country first place in the world for their number.",
+    "Day four turns towards the Caucasus foothills for Gabala, with the Tufandag ropeway, the Seven Beauties waterfall and Lake Nohur, before Sheki closes the route with its 1762 Khan's Palace, the first-century Albanian church at Kish and the great caravanserais.",
+    "Private transfers, small-group excursions, entrance fees, overseas insurance and the visit visa are included throughout; only the optional extras listed in the day notes are paid separately.",
+  ],
+  highlights: [
+    { icon: "days", value: "6 Days", label: "Compact journey", note: "One continuous route from Baku to Sheki and back" },
+    { icon: "countries", value: "1 Country", label: "Azerbaijan", note: "The Land of Fire on the Caspian shore" },
+    { icon: "cities", value: "3 Cities", label: "Baku · Gabala · Sheki", note: "Capital, mountain town and Silk Road stage" },
+    { icon: "mountain", value: "Tufandag Ropeway", label: "Caucasus mountain views", note: "Mountain air and wide views over Gabala" },
+    { icon: "heritage", value: "6,000 Petroglyphs", label: "Gobustan rock art", note: "Carvings dating back 5,000–20,000 years" },
+    { icon: "yurt", value: "Sheki Caravanserais", label: "Silk Road traditions", note: "18th–19th century caravanserais and the 1762 Khan's Palace" },
+  ],
+  summary: [
+  {
+    days: '1',
+    country: 'Azerbaijan',
+    places: 'Airport · Baku',
+    stay: 'Hotel Wyndham, Baku',
+  },
+  {
+    days: '2',
+    country: 'Azerbaijan',
+    places: 'Ateshgah · Yanar Dag · Baku',
+    stay: 'Hotel Wyndham, Baku',
+  },
+  {
+    days: '3',
+    country: 'Azerbaijan',
+    places: 'Bibi Heybat Mosque · Gobustan State Preserve · Mud Volcanoes · Baku',
+    stay: 'Hotel Wyndham, Baku',
+  },
+  {
+    days: '4',
+    country: 'Azerbaijan',
+    places: 'Juma Mosque · Tufandag · Seven Beauties Waterfall · Lake Nohur · Kabalaka · Gabala',
+    stay: 'Gabala Garden Hotel, Gabala',
+  },
+  {
+    days: '5',
+    country: 'Azerbaijan',
+    places: 'Church of Kish · Sheki Khan\'s Palace · Karvansaray Complex · Sheki',
+    stay: 'Sheki Palace Hotel, Sheki',
+  },
+  {
+    days: '6',
+    country: 'Azerbaijan',
+    places: 'Ichari Shahar · Baku Boulevard · Flame Towers · Maiden Tower · Airport',
+    stay: 'No overnight stay (Departure)',
+  },
+],
+  routeStops: [
+  { label: "Baku (Arrival)", country: "Azerbaijan", dayRange: "Day 1", coords: [40.4675, 50.0467] }, // Heydar Aliyev Airport
+  { label: "Ateshgah", country: "Azerbaijan", dayRange: "Day 2", coords: [40.4093, 50.0052] },
+  { label: "Yanar Dag", country: "Azerbaijan", dayRange: "Day 2", coords: [40.5018, 49.8913] },
+  { label: "Gobustan", country: "Azerbaijan", dayRange: "Day 3", coords: [40.1100, 49.3811] },
+  { label: "Gabala", country: "Azerbaijan", dayRange: "Day 4", coords: [40.9814, 47.8458] },
+  { label: "Sheki", country: "Azerbaijan", dayRange: "Day 5", coords: [41.1919, 47.1706] },
+  { label: "Baku (Old City)", country: "Azerbaijan", dayRange: "Day 6", coords: [40.3661, 49.8372] }, // Ichari Shahar
+],
+  routeTitle: "Baku – Gabala – Sheki – Baku",
+  routeDescription: "A loop from the Caspian capital into the Caucasus foothills and the Khan's town of Sheki, returning to Baku for a late-night flight to New Delhi.",
+  routeNote: "All legs run by private vehicle and there are no border crossings on this route. Map data © OpenStreetMap contributors.",
+  chapters: [
+    {
+      id: "azerbaijan",
+      country: "Azerbaijan",
+      dayRange: "Days 1 – 6",
+      image: "/travel/azerbaijan.jpg",
+      imageAlt: "Painted palace walls and five-hundred-year-old plane trees at Sheki Khan's Palace",
+      intro: "Eternal flames, petroglyph galleries and Silk Road caravanserais — the journey sweeps from Baku's Caspian boulevards into the Caucasus foothills of Gabala and the Khan's town of Sheki.",
+      days: [
+        {
+          day: 1,
+          title: "Arrive in Baku",
+          image:'https://images.pexels.com/photos/19998483/pexels-photo-19998483.jpeg',
+          paragraphs: [
+            "Arrive in Baku, welcomed as the Land of Fire, where a driver meets the flight for the private transfer to your hotel.",
+            "Check in at the hotel (standard check-in time is approximately 1400 hrs) and spend the rest of the day at leisure.",
+            "In the evening, choose between an optional dinner at an Indian restaurant with transfers (USD 15 per person) or a private panoramic night city tour taking in Highland Park, the Boulevard area, the Carpet Museum, the Hyder Aliyev Centre and Crystal Hall (USD 30 per person).",
+            "Overnight at Hotel Wyndham or similar in Baku.",
+          ],
+          accommodation: "Hotel Wyndham 4* or similar, Baku",
+          meals: "None",
+          travel: "Private airport pick-up and hotel transfer in Baku",
+        },
+        {
+          day: 2,
+          title: "Ateshgah and Yanar Dag",
+           image:'https://images.pexels.com/photos/39824928/pexels-photo-39824928.jpeg',
+          paragraphs: [
+            "After breakfast, proceed on a private tour to the ancient Zoroastrian temple of Ateshgah in the suburb of Surakhany, approximately 30 km from central Baku.",
+            "The guide explains the history of the temple and the unique natural phenomenon of the burning natural gas outlets that make the site an authentic Azerbaijani exotic landmark; entrance is included.",
+            "Continue to Yanar Dag, the Burning Mountain, a hillside not far from Ateshgah where natural gas has burned on the slope from ancient times and the country's most famous eternal flame draws visitors; entrance is included.",
+            "Optional extras here are a motor ride at Yanar Dag (USD 35 per person), entry to the Hyder Aliyev Centre (USD 15 per person), a 57,500-square-metre complex designed by Zaha Hadid, and the vintage car museum at Hyder Aliyev (USD 15 per person).",
+            "Return to the hotel for a second night in Baku.",
+          ],
+          accommodation: "Hotel Wyndham 4* or similar, Baku",
+          meals: "Breakfast",
+          travel: "Baku – Ateshgah – Yanar Dag – Baku by private vehicle (Ateshgah approximately 30 km from the city centre)",
+        },
+        {
+          day: 3,
+          title: "Gobustan and Mud Volcanoes",
+           image:'https://images.pexels.com/photos/16005982/pexels-photo-16005982.jpeg',
+          paragraphs: [
+            "After breakfast, join the Gobustan and mud volcano excursion, one of the most popular half-day tours from Baku.",
+            "On the way, pass the Bibi Heybat Mosque, a view of Sixov Beach, old oil pumps, dazzling seascapes and intriguing semi-deserts.",
+            "At the Gobustan State Preserve, home to more than 6,000 cave paintings, the museum (entrance included) displays ancient human bones and work tools from the Mesolithic period before you continue to the open-air rock gallery.",
+            "The petroglyphs, carved between 5,000 and 20,000 years ago, show early man, animals, hunters, ritual dances, bulls, camel caravans and depictions of the sun and heavens, and form one of the largest known concentrations of rock art in the world.",
+            "Continue to the mud volcanoes (entrance included); Azerbaijan keeps first place in the world for their number, with around 300 at the shore, in the sea and on islands, seen here from very close distance.",
+            "Return to the hotel for the night in Baku.",
+          ],
+          accommodation: "Hotel Wyndham 4* or similar, Baku",
+          meals: "Breakfast",
+          travel: "Baku – Gobustan – mud volcanoes – Baku by private vehicle",
+        },
+        {
+          day: 4,
+          title: "Baku to Gabala",
+           image:'https://images.pexels.com/photos/31179999/pexels-photo-31179999.jpeg',
+          paragraphs: [
+            "Depart early after breakfast, leaving Baku for Gabala with a stop at the historical Juma Mosque on the way.",
+            "The Gabala tour starts with a panoramic view of the city before the Tufandag summer-winter tourist complex ropeway lifts you into the fresh breeze of the Caucasus Mountains and its views over the city.",
+            "The surrounding area adds the Seven Beauties waterfall and Lake Nohur to the day.",
+            "Close to the city, visit the ruins of ancient Kabalaka (Chuhur Gabala), about 15 km from the centre; mentioned in historical sources of the 1st century, the town served for 600 years as the capital of Caucasian Albania (entrance included).",
+            "Transfer to the hotel in Gabala for the night.",
+          ],
+          accommodation: "Gabala Garden Hotel 4* or similar, Gabala",
+          meals: "Breakfast",
+          travel: "Baku – Gabala by private vehicle, with en-route stops",
+        },
+        {
+          day: 5,
+          title: "Gabala to Sheki",
+           image:'https://images.pexels.com/photos/36883281/pexels-photo-36883281.jpeg',
+          paragraphs: [
+            "After an early breakfast, check out and depart Gabala for Sheki.",
+            "Visit Sheki Khan's Palace, built in 1762 as the summer residence of the Khan of Sheki: no nails or glues were used in its construction, every wall inside carries paintings with their own philosophical meaning, and two 500-year-old plane trees stand in the garden (entrance included).",
+            "On the way, stop at the Church of Kish, the first Albanian church in the Caucasus, dating to the 1st century AD and now a well-presented trilingual museum on mysterious Caucasian Albania.",
+            "End at the Karvansaray historical complex, the Yukhari (Upper) and Ashaghi (Lower) caravanserais of the 18th–19th centuries; the Lower caravanserai covers 8,000 square metres, roughly 55 by 85 metres, around a pool at the centre of its yard.",
+            "Transfer to the hotel in Sheki for the night.",
+          ],
+          accommodation: "Sheki Palace Hotel 3* or similar, Sheki",
+          meals: "Breakfast",
+          travel: "Gabala – Sheki by private vehicle, with en-route stops",
+        },
+        {
+          day: 6,
+          title: "Baku City Tour and Departure",
+           image:'https://images.pexels.com/photos/21772208/pexels-photo-21772208.jpeg',
+          paragraphs: [
+            "After breakfast, check out and transfer back to Baku (Hotel Wyndham or similar).",
+            "Proceed on a private half-day city tour through Ichari Shahar, the old part of Baku, and the modern seaside boulevards, uphill parks and buildings, tracing the city from its establishment in the 5th century through the Soviet era to independence.",
+            "Ride the Baku Funicular (entrance included) for a glimpse of the city from the hills, and see Martyrs Lane, the Flame Towers and Daghustu Park.",
+            "Continue with the Baku Ferris Wheel on Baku Boulevard (entrance included), a 60-metre wheel with 30 cabins, then Little Venice, the Carpet Museum, Fountain Square, the Museum of Miniature Books, the Palace of the Shirvanshahs and the Maiden Tower, the symbol of Baku.",
+            "An hour-long lunch break is taken before Baku Boulevard, with time to rest and enjoy national dishes.",
+            "Late at night, fly out from Baku to New Delhi with IndiGo; there is no overnight stay tonight.",
+          ],
+          accommodation: "No overnight stay — departure day",
+          meals: "Breakfast",
+          travel: "Sheki – Baku by private vehicle; Baku – New Delhi (flight, IndiGo, late-night departure)",
+        },
+      ],
+    },
+  ],
+  included: [
+    "Daily breakfast on all days except Day 1.",
+    "Accommodation in all the stays mentioned in the itinerary.",
+    "Private airport transfers in new-model vehicles.",
+    "Entrance fees to museums and all sightseeing mentioned in the itinerary.",
+    "Daily excursions as per the itinerary, on a small-group basis.",
+    "Overseas travel insurance, applicable up to 60 years of age only.",
+    "Azerbaijan visit visa.",
+  ],
+  includedNote: "Optional experiences named in the day notes are priced in US dollars and are not part of the package cost.",
+  excluded: [
+    "Lunches and dinners unless expressly mentioned in the itinerary.",
+    "Optional experiences and their entrances, as priced in the day notes.",
+    "Overseas travel insurance for travellers above 60 years of age.",
+    "Porterage at hotels and airports.",
+    "Tips for guides, drivers and hotel staff.",
+    "Personal expenses such as souvenirs, laundry and telephone calls.",
+    "Anything not specifically listed in the inclusions.",
+  ],
+  travelInfo: [
+    {
+      country: "Azerbaijan",
+      blocks: [
+        { icon: "wallet", title: "Money & Costs", body: "Azerbaijan's currency is the manat (AZN), pegged at about 1.70 to the US dollar; cards are widely accepted and ATMs are easy to find in Baku, with some cash useful for the stops in Gabala and Sheki. Optional experiences are quoted in US dollars: dinner at an Indian restaurant with transfers USD 15, a private panoramic night city tour USD 30, a motor ride at Yanar Dag USD 35, and entry to the Hyder Aliyev Centre or the vintage car museum there USD 15 each." },
+        { icon: "shield", title: "Safety", body: "Azerbaijan is generally a safe destination for visitors, with violent crime rare and a visible police presence in Baku; take the usual care of belongings in crowded places, use licensed taxis or ride-hailing apps, and keep the emergency police number 102 to hand." },
+        { icon: "stamp", title: "Entry & Exit", body: "The Azerbaijan visit visa is included in the package, with entry visa assistance provided before travel; the standard e-visa is issued within three working days, with an urgent three-hour option available. The journey ends with a late-night IndiGo flight from Baku to New Delhi." },
+        { icon: "calendar", title: "Best Time to Visit", body: "The most comfortable windows are April to June and September to October, when the weather suits sightseeing in Baku and the Caucasus foothills; the source itinerary notes that Gobustan half-day tours run all year long." },
+        { icon: "heart", title: "Health", body: "No vaccination certificates are required to enter Azerbaijan; hepatitis A is the vaccination most commonly recommended for travellers, and current health guidance should be checked a few weeks before departure. Overseas travel insurance is included and applies to the up-to-60 age group only." },
+      ],
+    },
+  ],
+  travelInfoNote: "Entry rules, visa requirements and health advisories change from time to time and should be reconfirmed before departure.",
+  // Slot 1 is verified against the lock's reference implementation. Slugs 2 and 3 are
+  // 【VERIFY: suggested slugs, replace with actual TRAVEL_ITINERARIES entries before publish】.
+  relatedPackageIds: [
+    "the-best-of-the-five-stan-tour",
+    "uzbekistan-silk-road-tour",
+    "the-caucasus-highlights-tour",
+  ],
 }
 ];
 
