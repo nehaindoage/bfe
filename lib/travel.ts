@@ -1561,7 +1561,612 @@ export const TRAVEL_ITINERARIES: TravelItinerary[] = [
     "uzbekistan-silk-road-tour",
     "the-caucasus-highlights-tour",
   ],
+},
+// 09/12/26
+{
+ slug:'dubai-abu-dhabi',
+  title: 'Dubai & Abu Dhabi: A Journey Through the UAE',
+  titleAccent: 'Dubai & Abu Dhabi',
+  headingBefore: 'Dubai &',
+  headingAccent: 'Abu Dhabi',
+  eyebrow: 'Middle East · Culture & Modern Wonders',
+  durationDays: 5,
+  nights: 4,
+  countries: 1,
+  price:200000,
+  priceNote: 'Pricing is not provided in the supplied itinerary. Please confirm the per-person package price, season, room category and availability with the tour operator before publishing.',
+  bestTime: 'Nov–Mar · Oct–Apr',
+  heroImage: 'https://images.pexels.com/photos/3787839/pexels-photo-3787839.jpeg',
+  heroAlt: 'Dubai desert landscape with traditional Arabian camels and the modern city skyline',
+
+  overview: [
+    'This five-day journey explores the contrasting experiences of the United Arab Emirates, combining the cultural landmarks of Abu Dhabi with the architectural wonders, shopping destinations and desert adventures of Dubai. The programme includes four nights of accommodation at Palm Beach Hotel Bur Dubai or a similar property.',
+    'The journey begins in Abu Dhabi with a city tour covering the magnificent Sheikh Zayed Grand Mosque, Louvre Museum photo stop, Abu Dhabi Corniche, Emirates Palace, Etihad Towers and Founders Memorial, followed by a visit to the beautiful BAPS Hindu Mandir.',
+    'The route then moves through Dubai’s iconic attractions, including Burj Al Arab, Jumeirah Beach, Palm Jumeirah, Atlantis The Palm, Museum of the Future, Dubai Frame and the observation deck of Burj Khalifa. The experience continues with an adventurous desert safari featuring dune bashing, camel rides, cultural performances and a BBQ dinner.',
+    'Miracle Garden, Dubai Mall, the spectacular Fountain Show, Global Village and a traditional Dhow Cruise along Dubai Marina complete the programme, bringing together modern architecture, Arabian hospitality, cultural experiences and memorable city views before departure for India.'
+  ],
+
+  highlights: [
+    {
+      icon: 'days',
+      value: '5 Days',
+      label: 'Well-paced journey',
+      note: 'Four nights of accommodation with sightseeing and transfers',
+    },
+    {
+      icon: 'countries',
+      value: '1 Country',
+      label: 'Single-country journey',
+      note: 'Explore Dubai and Abu Dhabi in the United Arab Emirates',
+    },
+    {
+      icon: 'cities',
+      value: '2 Cities',
+      label: 'City destinations',
+      note: 'Dubai · Abu Dhabi',
+    },
+    {
+      icon: 'heritage',
+      value: 'Iconic Landmarks',
+      label: 'Modern wonders',
+      note: 'Burj Khalifa · Dubai Frame · Burj Al Arab · Museum of the Future',
+    },
+    {
+      icon: 'mountain',
+      value: 'Desert Safari',
+      label: 'Arabian adventures',
+      note: 'Dune bashing · Camel rides · Sandboarding · BBQ dinner',
+    },
+    {
+      icon: 'yurt',
+      value: 'Cultural Experiences',
+      label: 'Culture up close',
+      note: 'Sheikh Zayed Grand Mosque · BAPS Temple · Global Village · Dhow Cruise',
+    },
+  ],
+
+  summary: [
+    {
+      days: '1',
+      country: 'United Arab Emirates',
+      places: 'Abu Dhabi · Sheikh Zayed Grand Mosque · Louvre Museum · BAPS Hindu Mandir',
+      stay: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+    },
+    {
+      days: '2',
+      country: 'United Arab Emirates',
+      places: 'Dubai City Tour · Burj Al Arab · Jumeirah Beach · Palm Jumeirah · Dubai Frame · Burj Khalifa',
+      stay: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+    },
+    {
+      days: '3',
+      country: 'United Arab Emirates',
+      places: 'Dubai · Red Dunes · Desert Safari · BBQ Dinner',
+      stay: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+    },
+    {
+      days: '4',
+      country: 'United Arab Emirates',
+      places: 'Miracle Garden · Dubai Mall · Global Village · Dubai Marina Dhow Cruise',
+      stay: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+    },
+    {
+      days: '5',
+      country: 'United Arab Emirates',
+      places: 'Dubai · Shopping · Departure for India',
+      stay: 'No overnight stay — departure day',
+    },
+  ],
+
+  // Coordinates: public geographical reference points; verify before publishing.
+  routeStops: [
+    { label: 'Abu Dhabi', country: 'United Arab Emirates', dayRange: 'Day 1', coords: [24.4539, 54.3773] },
+    { label: 'Sheikh Zayed Grand Mosque', country: 'United Arab Emirates', dayRange: 'Day 1', coords: [24.4128, 54.4749] },
+    { label: 'BAPS Hindu Mandir', country: 'United Arab Emirates', dayRange: 'Day 1', coords: [24.3743, 54.5365] },
+    { label: 'Dubai', country: 'United Arab Emirates', dayRange: 'Day 1 – 5', coords: [25.2048, 55.2708] },
+    { label: 'Burj Khalifa', country: 'United Arab Emirates', dayRange: 'Day 2', coords: [25.1972, 55.2744] },
+    { label: 'Dubai Red Dunes', country: 'United Arab Emirates', dayRange: 'Day 3', coords: [24.8620, 55.6010] },
+    { label: 'Dubai Miracle Garden', country: 'United Arab Emirates', dayRange: 'Day 4', coords: [25.0600, 55.2440] },
+    { label: 'Dubai Marina', country: 'United Arab Emirates', dayRange: 'Day 4', coords: [25.0805, 55.1403] },
+  ],
+
+  routeTitle: 'Dubai & Abu Dhabi: Exploring the UAE',
+  routeDescription:
+    'From the grand architecture of Abu Dhabi’s Sheikh Zayed Grand Mosque and BAPS Hindu Mandir to Dubai’s spectacular skyline, golden desert dunes and waterfront attractions, this journey brings together the cultural heritage and modern lifestyle of the United Arab Emirates.',
+  routeNote:
+    'The journey begins with Abu Dhabi sightseeing and continues to Dubai, where the remaining sightseeing, shopping and desert experiences are arranged. Road transfer durations depend on traffic conditions, sightseeing schedules and pickup locations. The Dhow Cruise takes place along Dubai Marina. Map data © OpenStreetMap contributors.',
+
+  chapters: [
+    {
+      id: 'uae',
+      country: 'United Arab Emirates',
+      dayRange: 'Days 1 – 5',
+      image: '/travel/dubai.jpg',
+      imageAlt: 'Dubai skyline featuring Burj Khalifa and the surrounding modern architecture',
+      intro: 'Magnificent mosques, futuristic skylines, golden desert dunes and Arabian hospitality — discover the contrasting experiences of Dubai and Abu Dhabi.',
+      days: [
+        {
+          day: 1,
+          title: 'Arrival in Abu Dhabi and City Tour',
+          image: 'https://images.pexels.com/photos/7252277/pexels-photo-7252277.jpeg',
+          paragraphs: [
+            'Arrive at Abu Dhabi International Airport, where you will be welcomed and picked up by the local transfer team. After a quick freshen-up, get ready to begin your exploration of the capital of the United Arab Emirates.',
+            'Set out on the Abu Dhabi city tour, starting with the magnificent Sheikh Zayed Grand Mosque, the largest mosque in the country and an architectural symbol of religious harmony, tolerance and diversity. Admire its grand white marble architecture, the largest hand-knotted carpet and beautiful Swarovski crystal chandeliers.',
+            'Continue towards Saadiyat Island for a photo stop at the Louvre Abu Dhabi, one of the region’s most remarkable cultural landmarks. Enjoy the striking exterior architecture before driving along the scenic Abu Dhabi Corniche, with views of the city’s impressive waterfront and skyscrapers.',
+            'Take memorable photographs of Emirates Palace and Etihad Towers before visiting the Founders Memorial, a cultural attraction dedicated to the life, legacy and values of the UAE’s founding father. Explore its artistic installations, stories and multimedia experiences before continuing to the beautiful BAPS Hindu Mandir.',
+            'Spend approximately an hour at the BAPS Hindu Mandir, admiring its intricate stone carvings, traditional architecture and peaceful spiritual atmosphere. After completing the sightseeing programme, enjoy the drive back to Dubai and check in at your hotel.',
+          ],
+          accommodation: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+          meals: 'As per arrival arrangements — not specified in the PDF',
+          travel: 'Abu Dhabi Airport – Abu Dhabi sightseeing – BAPS Hindu Mandir – Dubai (road transfers)',
+        },
+        {
+          day: 2,
+          title: 'Dubai City Tour and Burj Khalifa',
+          image: 'https://images.pexels.com/photos/1470502/pexels-photo-1470502.jpeg',
+          paragraphs: [
+            'After breakfast at the hotel, set out to discover the spectacular city of Dubai on a guided city tour. Begin with a photo stop at Burj Al Arab, the iconic sail-shaped luxury hotel situated on an artificial island, followed by a visit to the beautiful white sands of Jumeirah Beach.',
+            'Continue along the famous Sheikh Zayed Road, the city’s major highway lined with impressive skyscrapers and modern developments. Pass by the Dubai Frame, an architectural landmark located in Zabeel Park, and enjoy a ride on the Palm Monorail, offering a distinctive view of the Palm Jumeirah.',
+            'Take a photo stop at Atlantis The Palm, the iconic luxury resort situated on the artificial island, before continuing towards the Museum of the Future. Admire its distinctive architecture and capture photographs of one of Dubai’s most recognisable modern landmarks.',
+            'Enjoy lunch at a local restaurant before resuming the sightseeing programme at the Dubai Frame. Explore its 150-metre-high observation deck, offering panoramic views of both historic and modern Dubai. Walk across the transparent glass floor, discover interactive displays and learn about the city’s transformation through multimedia presentations.',
+            'Later, visit Burj Khalifa and head to its 124th-floor observation deck during non-prime hours. Enjoy breathtaking views of Dubai’s skyline from one of the world’s tallest buildings. After sightseeing, enjoy dinner at a local restaurant before returning to the hotel.',
+          ],
+          accommodation: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+          meals: 'Breakfast, lunch and dinner',
+          travel: 'Dubai city sightseeing – Palm Monorail – Dubai Frame – Burj Khalifa (road transfers and sightseeing)',
+        },
+        {
+          day: 3,
+          title: 'Dubai Desert Safari and BBQ Dinner',
+          image: 'https://images.pexels.com/photos/1001435/pexels-photo-1001435.jpeg',
+          paragraphs: [
+            'After breakfast at the hotel, enjoy a relaxed morning at leisure. Spend the first half of the day exploring the nearby shopping areas, browsing local stores or simply enjoying some personal time in Dubai.',
+            'Later, enjoy a delicious lunch at an Indian restaurant before preparing for the evening’s exciting desert adventure. Get ready to experience the beautiful landscape of Dubai’s famous Red Dunes.',
+            'In the evening, embark on an unforgettable Dubai Desert Safari, where adventure and traditional Arabian hospitality come together. Experience an exhilarating 4x4 dune-bashing adventure led by skilled drivers as you travel across the golden desert sands and towering dunes.',
+            'Continue your desert experience with a selection of exciting activities, including camel rides, quad biking, sand buggy rides and sandboarding. These optional and adventure-filled experiences offer an opportunity to discover the desert from different perspectives and capture memorable photographs.',
+            'As the sun sets, settle into a traditional desert camp and enjoy an evening of cultural entertainment. Watch mesmerising belly dance performances, spectacular fire shows and traditional Tanura performances under the open desert sky. The experience concludes with a delicious BBQ dinner before returning to your hotel.',
+          ],
+          accommodation: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+          meals: 'Breakfast, lunch and BBQ dinner',
+          travel: 'Dubai – Dubai Red Dunes – Desert Safari Camp – Dubai (4x4 desert transfers)',
+        },
+        {
+          day: 4,
+          title: 'Dubai Shopping, Miracle Garden and Dhow Cruise',
+          image: 'https://images.pexels.com/photos/1697076/pexels-photo-1697076.jpeg',
+          paragraphs: [
+            'After breakfast, enjoy the first half of the day at leisure, giving you time for shopping and personal exploration. Later, enjoy lunch at a local Indian restaurant before heading out to explore more of Dubai’s popular attractions.',
+            'Begin with a visit to Dubai Miracle Garden, a spectacular natural flower garden featuring millions of colourful flowers arranged into impressive arches, themed displays and creative floral installations. Continue towards Dubai Mall, one of the world’s largest shopping and entertainment destinations, offering an extensive collection of international brands, restaurants and attractions.',
+            'Take a photo stop at the Dubai Aquarium before visiting Burj Khalifa. Head to its 124th-floor observation deck and enjoy breathtaking views of the city from above. Later, witness the magnificent Dubai Fountain Show at the Dubai Mall, where music, lights and dancing water create a spectacular evening experience.',
+            'Continue to Global Village, one of Dubai’s most popular seasonal attractions, bringing together cultures from around the world. Explore its international pavilions, traditional handicrafts, shopping areas, food stalls and cultural performances, offering a wonderful opportunity to discover different countries and traditions in one destination.',
+            'Later, head to Dubai Marina for a traditional Dhow Cruise dinner. Board a beautifully decorated wooden dhow and enjoy stunning views of the illuminated waterfront, luxury residences and modern skyscrapers, including the Marina Torch and Cayan Tower. Savour an international and traditional Arabian buffet while enjoying onboard music and entertainment, creating a memorable evening along the marina.',
+          ],
+          accommodation: 'Palm Beach Hotel Bur Dubai or similar, Dubai',
+          meals: 'Breakfast, lunch and Dhow Cruise dinner',
+          travel: 'Dubai – Miracle Garden – Dubai Mall – Global Village – Dubai Marina (road transfers and Dhow Cruise)',
+        },
+        {
+          day: 5,
+          title: 'Departure from Dubai to India',
+          image: 'https://images.pexels.com/photos/2026324/pexels-photo-2026324.jpeg',
+          paragraphs: [
+            'After breakfast at the hotel, enjoy some final time for shopping and personal exploration in Dubai. Make the most of your remaining hours browsing the city’s shopping destinations and picking up souvenirs to remember your journey.',
+            'Later, enjoy lunch at an Indian restaurant before returning to the hotel to collect your belongings and complete the checkout formalities.',
+            'Proceed towards the Dubai International Airport with your scheduled airport transfer, arriving in good time for your onward flight to India.',
+            'Your five-day journey through the United Arab Emirates comes to an end, leaving you with wonderful memories of Abu Dhabi’s architectural landmarks, Dubai’s spectacular skyline, exciting desert adventures and unforgettable Arabian experiences.',
+          ],
+          accommodation: 'No overnight stay — departure day',
+          meals: 'Breakfast and lunch',
+          travel: 'Dubai hotel – Dubai International Airport (airport transfer)',
+        },
+      ],
+    },
+  ],
+
+  included: [
+    'Accommodation for 4 nights at Palm Beach Hotel Bur Dubai or a similar hotel, with daily breakfast.',
+    '29-day tourist visa for the United Arab Emirates.',
+    'Dinner during the traditional Dhow Cruise experience.',
+    'Airport – hotel – airport transfers on a seat-in-coach (SIC) basis.',
+    'All transfers and sightseeing mentioned in the itinerary, including applicable entrance tickets as specified in the package.',
+    'Half-day Dubai City Tour on a seat-in-coach (SIC) basis.',
+    'Dubai Desert Safari with BBQ dinner, belly dance and traditional Tanura show.',
+  ],
+
+  includedNote:
+    'Inclusions are based on the supplied Dubai–Abu Dhabi itinerary. The package mentions a 29-day tourist visa, four nights of accommodation, SIC transfers, sightseeing and applicable entrance tickets. Confirm the exact attractions, entrance tickets, meal arrangements and activity availability with the operator before booking.',
+
+  excluded: [
+    'Tips and gratuities for tour guides and drivers.',
+    'Anything not specifically mentioned under the cost inclusions.',
+    'Pre-tour and post-tour services and associated costs.',
+    'Personal expenses such as minibar and refrigerator usage, laundry services, telephone calls, camera fees, tips and other individual expenses.',
+    'Hotel promotional rates are not valid during blackout periods, surcharge dates or hotel stop-sale periods.',
+    'Tourism tax, if applicable.',
+  ],
+
+  travelInfo: [
+    {
+      country: 'United Arab Emirates',
+      blocks: [
+        {
+          icon: 'wallet',
+          title: 'Money & Costs',
+          body: 'The official currency of the United Arab Emirates is the UAE Dirham (AED). Credit and debit cards are widely accepted across Dubai and Abu Dhabi, while cash is useful for traditional markets, smaller shops and certain local purchases. ATMs are readily available in shopping malls, hotels and commercial areas. Keep some additional money aside for personal shopping, optional activities, refreshments and expenses not covered by the tour package.',
+        },
+        {
+          icon: 'shield',
+          title: 'Safety',
+          body: 'The United Arab Emirates is a popular destination for international travellers, with well-developed tourist facilities, modern infrastructure and organised public spaces. Visitors should follow local laws and cultural guidelines, dress respectfully when visiting religious places and avoid photographing individuals without permission. Keep personal belongings secure in crowded areas and follow the instructions of authorised guides and activity operators, particularly during desert safari experiences.',
+        },
+        {
+          icon: 'stamp',
+          title: 'Entry & Exit',
+          body: 'Indian passport holders generally require an appropriate UAE tourist visa before travelling, subject to current immigration requirements and eligibility. The supplied package includes a 29-day tourist visa. Ensure your passport meets the validity requirements applicable on your travel date and carry confirmed flight tickets, hotel details, visa documentation and travel itinerary. Final entry permission remains subject to UAE immigration authorities.',
+        },
+        {
+          icon: 'calendar',
+          title: 'Best Time to Visit',
+          body: 'The most comfortable period to explore Dubai and Abu Dhabi is generally from November to March, when temperatures are relatively pleasant for outdoor sightseeing, beach visits and desert activities. October and April can also be suitable for travel, although daytime temperatures may be higher. Summer months are particularly hot, so visitors should plan outdoor activities carefully and stay hydrated.',
+        },
+        {
+          icon: 'heart',
+          title: 'Health',
+          body: 'Travellers should carry essential personal medication, stay hydrated and use sunscreen, sunglasses and suitable clothing during outdoor sightseeing. The desert climate can be particularly hot, especially during the summer months. Medical facilities are well developed in major cities, although treatment can be expensive without suitable travel insurance. Comprehensive travel insurance is recommended for medical emergencies and unexpected travel disruptions.',
+        },
+      ],
+    },
+  ],
+
+  travelInfoNote:
+    'The travel information above is provided for general guidance. Visa eligibility, passport validity, entry regulations, weather conditions and local requirements should be reconfirmed through official UAE sources and the tour operator before departure.',
+
+  relatedPackageIds: [],
+
+},
+
+{
+  slug: 'bali',
+  title: 'Bali: Dream, Discover & Explore',
+  titleAccent: 'Bali',
+  headingBefore: '',
+  headingAccent: 'Bali',
+  eyebrow: 'Indonesia · Island Escape & Adventure',
+  durationDays: 8,
+  nights: 7,
+  countries: 1,
+  price: 300000,
+  priceNote: 'Package price not mentioned in the supplied PDF. Contact us for current pricing and availability.',
+  bestTime: 'Apr–Oct · May–Sep',
+  heroImage: 'https://images.pexels.com/photos/2474690/pexels-photo-2474690.jpeg',
+  heroAlt: 'Beautiful tropical Bali coastline with turquoise water and lush green surroundings',
+
+  overview: [
+    'Dream, discover and explore Bali on an eight-day journey through one of Indonesia’s most beautiful islands. Known for its pristine beaches, lush green hills, volcanic landscapes, rice terraces, dense forests and spiritual heritage, Bali offers a wonderful combination of natural beauty, cultural experiences and adventure.',
+    'Begin your journey with a warm welcome at Denpasar Airport, followed by a relaxing stay in Kuta and an evening visit to the iconic Tanah Lot Temple. Experience the excitement of Tanjung Benoa water sports, explore GWK Cultural Park and witness the spectacular Kecak fire dance during an Uluwatu Temple sunset tour.',
+    'Discover the natural beauty of North Bali through waterfalls, traditional markets, beautiful temples and scenic mountain landscapes. Continue towards Kintamani and Lake Batur, followed by the famous Monkey Forest. Explore the breathtaking sunrise viewpoint at Lahangan Sweet, the iconic Lempuyang Gate of Heaven and the peaceful water gardens of Tirta Gangga.',
+    'The journey continues through Ubud with a visit to the enchanting Tukad Cepung Waterfall, the sacred Tirta Empul Temple, Sari Timbul and the thrilling Bali Swing. With seven nights across Kuta, Candidasa and Ubud, this experience brings together Bali’s cultural heritage, natural wonders, exciting activities and memorable island hospitality.'
+  ],
+
+  highlights: [
+    {
+      icon: 'days',
+      value: '8 Days',
+      label: 'Island exploration',
+      note: 'Seven nights of accommodation across three Bali destinations',
+    },
+    {
+      icon: 'countries',
+      value: '1 Country',
+      label: 'Island destination',
+      note: 'Explore Bali in Indonesia',
+    },
+    {
+      icon: 'cities',
+      value: '3 Areas',
+      label: 'Distinct experiences',
+      note: 'Kuta · Candidasa · Ubud',
+    },
+    {
+      icon: 'heritage',
+      value: 'Cultural Heritage',
+      label: 'Sacred landmarks',
+      note: 'Tanah Lot · Uluwatu · Lempuyang · Tirta Empul',
+    },
+    {
+      icon: 'mountain',
+      value: 'Natural Wonders',
+      label: 'Scenic landscapes',
+      note: 'Waterfalls · Lake Batur · Rice terraces · Mountain views',
+    },
+    {
+      icon: 'yurt',
+      value: 'Island Adventures',
+      label: 'Exciting activities',
+      note: 'Water sports · Bali Swing · Kecak Fire Dance · Rafting',
+    },
+  ],
+
+  summary: [
+    {
+      days: '1',
+      country: 'Indonesia',
+      places: 'Denpasar Airport · Bali · Tanah Lot Temple',
+      stay: 'Bali Dynasty Resort Kuta or similar',
+    },
+    {
+      days: '2',
+      country: 'Indonesia',
+      places: 'Tanjung Benoa · Water Sports · GWK Cultural Park · Tanah Barak · Uluwatu Temple · Kecak Fire Dance',
+      stay: 'Bali Dynasty Resort Kuta or similar',
+    },
+    {
+      days: '3',
+      country: 'Indonesia',
+      places: 'North Bali · Lekeleke Waterfall · Bedugul Market · Ulun Danu Beratan Temple · Handara Gate · Gitgit Waterfall · Banjar Village Hot Spring',
+      stay: 'Bali Dynasty Resort Kuta or similar',
+    },
+    {
+      days: '4',
+      country: 'Indonesia',
+      places: 'Kintamani Volcano · Lake Batur · Local Markets · Coffee Shops · Monkey Forest',
+      stay: 'Nirwana Beach & Resort Candidasa or similar',
+    },
+    {
+      days: '5',
+      country: 'Indonesia',
+      places: 'Candidasa · Lahangan Sweet · Amed Beach · Lempuyang Temple · Tirta Gangga',
+      stay: 'Nirwana Beach & Resort Candidasa or similar',
+    },
+    {
+      days: '6',
+      country: 'Indonesia',
+      places: 'Candidasa · Ubud · Tukad Cepung Waterfall',
+      stay: 'The Payogan Villa Resort and Spa or similar',
+    },
+    {
+      days: '7',
+      country: 'Indonesia',
+      places: 'Ubud · Tirta Empul Temple · Sari Timbul · Bali Swing',
+      stay: 'The Payogan Villa Resort and Spa or similar',
+    },
+    {
+      days: '8',
+      country: 'Indonesia',
+      places: 'Bali · Denpasar International Airport · Departure',
+      stay: 'No overnight stay — departure day',
+    },
+  ],
+
+  routeStops: [
+    { label: 'Denpasar', country: 'Indonesia', dayRange: 'Day 1 – 8', coords: [-8.6705, 115.2126] },
+    { label: 'Kuta', country: 'Indonesia', dayRange: 'Days 1 – 3', coords: [-8.7238, 115.1753] },
+    { label: 'Tanjung Benoa', country: 'Indonesia', dayRange: 'Day 2', coords: [-8.7678, 115.2220] },
+    { label: 'Uluwatu Temple', country: 'Indonesia', dayRange: 'Day 2', coords: [-8.8291, 115.0849] },
+    { label: 'Bedugul', country: 'Indonesia', dayRange: 'Day 3', coords: [-8.2750, 115.1660] },
+    { label: 'Kintamani', country: 'Indonesia', dayRange: 'Day 4', coords: [-8.2480, 115.3540] },
+    { label: 'Candidasa', country: 'Indonesia', dayRange: 'Days 4 – 5', coords: [-8.5080, 115.5670] },
+    { label: 'Lempuyang Temple', country: 'Indonesia', dayRange: 'Day 5', coords: [-8.3910, 115.6300] },
+    { label: 'Tirta Gangga', country: 'Indonesia', dayRange: 'Day 5', coords: [-8.4120, 115.5870] },
+    { label: 'Tukad Cepung Waterfall', country: 'Indonesia', dayRange: 'Day 6', coords: [-8.4420, 115.3910] },
+    { label: 'Ubud', country: 'Indonesia', dayRange: 'Days 6 – 8', coords: [-8.5069, 115.2625] },
+    { label: 'Tirta Empul Temple', country: 'Indonesia', dayRange: 'Day 7', coords: [-8.4150, 115.3150] },
+  ],
+
+  routeTitle: 'Bali: Dream, Discover & Explore',
+  routeDescription:
+    'Explore Bali from the beaches and cultural landmarks of Kuta to the mountain scenery of North Bali, the beautiful landscapes of Candidasa and the spiritual and adventure experiences of Ubud.',
+  routeNote:
+    'The itinerary follows the supplied eight-day programme, moving from Kuta to Candidasa and then Ubud. Locations on the map are approximate geographical reference points. Actual driving routes and durations depend on traffic and sightseeing arrangements. Map data © OpenStreetMap contributors.',
+
+  chapters: [
+    {
+      id: 'indonesia',
+      country: 'Indonesia',
+      dayRange: 'Days 1 – 8',
+      image: '/travel/bali.jpg',
+      imageAlt: 'Tropical Bali landscape with lush greenery, traditional architecture and scenic surroundings',
+      intro: 'Discover Bali’s beautiful beaches, sacred temples, spectacular waterfalls, green mountain landscapes and exciting island adventures across an unforgettable eight-day journey.',
+      days: [
+        {
+          day: 1,
+          title: 'Arrival in Bali and Tanah Lot Temple Tour',
+          image: 'https://images.pexels.com/photos/2474690/pexels-photo-2474690.jpeg',
+          paragraphs: [
+            'Welcome to Bali! Upon arrival at Denpasar Airport, you will be greeted by our representative, who will assist you with your transfer to the hotel. Complete the check-in formalities and take some time to relax after your journey.',
+            'The remaining time is at leisure to explore the island at your own pace. Bali, an island in Indonesia, is renowned for its unspoiled natural beauty and wonderfully varied landscapes, from rugged coastlines and pristine beaches to lush green hills, volcanoes, rice terraces and dense tropical forests.',
+            'After some time to rest, begin your evening sightseeing with a visit to the famous Tanah Lot Temple. Beautifully situated along Bali’s coastline, this iconic sea temple offers a memorable introduction to the island’s spiritual heritage and scenic surroundings.',
+            'After the temple visit, return to your hotel and enjoy a relaxing evening in Bali.',
+          ],
+          accommodation: 'Bali Dynasty Resort Kuta or similar',
+          meals: 'No meals included on Day 1',
+          travel: 'Denpasar Airport – Hotel in Bali – Tanah Lot Temple (private airport transfer and sightseeing)',
+        },
+        {
+          day: 2,
+          title: 'Water Sports, Tanah Barak and Uluwatu Kecak Dance',
+          image: 'https://images.pexels.com/photos/1659438/pexels-photo-1659438.jpeg',
+          paragraphs: [
+            'After breakfast at the hotel, proceed for an exciting day filled with a variety of water sports activities. Head towards Tanjung Benoa Beach, one of Bali’s popular destinations for thrilling marine adventures.',
+            'Enjoy the included water sports experiences, featuring one Jet Ski ride and one Banana Boat ride. The programme also mentions one complimentary parasailing experience, along with a dive, Flying Fish ride, a visit to Turtle Island by glass-bottom boat and a Sea Walk experience.',
+            'Later in the day, stop at GWK Cultural Park, also known as Garuda Wisnu Kencana Cultural Park. Explore this impressive cultural destination and discover more about Bali’s traditional heritage, artistic expressions and cultural identity.',
+            'Continue towards Tanah Barak before proceeding to Uluwatu Temple for a beautiful sunset sightseeing experience. Located dramatically along the coastline, Uluwatu Temple is known for its spectacular ocean views and spiritual significance.',
+            'As the evening unfolds, enjoy the famous Kecak Fire Dance, a traditional Balinese performance featuring rhythmic chanting, dramatic storytelling and mesmerising fire elements. After the performance, return to your hotel.',
+          ],
+          accommodation: 'Bali Dynasty Resort Kuta or similar',
+          meals: 'Breakfast',
+          travel: 'Bali – Tanjung Benoa Beach – GWK Cultural Park – Tanah Barak – Uluwatu Temple (sightseeing and transfers)',
+        },
+        {
+          day: 3,
+          title: 'North Bali Tour',
+          image: 'https://images.pexels.com/photos/3225531/pexels-photo-3225531.jpeg',
+          paragraphs: [
+            'After breakfast, set out to explore the beautiful landscapes and cultural attractions of North Bali. This scenic journey introduces you to the island’s spectacular waterfalls, peaceful temples, traditional markets and lush green surroundings.',
+            'Begin with a visit to Lekeleke Waterfall, a beautiful natural attraction surrounded by tropical greenery. Enjoy the peaceful atmosphere and capture memorable photographs of the cascading water and forest landscape.',
+            'Continue towards Bedugul Market, where you can explore local products and experience the everyday charm of Bali’s traditional market culture. Later, visit the magnificent Ulun Danu Beratan Temple, a beautiful lakeside temple situated beside Lake Beratan and surrounded by scenic mountain landscapes.',
+            'Proceed to the famous Handara Gate, a popular photographic landmark known for its traditional Balinese architecture and picturesque green mountain backdrop. Continue towards Ulun Danu Buyan Temple and enjoy the scenic surroundings of the region.',
+            'The sightseeing programme also includes Gitgit Waterfall, another beautiful natural attraction in North Bali, followed by a visit to Banjar Village Hot Spring. Enjoy the natural surroundings and peaceful atmosphere before returning to your hotel.',
+          ],
+          accommodation: 'Bali Dynasty Resort Kuta or similar',
+          meals: 'Breakfast',
+          travel: 'Hotel – Lekeleke Waterfall – Bedugul Market – Ulun Danu Beratan Temple – Handara Gate – Ulun Danu Buyan Temple – Gitgit Waterfall – Banjar Village Hot Spring',
+        },
+        {
+          day: 4,
+          title: 'Kintamani Tour and Monkey Forest',
+          image: 'https://images.pexels.com/photos/2166553/pexels-photo-2166553.jpeg',
+          paragraphs: [
+            'Start your day early with breakfast at the hotel before departing for an exciting excursion to Kintamani. This beautiful highland region is known for its impressive volcanic landscapes, scenic mountain views and peaceful natural surroundings.',
+            'Explore the Kintamani Volcano and enjoy the spectacular views of Mount Batur, one of Bali’s most famous volcanic landmarks. Continue towards Lake Batur, a beautiful volcanic lake surrounded by mountains and green landscapes, offering wonderful opportunities for photographs.',
+            'Along the way, explore local markets and coffee shops, where you can discover regional products and enjoy the relaxed atmosphere of the surrounding highland communities.',
+            'After lunch, continue towards the famous Monkey Forest. Spend the rest of the day exploring this lush forest environment, known for its tropical greenery, ancient temple surroundings and playful long-tailed macaques.',
+            'After completing the day’s sightseeing, proceed towards Candidasa and check in at your hotel for a comfortable overnight stay.',
+          ],
+          accommodation: 'Nirwana Beach & Resort Candidasa or similar',
+          meals: 'Breakfast; lunch is mentioned in the itinerary',
+          travel: 'Bali – Kintamani Volcano – Lake Batur – Local Markets and Coffee Shops – Monkey Forest – Candidasa',
+        },
+        {
+          day: 5,
+          title: 'Lahangan Sweet, Amed Beach, Lempuyang Temple and Tirta Gangga',
+          image: 'https://images.pexels.com/photos/2166608/pexels-photo-2166608.jpeg',
+          paragraphs: [
+            'After breakfast, begin the day with an early morning visit to Lahangan Sweet, one of Bali’s scenic viewpoints, renowned for its spectacular sunrise views and breathtaking panoramas of Mount Agung.',
+            'Enjoy the beautiful surroundings as you make your way to the viewpoint, passing picturesque rice paddies, lush palm trees and magnificent mountain landscapes. The location offers an excellent opportunity to capture memorable photographs while enjoying the peaceful atmosphere of Bali’s countryside.',
+            'Continue towards the popular Lempuyang Gate of Heaven, one of Bali’s most iconic temple attractions. Explore the beautiful temple architecture and admire its breathtaking views. Ascend the grand staircase and experience the spiritual atmosphere of this sacred destination while enjoying the scenic surroundings.',
+            'The journey also features Amed Beach, a beautiful coastal destination on Bali’s eastern side, known for its peaceful seaside atmosphere and scenic landscape.',
+            'Later, visit Tirta Gangga Water Palace, a beautiful former royal water garden featuring decorative ponds, statues, plants and elegant fountains. Admire the serene atmosphere created by the sacred spring water flowing through the pools and explore the beautiful landscaped surroundings. You can also feed the fish while enjoying the picturesque setting and capturing memorable photographs.',
+            'After the day’s sightseeing, return to your hotel in Candidasa for an overnight stay.',
+          ],
+          accommodation: 'Nirwana Beach & Resort Candidasa or similar',
+          meals: 'Breakfast',
+          travel: 'Candidasa – Lahangan Sweet – Amed Beach – Lempuyang Temple – Tirta Gangga',
+        },
+        {
+          day: 6,
+          title: 'Candidasa, Ubud and Tukad Cepung Waterfall',
+          image: 'https://images.pexels.com/photos/1320684/pexels-photo-1320684.jpeg',
+          paragraphs: [
+            'Enjoy breakfast at the hotel before continuing your journey towards Ubud, one of Bali’s most beautiful destinations, known for its lush tropical landscapes, cultural heritage and peaceful natural surroundings.',
+            'Today’s sightseeing highlight is Tukad Cepung Waterfall, a unique natural attraction tucked beneath the jungle caves of Tembuku. Surrounded by dramatic rock formations and tropical greenery, this waterfall offers a distinctive experience unlike many other waterfalls on the island.',
+            'Reach the waterfall by following a short trek down a series of steep steps. The approximately 15-minute walk takes you through beautiful natural surroundings before revealing the waterfall hidden beneath the cave-like rock formations.',
+            'At the base, enjoy the fine mist created by the cascading water as rays of sunlight shine through the opening above. The interplay of light, water and rock creates a spectacular atmosphere and a wonderful opportunity for photography.',
+            'The waterfall area can become busy, so an early morning visit is recommended for fewer crowds, while midday sunlight can create particularly beautiful light effects. Wear suitable footwear, as the rocks can be slippery, and take care during periods of heavy rainfall.',
+            'After the visit, continue towards Ubud and check in at your hotel.',
+          ],
+          accommodation: 'The Payogan Villa Resort and Spa or similar',
+          meals: 'Breakfast',
+          travel: 'Candidasa – Ubud – Tukad Cepung Waterfall – Ubud hotel',
+        },
+        {
+          day: 7,
+          title: 'Tirta Empul, Sari Timbul and Bali Swing',
+          image: 'https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg',
+          paragraphs: [
+            'After breakfast at the hotel, begin your sightseeing with a visit to Tirta Empul Temple, a sacred Hindu Balinese water temple deeply connected with the island’s spiritual traditions and community life.',
+            'The temple is renowned for its ancient purification rituals, where worshippers take part in traditional cleansing ceremonies using the sacred spring water. Visitors are also welcomed to experience the spiritual atmosphere of the complex and observe its beautiful traditional architecture.',
+            'Nestled in the lush Balinese countryside among rice terraces and coffee plantations, the temple is dedicated to Lord Vishnu. During full moon nights, it becomes particularly significant for devotees. You may also have the opportunity to witness a traditional ceremonial dance performance. For a quieter experience, an early morning visit is recommended. Sarongs can be rented for a small donation when required for the temple visit.',
+            'Continue towards Sari Timbul, where you can explore its enchanting glass factory and discover the mystical forest and woodcraft wonders of Kala Rau. Experience the artistic craftsmanship and creative attractions of this distinctive destination.',
+            'Later, visit the famous Bali Swing in Ubud, a popular attraction offering exhilarating swings over lush jungle valleys. Enjoy stunning views of the surrounding tropical landscape while experiencing the excitement of swinging above the greenery. It is a memorable experience for adventure lovers and photography enthusiasts alike.',
+            'After completing the sightseeing programme, return to your hotel and enjoy your final evening in Bali.',
+          ],
+          accommodation: 'The Payogan Villa Resort and Spa or similar',
+          meals: 'Breakfast',
+          travel: 'Ubud – Tirta Empul Temple – Sari Timbul – Bali Swing – Ubud hotel',
+        },
+        {
+          day: 8,
+          title: 'Departure from Bali',
+          image: 'https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg',
+          paragraphs: [
+            'Enjoy breakfast at the hotel before completing your checkout formalities. Take some final moments to appreciate the beautiful surroundings of Bali as your memorable island holiday comes to an end.',
+            'After breakfast, depart for the international airport for your onward journey. Your eight-day Bali experience concludes with wonderful memories of beautiful temples, tropical waterfalls, exciting water sports, scenic mountain landscapes and unforgettable cultural experiences.',
+          ],
+          accommodation: 'No overnight stay — departure day',
+          meals: 'Breakfast',
+          travel: 'Hotel – Denpasar International Airport (private airport transfer)',
+        },
+      ],
+    },
+  ],
+
+  included: [
+    'Daily breakfast from Day 2 onwards. Breakfast is not included on Day 1.',
+    'Deluxe accommodation for 7 nights across Bali.',
+    '3 nights at Bali Dynasty Resort Kuta or similar.',
+    '2 nights at Nirwana Beach & Resort Candidasa or similar.',
+    '2 nights at The Payogan Villa Resort and Spa or similar.',
+    'Private airport transfers with new-model vehicles.',
+    'Entrance fees to museums and all mentioned sightseeing attractions.',
+    'Bali Swing.',
+    'White Water Rafting at Ayung River.',
+    'Water sports including Banana Boat, Parasailing and Jet Ski.',
+    'Heaven Gate Lempuyang Temple.',
+    'Tanah Lot Temple.',
+    'Uluwatu Temple Sunset Tour.',
+    'Tirta Gangga Bali.',
+    'Tukad Cepung Waterfall.',
+    'Tirta Empul.',
+    'Goa Lawah Temple.',
+    'Sari Timbul.',
+    'Natural Salt Maker.',
+    'Lahangan Sweet.',
+    'Other sightseeing attractions as mentioned in the package.',
+    'Daily excursions as per the itinerary on a small-group basis.',
+    'Overseas travel insurance for travellers up to 60 years of age only.',
+    'Visit visa.',
+  ],
+
+  includedNote:
+    'The inclusions are based on the supplied Bali PDF. The sightseeing inclusion list additionally mentions White Water Rafting at Ayung River, Goa Lawah Temple and Natural Salt Maker, although these are not assigned to a specific day in the daily itinerary. Confirm the exact activity schedule and availability with the tour operator.',
+
+  excluded: [
+    '5% GST and 5% TCS, applicable additionally on the total tour cost.',
+    'Bali Tourism Tax of USD 10 per person, payable directly by the passenger before 48 hours of the departure day.',
+    'Supplementary charges for airport transfers between 22:00 and 07:30 hours.',
+  ],
+
+  travelInfo: [
+    {
+      country: 'Indonesia',
+      blocks: [
+        {
+          icon: 'wallet',
+          title: 'Money & Costs',
+          body: 'The official currency of Indonesia is the Indonesian Rupiah (IDR). Cash is useful for local markets, small shops and traditional establishments, while credit and debit cards are accepted at many hotels, restaurants and larger businesses. ATMs are available in major tourist areas such as Kuta and Ubud. Keep some local currency available for personal shopping, refreshments, optional experiences and expenses not included in your package.',
+        },
+        {
+          icon: 'shield',
+          title: 'Safety',
+          body: 'Bali is a popular international tourist destination with established visitor facilities and organised sightseeing experiences. Keep your personal belongings secure in crowded tourist areas and follow local guidelines when visiting temples and religious sites. During water sports and adventure activities, follow the instructions of authorised operators and use the safety equipment provided. Take care around waterfalls, slippery rocks and uneven natural trails.',
+        },
+        {
+          icon: 'stamp',
+          title: 'Entry & Exit',
+          body: 'Travellers should check the latest Indonesian visa and immigration requirements applicable to their nationality before departure. The supplied package mentions a visit visa. Ensure your passport meets the required validity conditions and carry your confirmed flight tickets, hotel details and travel documents. Bali also has a tourism levy of IDR 150,000 per international visitor under the applicable rules; this is separate from the USD 10 Bali Tourism Tax mentioned in the supplied PDF, so the exact charges should be reconfirmed before travel.',
+        },
+        {
+          icon: 'calendar',
+          title: 'Best Time to Visit',
+          body: 'Bali can be visited throughout the year, although the dry season from approximately April to October is generally preferred for outdoor sightseeing, beach activities, temple visits and adventure experiences. May to September is particularly popular for enjoying the island’s natural attractions. The rainy season generally falls between November and March, when rainfall and humidity can affect outdoor excursions and waterfall conditions.',
+        },
+        {
+          icon: 'heart',
+          title: 'Health',
+          body: 'Carry essential personal medication, stay hydrated and use sunscreen during outdoor sightseeing. Wear comfortable walking shoes for waterfall visits, temple steps and natural trails. The tropical climate can be hot and humid, so take breaks during longer excursions. Travel insurance is recommended for unexpected medical expenses and travel disruptions. The supplied package includes overseas travel insurance for travellers up to 60 years of age only.',
+        },
+      ],
+    },
+  ],
+
+  travelInfoNote:
+    'Travel information is provided as general guidance and is not a substitute for current official regulations. Visa conditions, entry requirements, tourism taxes, weather conditions and activity availability should be confirmed with official Indonesian authorities and the tour operator before departure.',
+
+  relatedPackageIds: [],
 }
+
+
 ];
 
 export const findTravelItinerary = (slug: string): TravelItinerary | null =>
@@ -1570,6 +2175,13 @@ export const findTravelItinerary = (slug: string): TravelItinerary | null =>
 export const travelSlugs = () => TRAVEL_ITINERARIES.map((itinerary) => itinerary.slug);
 
 export const formatTravelPrice = (value: number) => `₹${value.toLocaleString('en-IN')}`;
+// export const formatTravelPrice = (value: number | null | undefined) => {
+//   if (value == null || value <= 0) {
+//     return 'Price on Request';
+//   }
+
+//   return `₹${value.toLocaleString('en-IN')}`;
+// };
 
 export const totalDaysInChapters = (itinerary: TravelItinerary) =>
   itinerary.chapters.reduce((total, chapter) => total + chapter.days.length, 0);
