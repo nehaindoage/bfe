@@ -189,31 +189,31 @@ export const Footer2: React.FC = () => {
             <ul className="space-y-3 sm:space-y-3.5 text-[15px] sm:text-base">
               <li>
                 <a
-                  href="/destinations/europe"
+                  href="/luxury-travel/the-best-of-the-five-stan-tour"
                   className="text-white font-bold hover:text-[#fba500] transition-colors inline-block"
                 >
-                  Europe
+                  Central Asia
                 </a>
               </li>
               <li>
                 <a
-                  href={sectionHref('#destinations')}
+                  href='/luxury-travel/new-zealand'
                   className="text-stone-300 font-medium hover:text-white transition-colors inline-block"
                 >
-                  Singapore
+                  New Zealand
                 </a>
               </li>
               <li>
                 <a
-                  href={sectionHref('#destinations')}
+                  href='/luxury-travel/vietnam'
                   className="text-stone-300 font-medium hover:text-white transition-colors inline-block"
                 >
-                  Maldives
+                  Vietnam
                 </a>
               </li>
               <li>
                 <a
-                  href={sectionHref('#destinations')}
+                  href='/luxury-travel/classic-japan-tokyo-to-hiroshima'
                   className="text-stone-300 font-medium hover:text-white transition-colors inline-block"
                 >
                   Japan
@@ -221,10 +221,10 @@ export const Footer2: React.FC = () => {
               </li>
               <li>
                 <a
-                  href={sectionHref('#destinations')}
+                  href='/luxury-travel/egypt'
                   className="text-stone-300 font-medium hover:text-white transition-colors inline-block"
                 >
-                  Switzerland
+                  Egypt
                 </a>
               </li>
             </ul>
