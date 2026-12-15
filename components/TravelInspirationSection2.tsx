@@ -6,9 +6,9 @@ import type { TravelItinerary } from '../lib/travel';
 
 // Slugs of the journeys to show here, in display order — pick from TRAVEL_ITINERARIES in lib/travel.ts.
 const TRAVEL_SLUGS = [
-  'the-best-of-the-five-stan-tour',
+  'new-zealand',
   'classic-japan-tokyo-to-hiroshima',
-  'mauritius-dream-discover-explore',
+  'egypt', 
 ];
 
 const FEATURED_TRAVEL = TRAVEL_SLUGS.map((slug) => findTravelItinerary(slug)).filter(

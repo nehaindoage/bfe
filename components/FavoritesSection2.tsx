@@ -8,7 +8,7 @@ import type { TravelItinerary } from '../lib/travel';
 // The image alternates sides: first item image-left, second image-right, and so on.
 const FAVORITES_SLUGS = [
   'the-best-of-the-five-stan-tour',
-  'classic-japan-tokyo-to-hiroshima',
+  'bali',
 ];
 
 const FAVORITE_JOURNEYS = FAVORITES_SLUGS.map((slug) => findTravelItinerary(slug)).filter(

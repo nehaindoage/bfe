@@ -8,6 +8,7 @@ import { useSite } from './SiteProvider';
 import { subscribeChrome } from '../lib/chrome';
 import { CONTACT, SOCIAL_LINKS, whatsappLink } from '../lib/contact';
 import { PACKAGES_DATA } from './PackagesSection';
+import { TRAVEL_ITINERARIES } from '../lib/travel';
 import {
   Search,
   Menu,
@@ -28,6 +29,54 @@ import {
 } from 'lucide-react';
 
 const SEARCH_HINTS = ['Maldives', 'Central Asia', 'Edinburgh', 'Dublin'];
+
+type TravelMenuPlace = { label: string; href: string };
+type TravelMenuRegion = { name: string; places: TravelMenuPlace[] };
+type TravelMenuGroup = { name: string; sourceRegions: string[] };
+
+const TRAVEL_MENU_GROUPS: TravelMenuGroup[] = [
+  {
+    name: 'Asia',
+    sourceRegions: ['Central Asia', 'East Asia', 'South Asia', 'Southeast Asia', 'Indonesia'],
+  },
+  {
+    name: 'Africa',
+    sourceRegions: ['North Africa', 'Indian Ocean'],
+  },
+  {
+    name: 'Europe',
+    sourceRegions: ['Europe & Asia', 'Caucasus'],
+  },
+  {
+    name: 'Middle East',
+    sourceRegions: ['Middle East'],
+  },
+  {
+    name: 'Oceania',
+    sourceRegions: ['Oceania'],
+  },
+];
+
+const getItineraryRegion = (eyebrow: string) =>
+  eyebrow.split(/[·•]/)[0].trim() || 'Other';
+
+const getItineraryLabel = (itinerary: (typeof TRAVEL_ITINERARIES)[number]) =>
+  itinerary.title.includes(':')
+    ? itinerary.title.split(':')[0].trim()
+    : itinerary.titleAccent;
+
+const TRAVEL_MENU_REGIONS: TravelMenuRegion[] = TRAVEL_MENU_GROUPS.map((group) => {
+  const sourceRegions = new Set(group.sourceRegions.map((region) => region.toLowerCase()));
+
+  const places = TRAVEL_ITINERARIES.filter((itinerary) =>
+    sourceRegions.has(getItineraryRegion(itinerary.eyebrow).toLowerCase())
+  ).map((itinerary) => ({
+    label: getItineraryLabel(itinerary),
+    href: `/luxury-travel/${itinerary.slug}`,
+  }));
+
+  return { name: group.name, places };
+}).filter((group) => group.places.length > 0);
 
 export const Navbar2: React.FC = () => {
   const { goPlan: onOpenPlanner, openContact: onOpenContact, openPackage, openLogin: onOpenLogin, openSignup: onOpenSignup } = useSite();
@@ -211,13 +260,13 @@ export const Navbar2: React.FC = () => {
   };
 
   // Cascading menu: level-1 items, level-2 flyouts (About Us / Destinations),
-  // level-3 places per region. Sub-items are dummy (no routing).
+  // level-3 places per region, generated from TRAVEL_ITINERARIES.
   const MENU_ITEMS: {
     label: string;
     href?: string;
     key?: string;
     children?: { label: string; href: string }[];
-    regions?: { name: string; places: string[] }[];
+    regions?: TravelMenuRegion[];
   }[] = [
     { label: 'Home', href: '#home' },
     {
@@ -234,12 +283,7 @@ export const Navbar2: React.FC = () => {
     {
       label: 'Travel Itineraries',
       key: 'destinations',
-      regions: [
-        { name: 'Africa', places: ['Kenya', 'Tanzania', 'South Africa', 'Botswana', 'Morocco', 'Rwanda'] },
-        { name: 'Asia', places: ['Japan', 'Maldives', 'Bali', 'Thailand', 'Singapore', 'Vietnam'] },
-        { name: 'Europe', places: ['Italy', 'Switzerland', 'France', 'Greece', 'Spain', 'Portugal'] },
-        { name: 'India', places: ['Rajasthan', 'Kerala', 'Ladakh', 'Goa', 'Himalayas'] },
-      ],
+      regions: TRAVEL_MENU_REGIONS,
     },
     { label: 'Create Bucket List', href: '/create-the-bucketlist' },
     { label: 'E-Shop', href: '/e-shop' },
@@ -610,9 +654,9 @@ export const Navbar2: React.FC = () => {
 
           {/* Full Screen Menu Main Body */}
           <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 flex-1 flex flex-col justify-center">
-            <div className="flex flex-col lg:flex-row lg:flex-wrap lg:justify-between lg:items-center gap-12 lg:gap-12">
+            <div className="flex flex-col lg:flex-row lg:flex-nowrap lg:justify-between lg:items-center gap-10 lg:gap-6 xl:gap-8">
               {/* Left Column: Cascading Navigation */}
-              <div className="shrink-0 space-y-4 sm:space-y-6">
+              <div className="min-w-0 w-full space-y-4 sm:space-y-6 lg:flex-1">
                 <div className="flex items-center gap-2 mb-2 sm:mb-4">
                   <span className="w-5 h-[1px] bg-[#fba500]" />
                   <span className="text-[10px] sm:text-[11px] tracking-[0.28em] font-semibold text-[#fba500] uppercase font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)]">
@@ -620,9 +664,9 @@ export const Navbar2: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-8">
+                <div className="flex flex-col lg:flex-row lg:flex-nowrap lg:items-start gap-4 xl:gap-5">
                   {/* Level 1: Main menu */}
-                  <nav className="flex flex-col space-y-2 sm:space-y-3 shrink-0 w-full lg:w-[340px]">
+                  <nav className="flex flex-col space-y-2 sm:space-y-3 shrink-0 w-full lg:w-[240px] xl:w-[280px] 2xl:w-[300px]">
                     {MENU_ITEMS.map((item) => {
                       const hasPanel = Boolean(item.key);
                       const isActive = Boolean(item.key && activeMenu === item.key);
@@ -667,7 +711,7 @@ export const Navbar2: React.FC = () => {
                               {String(MENU_ITEMS.indexOf(item) + 1).padStart(2, '0')}
                             </span>
                             <span
-                              className={`font-serif text-2xl sm:text-3xl tracking-tight transition-all ${
+                              className={`font-serif text-xl sm:text-2xl xl:text-3xl tracking-tight transition-all ${
                                 isActive
                                   ? 'text-[#fba500]'
                                   : 'text-stone-200 group-hover:text-white group-hover:translate-x-2'
@@ -728,11 +772,15 @@ export const Navbar2: React.FC = () => {
                                     <div className="mt-1 ml-3 pl-3 border-l border-[#fba500]/40 space-y-0.5">
                                       {region.places.map((place) => (
                                         <button
-                                          key={place}
+                                          key={place.href}
                                           type="button"
+                                          onClick={() => {
+                                            closeFullScreenMenu();
+                                            navigate(place.href);
+                                          }}
                                           className="block text-left text-sm text-stone-300 hover:text-[#fba500] py-1 cursor-pointer"
                                         >
-                                          {place}
+                                          {place.label}
                                         </button>
                                       ))}
                                     </div>
@@ -750,7 +798,7 @@ export const Navbar2: React.FC = () => {
                   {activeMenu && (
                     <div
                       key={activeMenu}
-                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-white/15 pl-6 sm:pl-8 py-1.5"
+                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-white/15 pl-3 xl:pl-4 py-1.5"
                     >
                       {activeMenu === 'about' && (
                         <div>
@@ -766,7 +814,7 @@ export const Navbar2: React.FC = () => {
                                   }}
                                   className="group flex items-baseline text-left py-1.5 cursor-pointer"
                                 >
-                                  <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{child.label}</span>
+                                  <span className="font-serif text-xl xl:text-2xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{child.label}</span>
                                 </button>
                               </li>
                             ))}
@@ -791,7 +839,7 @@ export const Navbar2: React.FC = () => {
                                     }}
                                     className="group w-full flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer"
                                   >
-                                    <span className={`font-serif text-2xl sm:text-3xl tracking-tight group-hover:translate-x-2 transition-all ${isRegionActive ? 'text-[#fba500]' : 'text-stone-200 group-hover:text-[#fba500]'}`}>{region.name}</span>
+                                    <span className={`font-serif text-xl xl:text-2xl tracking-tight group-hover:translate-x-2 transition-all ${isRegionActive ? 'text-[#fba500]' : 'text-stone-200 group-hover:text-[#fba500]'}`}>{region.name}</span>
                                     <ChevronRight className={`w-4 h-4 shrink-0 transition-all ${isRegionActive ? 'text-[#fba500] rotate-90 opacity-100' : 'text-stone-500 opacity-60 group-hover:text-[#fba500]'}`} />
                                   </button>
                                 </li>
@@ -807,15 +855,22 @@ export const Navbar2: React.FC = () => {
                   {activeMenu === 'destinations' && activeRegion && (
                     <div
                       key={activeRegion}
-                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-[#fba500]/40 pl-6 sm:pl-8 py-1.5"
+                      className="hidden lg:block animate-in fade-in slide-in-from-right-2 duration-200 border-l border-[#fba500]/40 pl-3 xl:pl-4 py-1.5"
                     >
                       <span className="text-[9px] sm:text-[10px] tracking-[0.24em] uppercase text-[#fba500] font-semibold font-sans [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-4 sm:mb-5">{activeRegion}</span>
                       <ul className="flex flex-col space-y-2 sm:space-y-3">
                         {MENU_ITEMS.find((m) => m.key === 'destinations')?.regions?.find((r) => r.name === activeRegion)?.places.map((place) => (
-                          <li key={place}>
-                            <button type="button" className="group flex items-center gap-3 text-left py-1.5 cursor-pointer">
+                          <li key={place.href}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                closeFullScreenMenu();
+                                navigate(place.href);
+                              }}
+                              className="group flex items-center gap-3 text-left py-1.5 cursor-pointer"
+                            >
                               <span className="w-1.5 h-1.5 rounded-full bg-[#fba500]/70 shrink-0" />
-                              <span className="font-serif text-2xl sm:text-3xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{place}</span>
+                              <span className="font-serif text-xl xl:text-2xl text-stone-200 tracking-tight group-hover:text-[#fba500] group-hover:translate-x-2 transition-all">{place.label}</span>
                             </button>
                           </li>
                         ))}
@@ -826,7 +881,7 @@ export const Navbar2: React.FC = () => {
               </div>
 
               {/* Right Column: Concierge Desk Card & Direct Actions */}
-              <div className="w-full lg:flex-1 lg:max-w-[500px] lg:min-w-[340px] flex flex-col space-y-6">
+              <div className="w-full flex flex-col space-y-6 lg:w-[clamp(340px,34vw,460px)] lg:shrink-0">
                 <div className="bg-[#454545]/85 backdrop-blur-md rounded-none p-6 sm:p-8 border border-white/10 shadow-2xl space-y-6">
                   <div>
                     <span className="text-[10px] tracking-[0.25em] text-[#fba500] uppercase font-semibold [text-shadow:0_1px_2px_rgba(0,0,0,0.45)] block mb-1">
@@ -917,16 +972,16 @@ export const Navbar2: React.FC = () => {
                   )}
 
                   {/* Actions inside menu */}
-                  <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <button
                       onClick={() => {
                         setFullScreenMenuOpen(false);
                         onOpenPlanner();
                       }}
-                      className="py-3 px-4 bg-[#fba500] hover:bg-[#e69500] text-[#081726] text-xs font-semibold tracking-wider uppercase rounded-none transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                      className="py-3 px-2.5 bg-[#fba500] hover:bg-[#e69500] text-[#081726] text-[11px] font-semibold tracking-wide uppercase rounded-none transition-all shadow-md flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <span>Travel Quote</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                     </button>
                     {isAuthenticated ? (
                       <button
@@ -934,9 +989,9 @@ export const Navbar2: React.FC = () => {
                           setFullScreenMenuOpen(false);
                           signOut({ redirectTo: '/' });
                         }}
-                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-none transition-all cursor-pointer flex items-center justify-center gap-2"
+                        className="py-3 px-2.5 border border-white/25 hover:border-white hover:bg-white/10 text-white text-[11px] font-medium tracking-wide uppercase rounded-none transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap"
                       >
-                        <LogOut className="w-3.5 h-3.5" />
+                        <LogOut className="w-3.5 h-3.5 shrink-0" />
                         Sign Out
                       </button>
                     ) : (
@@ -945,7 +1000,7 @@ export const Navbar2: React.FC = () => {
                           setFullScreenMenuOpen(false);
                           onOpenSignup();
                         }}
-                        className="py-3 px-4 border border-white/25 hover:border-white hover:bg-white/10 text-white text-xs font-medium tracking-wider uppercase rounded-none transition-all cursor-pointer"
+                        className="py-3 px-2.5 border border-white/25 hover:border-white hover:bg-white/10 text-white text-[11px] font-medium tracking-wide uppercase rounded-none transition-all cursor-pointer whitespace-nowrap"
                       >
                         Create Account
                       </button>
