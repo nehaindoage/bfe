@@ -35,9 +35,9 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Hero Section */}
-      {/* <HeroSection onScrollToNext={handleScrollToNext} /> */}
+      <HeroSection onScrollToNext={handleScrollToNext} />
 
-      <HeroSection2 onScrollToNext={handleScrollToNext} />
+      {/* <HeroSection2 onScrollToNext={handleScrollToNext} /> */}
 
       {/* 2. More Travel Inspiration — travel experiences */}
       {/* <TravelInspirationSection onDiscover={goPlan} /> */}

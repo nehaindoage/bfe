@@ -30,7 +30,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
           className="w-full h-full object-cover pointer-events-none"
-          src="https://res.cloudinary.com/dnm6dyuaw/video/upload/v1794056830/4010511-hd_1920_1080_25fps_pvho73.mp4"
+          src="/videos/hero3.mp4"
           autoPlay
           muted
           loop
@@ -51,7 +51,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="max-w-7xl w-full mx-auto">
           <h1 className="font-serif font-normal text-4xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] text-white tracking-tight leading-[1.06] drop-shadow-lg">
             Bespoke Journeys.<br />
-            <span className="italic text-[#e8c697]">Beyond Expectations.</span>
+            <span className="italic text-[#ffd166]">Beyond Expectations.</span>
           </h1>
         </div>
 
