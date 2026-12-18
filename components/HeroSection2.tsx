@@ -7,7 +7,7 @@ import { scrollTo } from '../lib/lenis';
 
 // Pexels video 16902216 — 720p copy; the download link's default file is the 4K original (~179 MB).
 const HERO_VIDEO_SRC =
-  '/videos/hero.mp4';
+  '/videos/hero1.mp4';
 
 interface HeroSectionProps {
   onScrollToNext?: () => void;
